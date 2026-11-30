@@ -349,3 +349,61 @@ body:not([data-view="home"]) .back { display: inline-flex; }
   .about .ch { opacity: 1; }
   .about__cta { opacity: 1; transform: none; }
 }
+
+/* ── Minimal pass (matches the reference's quiet look) ───────────────────────
+   Regular-weight display type, a slim centred control pill, a small portrait,
+   a thin line icon, and large airy app icons. Later rules win over earlier ones. */
+.hero__title { font-weight: 400; letter-spacing: -0.042em; line-height: 1.04; font-size: clamp(35px, 7.4vw, 96px); }
+.hero__name { font-size: 16px; font-weight: 400; color: color-mix(in srgb, var(--page-fg) 62%, transparent); }
+.hero__identity { gap: 10px; }
+.hero__avatar-stack { width: clamp(76px, 10vw, 104px); }
+.hero__avatar { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); }
+:root[data-theme="dark"] .hero__avatar { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5); }
+
+/* thin line icon in the headline instead of a framed tile */
+.hero__stack { width: 0.78em; height: 0.78em; color: var(--page-fg); border-radius: 0.2em; }
+.hero__stack svg { stroke-width: 1.5; }
+.hero__stack::after { color: var(--accent); }
+.hero__stack:hover { transform: rotate(-6deg) scale(1.08); color: var(--accent); }
+
+/* one slim, centred pill for the controls */
+.page-header { left: 0; right: 0; top: max(22px, env(safe-area-inset-top)); display: flex; justify-content: center; pointer-events: none; }
+.switcher { pointer-events: auto; gap: 0; height: 44px; padding: 0 4px; border-radius: 999px; border: 1px solid var(--glass-edge); background: var(--glass-bg); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06); }
+.switcher__btn { height: 100%; min-width: 48px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; font-weight: 400; font-size: 16px; }
+.switcher__btn[data-theme-toggle] { width: 48px; padding: 0; }
+.switcher__btn + .switcher__btn { position: relative; }
+.switcher__btn + .switcher__btn::before { content: ""; position: absolute; left: 0; top: 28%; bottom: 28%; width: 1px; background: var(--card-line); }
+.switcher__btn:hover { transform: none; background: color-mix(in srgb, var(--page-fg) 6%, transparent); }
+.back { top: max(22px, env(safe-area-inset-top)); height: 44px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06); font-weight: 400; font-size: 16px; }
+
+/* lighter weights across the views */
+.case__headline h2, .contact__title, .marquee__title, .scholar h2, .work-card h2, .quote__text, .about__p--lead { font-weight: 500; }
+.card h3, .stat b { font-weight: 500; }
+.about__p { font-weight: 400; }
+.about__p strong { font-weight: 500; }
+
+/* phones: four large icons per row, labels in regular weight */
+@media (max-width: 720px) {
+  .hero__apps { grid-template-columns: repeat(4, 66px); gap: 26px 36px; margin-top: 18px; }
+  .m-app { font-size: 14px; font-weight: 400; color: color-mix(in srgb, var(--page-fg) 72%, transparent); gap: 8px; }
+  .m-app .dock__tile { width: 66px; height: 66px; }
+  .hero__content { gap: 22px; }
+}
+@media (max-width: 420px) {
+  .hero__apps { grid-template-columns: repeat(4, 64px); gap: 22px 28px; }
+  .m-app .dock__tile { width: 64px; height: 64px; }
+}
+
+/* small phones: fluid columns so nothing is clipped, and room under the top pill */
+@media (max-width: 720px) {
+  .hero { padding-top: 92px; padding-bottom: 32px; }
+  .hero__apps { width: min(100%, 346px); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 8px; justify-items: center; }
+  .m-app { width: 100%; }
+  .m-app .dock__tile { width: clamp(52px, 17.2vw, 66px); height: clamp(52px, 17.2vw, 66px); }
+  .m-app span:not(.dock__tile) { max-width: 100%; text-align: center; overflow-wrap: anywhere; }
+}
+@media (max-width: 420px) {
+  .hero__apps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 6px; }
+  .m-app .dock__tile { width: clamp(52px, 17.2vw, 66px); height: clamp(52px, 17.2vw, 66px); }
+  .m-app { font-size: 13.5px; }
+}
