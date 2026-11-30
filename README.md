@@ -23,8 +23,9 @@ dependencies — open it in a browser or serve the folder statically.
 ## Founder portfolio (`/founder`)
 
 A separate, self-contained personal portfolio for the Dotnapps founder, in
-[`founder/`](founder/). It does not touch the company site and is **not linked
-from it and marked `noindex` while it is a draft**.
+[`founder/`](founder/). It does not touch the company site and is indexable
+(canonical URL, `ProfilePage` JSON-LD and a `sitemap.xml` entry); it is not linked from
+the company site's navigation yet.
 
 - `founder/index.html`, `styles.css`, `script.js`; GSAP + MorphSVG and DM Sans are
   self-hosted in `founder/vendor` and `founder/fonts` (no CDN, no build step).
