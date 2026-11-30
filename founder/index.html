@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vikasvarun R M — Founder, Dotnapps &amp; Edlanx</title>
+  <meta name="description" content="Vikasvarun R M is the founder and CEO of Dotnapps (software and SaaS for lean SMB teams) and founder and MD of Edlanx (education that makes people work-ready). Based in Bengaluru, India.">
+  <!-- Draft: remove this line when you want search engines to index the page. -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ececeb">
+  <meta property="og:title" content="Vikasvarun R M — Founder, Dotnapps &amp; Edlanx">
+  <meta property="og:description" content="Founder &amp; CEO of Dotnapps. Founder &amp; MD of Edlanx. Software that runs the business, education that makes people work-ready.">
+  <meta property="og:image" content="/founder/assets/avatar.webp">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/founder/fonts/dm-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/founder/styles.css">
+  <script>
+    /* Set the theme before first paint so there is no flash. */
+    (function () {
+      var t = "light";
+      try { t = localStorage.getItem("founder-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body data-view="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="cursor-dot" data-cursor-dot aria-hidden="true"></div>
+  <div class="skill-burst" data-skill-burst aria-hidden="true"></div>
+
+  <!-- Morphing page-transition overlay -->
+  <div class="page-transition" aria-hidden="true">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+      <path d="M0,100 C30,100 70,100 100,100 L100,100 L0,100 Z"/>
+    </svg>
+  </div>
+
+  <header class="page-header">
+    <div class="switcher" role="group" aria-label="Site controls">
+      <button class="switcher__btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/></svg>
+      </button>
+      <button class="switcher__btn switcher__about" type="button" data-view-toggle="about"><span>about</span></button>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <main class="hero" id="main">
+    <div class="hero__content">
+      <div class="hero__identity">
+        <div class="hero__avatar-stack" data-avatar tabindex="0" role="img" aria-label="Portrait of the founder. Hover or tap for a message.">
+          <img class="hero__avatar" src="/founder/assets/avatar.webp" alt="" width="640" height="640" fetchpriority="high" decoding="async">
+          <div class="avatar-bubble" aria-hidden="true">
+            <div class="avatar-bubble__content">
+              <span class="avatar-bubble__text"></span>
+              <span class="avatar-bubble__tail"></span>
+            </div>
+          </div>
+        </div>
+        <p class="hero__name" data-bind="name">Vikasvarun R M</p>
+      </div>
+
+      <h1 class="hero__title">
+        <span class="hero__line">
+          <span class="hero__copy">Founder</span>
+          <button class="hero__stack" type="button" data-stack-trigger aria-label="Reveal skills">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 10 16 17 3 10Z"/><path d="M3 15.5 16 22.5 29 15.5"/><path d="M3 21 16 28 29 21"/></svg>
+          </button>
+          <span class="hero__copy">&amp; CEO</span>
+        </span>
+        <span class="hero__line words-stagger" data-words>of Dotnapps &amp; Edlanx</span>
+      </h1>
+
+      <nav class="hero__apps" aria-label="Primary links" data-mobile-apps></nav>
+    </div>
+  </main>
+
+  <!-- VIEWS -->
+  <section class="screen" id="screen" aria-hidden="true">
+    <div class="screen__inner">
+
+      <!-- ABOUT -->
+      <article class="panel panel--about" data-panel="about" aria-label="About the founder" hidden>
+        <div class="about">
+          <div class="about__copy" data-about-typing aria-live="off"></div>
+          <template id="about-template">
+            <p class="about__p about__p--lead">Hi there 👋</p>
+            <p class="about__p">I’m <strong>Vikasvarun</strong>, founder &amp; CEO of <a href="#studio" data-view-toggle="studio">Dotnapps</a> and founder &amp; MD of <a href="#edlanx" data-view-toggle="edlanx">Edlanx</a>.</p>
+            <p class="about__p">It started in 2023, in our final year of college in Coimbatore. We saw two problems up close: small businesses struggling with scattered tools and manual work, and students graduating with degrees but not the skills companies actually need. We decided to solve both.</p>
+            <p class="about__p">Today that college-room idea is two companies, with our team based in Bengaluru.</p>
+            <p class="about__p">Dotnapps builds the software that runs the business — starting with <a href="#bos" data-view-toggle="bos">Business OS</a>. Edlanx helps people grow into the talent those businesses need.</p>
+            <p class="about__p">Practical, useful, and focused on real outcomes.</p>
+            <p class="about__p">Let’s connect</p>
+          </template>
+          <div class="about__cta">
+            <div class="about__row">
+              <a class="badge badge--link" data-bind-href="linkedin" target="_blank" rel="noreferrer noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5v9M5 5.6v.1M9.5 18.5v-9M9.5 13c0-2.2 1.5-3.5 3.3-3.5s3.2 1.2 3.2 3.6v5.4"/></svg>LinkedIn</a>
+              <a class="badge badge--link" data-bind-href="instagram" target="_blank" rel="noreferrer noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.8 7.3v.1"/></svg>Instagram</a>
+              <a class="badge badge--link" data-bind-mailto="email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 6 7.5-6"/></svg>Email</a>
+            </div>
+            <ul class="about__row about__tags" aria-label="Skills and background">
+              <li class="tag">UI / UX</li><li class="tag">Flutter</li><li class="tag">AI automation architecture</li><li class="tag">Web &amp; app architecture</li><li class="tag">Software development</li>
+              <li class="tag tag--soft">B.Sc. Computer Technology · 2021–2024</li><li class="tag tag--soft">Bengaluru, India</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- DOTNAPPS -->
+      <article class="panel case" data-panel="studio" aria-label="Dotnapps" hidden>
+        <header class="case__hero reveal">
+          <svg class="case__logo" viewBox="26 27.4 48 45.1" aria-hidden="true"><path d="M27 28.4H43.1V43.8H27Z M47.6 28.4H59.3L73 42.1V66.3L67.9 71.5H56.2V42.4H47.6Z M43.1 47.9L27 54.7V67.2L32 71.5H43.1Z"/></svg>
+          <div class="badge">Founder &amp; CEO</div>
+          <p class="case__years">Oct 2023 — present</p>
+          <p class="case__summary">Dotnapps is a Bengaluru-based software studio that builds products and custom systems for growing businesses.</p>
+          <p class="case__meta">Visit <a href="https://www.dotnapps.com" target="_blank" rel="noreferrer noopener">dotnapps.com</a></p>
+        </header>
+
+        <section class="case__headline reveal">
+          <h2>Software that runs the business.</h2>
+          <p>Most small business owners don’t lack ambition — they lack time. Hours go into chasing payments, copying data between apps, tracking leads in spreadsheets and managing tools that never talk to each other. Dotnapps fixes that, so the software handles operations and founders can focus on growth.</p>
+        </section>
+
+        <section class="stats" aria-label="Dotnapps at a glance">
+          <div class="stat reveal"><b data-count="22">22</b><span>Business OS apps</span></div>
+          <div class="stat reveal"><b data-count="1">1</b><span>login for everything</span></div>
+          <div class="stat reveal"><b data-count="24">24</b><span>custom-build services</span></div>
+          <div class="stat reveal"><b data-count="5">5</b><span>practices under one roof</span></div>
+        </section>
+
+        <section class="facts reveal" aria-label="Role details">
+          <div class="fact"><span>Role</span><b>Founder &amp; CEO</b></div>
+          <div class="fact"><span>Focus</span><b>Software &amp; SaaS for lean SMB teams</b></div>
+          <div class="fact"><span>Base</span><b>Bengaluru, India</b></div>
+        </section>
+      </article>
+
+      <!-- BUSINESS OS -->
+      <article class="panel case" data-panel="bos" aria-label="Business OS" hidden>
+        <header class="case__hero reveal">
+          <svg class="case__logo case__logo--grid" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="18" height="18" rx="5"/><rect x="26" y="4" width="18" height="18" rx="5"/><rect x="4" y="26" width="18" height="18" rx="5"/><rect x="26" y="26" width="18" height="18" rx="5"/></svg>
+          <div class="badge">Flagship product</div>
+          <p class="case__years">By Dotnapps · India-first</p>
+          <p class="case__summary">Business OS brings everything into one connected system: 22 apps for sales, finance, people, operations, support, analytics and teamwork — one login, one set of information.</p>
+        </header>
+
+        <section class="case__headline reveal">
+          <h2>Fewer apps, that work together.</h2>
+          <p>CRM, quotations and contracts. Invoicing, finance and inventory. HR, payroll, leave and attendance. Helpdesk, tasks, documents and analytics. A lead becomes an invoice becomes a report without anyone copying and pasting between tabs.</p>
+        </section>
+
+        <section class="cards cards--grid cards--three" aria-label="Business OS app groups">
+          <article class="card reveal"><h3>Sales &amp; Marketing</h3><p>CRM, quotations and contracts — capture leads and follow up automatically.</p></article>
+          <article class="card reveal"><h3>Finance &amp; Operations</h3><p>Invoicing, finance and inventory in the same place.</p></article>
+          <article class="card reveal"><h3>People</h3><p>HR, payroll, leave and attendance without the spreadsheet sprawl.</p></article>
+          <article class="card reveal"><h3>Work &amp; Collaboration</h3><p>Tasks, documents and projects that stay connected to the work.</p></article>
+          <article class="card reveal"><h3>Support &amp; Knowledge</h3><p>A helpdesk to answer customers faster, and knowledge your team can find.</p></article>
+          <article class="card reveal"><h3>Intelligence &amp; Automation</h3><p>Analytics and AI built into every app.</p></article>
+        </section>
+      </article>
+
+      <!-- EDLANX -->
+      <article class="panel case" data-panel="edlanx" aria-label="Edlanx" hidden>
+        <header class="case__hero reveal">
+          <p class="wordmark" aria-label="Edlanx">edlanx</p>
+          <div class="badge">Founder &amp; MD</div>
+          <p class="case__years">Nov 2025 — present</p>
+          <p class="case__summary">Education that makes people work-ready — industry-led programmes with colleges, and a scholarship programme in Bengaluru.</p>
+          <p class="case__meta">Visit <a data-bind-href="edlanx" target="_blank" rel="noreferrer noopener">edlanx.com</a></p>
+        </header>
+
+        <section class="case__headline reveal">
+          <h2>Degrees teach theory. The industry expects skills.</h2>
+          <p>Edlanx bridges that gap. We partner with colleges to run on-campus, value-added programmes that students take alongside their degree. Learning is hands-on, project-based and guided by industry mentors.</p>
+        </section>
+
+        <section class="cards cards--grid cards--three" aria-label="Programme tracks">
+          <article class="card reveal"><span class="card__n">01</span><h3>AI &amp; Machine Learning</h3></article>
+          <article class="card reveal"><span class="card__n">02</span><h3>Cloud Computing</h3></article>
+          <article class="card reveal"><span class="card__n">03</span><h3>Cyber Security</h3></article>
+          <article class="card reveal"><span class="card__n">04</span><h3>Ethical Hacking</h3></article>
+          <article class="card reveal"><span class="card__n">05</span><h3>Full Stack Web Development</h3></article>
+          <article class="card reveal"><span class="card__n">06</span><h3>Supply Chain &amp; SAP</h3></article>
+        </section>
+
+        <section class="scholar reveal" aria-label="Edlanx Scholarship Programme">
+          <div class="scholar__head">
+            <p class="scholar__eyebrow">Bengaluru · open to anyone with the interest and dedication to learn</p>
+            <h2>Edlanx Scholarship Programme</h2>
+          </div>
+          <div class="scholar__body">
+            <div class="stat stat--big"><b data-count="45">45</b><span>days of offline training</span></div>
+            <ul class="perks">
+              <li>Food and accommodation covered</li>
+              <li>Real project work</li>
+              <li>Industry mentorship</li>
+              <li>Industrial visits</li>
+              <li>Completion certificate</li>
+              <li>Internship and placement opportunities, based on performance</li>
+            </ul>
+          </div>
+        </section>
+      </article>
+
+      <!-- WORK -->
+      <article class="panel case" data-panel="work" aria-label="What Dotnapps builds" hidden>
+        <header class="case__hero case__hero--text reveal">
+          <p class="case__intro">What we build — each product designed around a real business problem, so the software handles operations and founders focus on growth.</p>
+        </header>
+        <ol class="work-list">
+          <li class="work-card reveal"><div class="work-card__copy"><div class="work-card__meta"><span class="badge">Flagship</span><span class="badge">SaaS</span></div><h2>Business OS</h2><p>One connected system for CRM, quotations and contracts; invoicing, finance and inventory; HR, payroll, leave and attendance; helpdesk, tasks, documents and analytics.</p></div><div class="work-card__art art--1" aria-hidden="true"></div></li>
+          <li class="work-card reveal"><div class="work-card__copy"><div class="work-card__meta"><span class="badge">Product</span><span class="badge">Real estate</span></div><h2>Real Estate Management Suite</h2><p>Built for plotted layouts — one place to run the project instead of a stack of spreadsheets and messages.</p></div><div class="work-card__art art--2" aria-hidden="true"></div></li>
+          <li class="work-card reveal"><div class="work-card__copy"><div class="work-card__meta"><span class="badge">Product</span><span class="badge">E-commerce</span></div><h2>Online store platforms</h2><p>Stores that let small businesses sell online without stitching tools together.</p></div><div class="work-card__art art--3" aria-hidden="true"></div></li>
+          <li class="work-card reveal"><div class="work-card__copy"><div class="work-card__meta"><span class="badge">Product</span><span class="badge">Booking</span></div><h2>Booking systems</h2><p>Online booking that takes scheduling off the phone and into the system.</p></div><div class="work-card__art art--4" aria-hidden="true"></div></li>
+          <li class="work-card reveal"><div class="work-card__copy"><div class="work-card__meta"><span class="badge">Custom build</span><span class="badge">Web &amp; apps</span></div><h2>Custom web apps</h2><p>Made to order, each designed around a real business problem — with UI/UX, Flutter, web and AI automation under one roof.</p></div><div class="work-card__art art--5" aria-hidden="true"></div></li>
+        </ol>
+
+        <aside class="quote reveal" aria-label="Featured on LinkedIn">
+          <p class="quote__eyebrow">Featured on LinkedIn</p>
+          <p class="quote__text">“Cheap AI without guardrails isn’t a saving. It’s a risk.”</p>
+          <p class="quote__sub">Banks are starting to draw a line on AI agents — thoughts from building in Bengaluru.</p>
+          <a class="badge badge--link" data-bind-href="linkedin" target="_blank" rel="noreferrer noopener">Read more on LinkedIn</a>
+        </aside>
+      </article>
+
+      <!-- SERVICES -->
+      <article class="panel case" data-panel="services" aria-label="Services" hidden>
+        <header class="case__hero case__hero--text reveal">
+          <p class="case__intro">Ready-made services, or built to order — <strong>24 custom-build services across five practices.</strong></p>
+        </header>
+
+        <section class="cards cards--grid cards--five" aria-label="Practices">
+          <article class="card reveal"><span class="card__n">01</span><h3>Product &amp; Software Development</h3><p>Web apps, SaaS products and MVPs, built end to end.</p></article>
+          <article class="card reveal"><span class="card__n">02</span><h3>AI &amp; Automation</h3><p>AI agents, WhatsApp and voice assistants, workflow automation.</p></article>
+          <article class="card reveal"><span class="card__n">03</span><h3>Design &amp; Digital Experience</h3><p>Interfaces and brand experiences people enjoy using.</p></article>
+          <article class="card reveal"><span class="card__n">04</span><h3>Digital Transformation</h3><p>Move paper, spreadsheets and phone calls onto software.</p></article>
+          <article class="card reveal"><span class="card__n">05</span><h3>Technology &amp; Growth</h3><p>Cloud, performance and the tech that helps you scale.</p></article>
+        </section>
+
+        <section class="marquee reveal" aria-label="Ready-made services">
+          <h2 class="marquee__title">Ready-made, done for you</h2>
+          <div class="marquee__row" aria-hidden="true"><div class="marquee__track" data-marquee></div></div>
+          <ul class="sr-only">
+            <li>Websites</li><li>Online booking</li><li>WhatsApp AI</li><li>Voice AI</li><li>Lead follow-up</li><li>CRM &amp; invoicing</li><li>Online stores</li><li>Real estate suite</li>
+          </ul>
+        </section>
+      </article>
+
+      <!-- CONTACT -->
+      <article class="panel case" data-panel="contact" aria-label="Contact" hidden>
+        <header class="case__hero case__hero--text reveal">
+          <h2 class="contact__title">Let’s connect.</h2>
+          <p class="case__intro">If you’re any of these, I’d love to hear from you:</p>
+        </header>
+        <ul class="connect reveal">
+          <li>A founder or business owner tired of juggling tools</li>
+          <li>A college looking for industry-ready programmes for students</li>
+          <li>A student or professional ready to learn by doing</li>
+          <li>A partner who wants to build something meaningful with us</li>
+        </ul>
+        <form class="form reveal" data-contact-form novalidate>
+          <label>Your name<input name="name" type="text" autocomplete="name" required></label>
+          <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+          <label>What would you like to talk about?<textarea name="msg" rows="5" required></textarea></label>
+          <button class="btn" type="submit"><span>Send</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="form__status" role="status" aria-live="polite">This opens an email to <span data-bind="email">founder@dotnapps.com</span> with your note filled in.</p>
+        </form>
+      </article>
+
+    </div>
+    <button class="back" type="button" data-view-toggle="home" aria-label="Back to home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg><span>Back</span>
+    </button>
+  </section>
+
+  <!-- DOCK -->
+  <nav class="dock" aria-label="Primary links">
+    <div class="dock__glass"><ul class="dock__track" data-dock></ul></div>
+  </nav>
+
+  <noscript><p class="noscript">This portfolio needs JavaScript. You can still reach Vikasvarun at <a href="mailto:founder@dotnapps.com">founder@dotnapps.com</a>.</p></noscript>
+
+  <script src="/founder/vendor/gsap.min.js"></script>
+  <script src="/founder/vendor/MorphSVGPlugin.min.js"></script>
+  <script src="/founder/script.js"></script>
+</body>
+</html>
