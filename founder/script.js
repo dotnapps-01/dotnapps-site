@@ -4,11 +4,12 @@
   "use strict";
 
   const CONFIG = {
-    name: "Founder Name",
+    name: "Vikasvarun R M",
     email: "founder@dotnapps.com",
     linkedin: "https://www.linkedin.com/in/vikasvarunrm",
     instagram: "https://www.instagram.com/dotnapps",
-    siteTitle: "Founder — Dotnapps",
+    edlanx: "https://www.edlanx.com",
+    siteTitle: "Vikasvarun R M — Founder, Dotnapps & Edlanx",
   };
 
   document.documentElement.classList.add("js");
@@ -34,6 +35,7 @@
   const ICONS = {
     logo: '<svg class="fill" viewBox="26 27.4 48 45.1"><path d="M27 28.4H43.1V43.8H27Z M47.6 28.4H59.3L73 42.1V66.3L67.9 71.5H56.2V42.4H47.6Z M43.1 47.9L27 54.7V67.2L32 71.5H43.1Z"/></svg>',
     grid: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg>',
+    cap: '<svg viewBox="0 0 24 24"><path d="m12 4.5 9.5 4.5-9.5 4.5L2.5 9Z"/><path d="M6.5 11.5v4.2c0 1.2 2.6 2.8 5.5 2.8s5.5-1.6 5.5-2.8v-4.2"/><path d="M21.5 9v5.5"/></svg>',
     layers: '<svg viewBox="0 0 24 24"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8Z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5"/><path d="m3.5 16.5 8.5 4.5 8.5-4.5"/></svg>',
     code: '<svg viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.4 5.5l-2.8 13"/></svg>',
     plane: '<svg viewBox="0 0 24 24"><path d="M20.5 3.5 10.8 13.2M20.5 3.5l-6.2 17-3.5-7.3-7.3-3.5Z"/></svg>',
@@ -45,6 +47,7 @@
   const APPS = [
     { label: "Dotnapps", view: "studio", icon: "logo", g: ["#3a3a3f", "#0d0d0f"] },
     { label: "Business OS", view: "bos", icon: "grid", g: ["#6ea2ff", "#2f5fe0"] },
+    { label: "Edlanx", view: "edlanx", icon: "cap", g: ["#ffcf5c", "#e8890c"] },
     { label: "Work", view: "work", icon: "layers", g: ["#ff9a6c", "#f2542d"] },
     { label: "Services", view: "services", icon: "code", g: ["#9a82ff", "#4b2fd6"] },
     { label: "Contact", view: "contact", icon: "plane", g: ["#4fdca3", "#14975f"] },
@@ -137,8 +140,9 @@
     if (!stack || !hasGsap) return;
     const PHRASES = [
       "Hey, I’m glad you’re here.", "Still here.", "Nice cursor.", "You found me.",
-      "Let’s build something.", "Hover achieved.", "I ship products.", "Not a bot. Mostly.",
+      "Let’s build something.", "Hover achieved.", "Dotnapps ships. Edlanx teaches.", "Not a bot. Mostly.",
       "This is intentional.", "Please, stop!", "Good hover technique.", "Ask me about Business OS.",
+      "Started in a college room.",
     ];
     let i = Math.floor(Math.random() * PHRASES.length);
     const show = () => {
@@ -165,7 +169,7 @@
     const layer = $("[data-skill-burst]");
     if (!trigger || !layer || !hasGsap) return;
 
-    const SKILLS = ["Product Strategy", "SaaS", "AI Agents", "MVPs", "Web Apps", "Automation", "UX Design", "Cloud", "Business OS", "Fintech", "Healthtech", "Growth", "Shipping fast", "Team Building"];
+    const SKILLS = ["UI / UX", "Flutter", "AI Agents", "Generative AI", "AI Automation", "Web Apps", "App Architecture", "Software Development", "SaaS", "Business OS", "Edtech", "Real Estate Suite", "Bengaluru", "Learn by doing"];
     const PALETTE = [
       { bg: "rgba(255,224,230,.92)", ink: "#8b3354", sh: "rgba(139,51,84,.16)" },
       { bg: "rgba(228,231,255,.92)", ink: "#4650b8", sh: "rgba(70,80,184,.18)" },
@@ -393,6 +397,7 @@
     about: { title: "About", color: "#4f8dff" },
     studio: { title: "Dotnapps", color: "#6a6aff" },
     bos: { title: "Business OS", color: "#2f5fe0" },
+    edlanx: { title: "Edlanx", color: "#e8890c" },
     work: { title: "Work", color: "#f2542d" },
     services: { title: "Services", color: "#6a49e8" },
     contact: { title: "Contact", color: "#14b57a" },

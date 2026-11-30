@@ -209,8 +209,30 @@ body:not([data-view="home"]) .back { display: inline-flex; }
 .about .ch.on { opacity: 1; }
 .about .caret { display: inline-block; width: 0.09em; height: 0.95em; margin-left: 1px; vertical-align: -0.1em; background: var(--accent); animation: caret 0.9s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
-.about__cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; opacity: 0; transform: translateY(14px); transition: opacity 0.6s, transform 0.6s var(--ease-out); }
+.about__cta { display: flex; flex-direction: column; gap: 16px; margin-top: 18px; opacity: 0; transform: translateY(14px); transition: opacity 0.6s, transform 0.6s var(--ease-out); }
 .about__cta.in { opacity: 1; transform: none; }
+.about__row { display: flex; flex-wrap: wrap; gap: 10px; }
+.tag { padding: 6px 13px; border-radius: 10px; font-size: 13.5px; font-weight: 500; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.tag--soft { background: transparent; border: 1px solid var(--card-line); color: var(--muted); }
+
+/* Edlanx */
+.wordmark { font-size: clamp(44px, 7vw, 72px); font-weight: 700; letter-spacing: -0.06em; line-height: 1; color: #e8890c; }
+.scholar { margin-top: 12px; padding: clamp(24px, 4vw, 44px); border-radius: 28px; background: var(--card-bg); border: 1px solid var(--card-line); display: grid; gap: 28px; }
+.scholar__eyebrow { color: var(--muted); font-size: 14.5px; margin-bottom: 10px; }
+.scholar h2 { font-size: clamp(28px, 4vw, 48px); letter-spacing: -0.045em; line-height: 1.05; }
+.scholar__body { display: grid; grid-template-columns: minmax(200px, 0.8fr) 1.4fr; gap: 20px; align-items: stretch; }
+.stat--big { background: transparent; border-color: color-mix(in srgb, #e8890c 45%, var(--card-line)); }
+.stat--big b { color: #e8890c; }
+.perks { display: flex; flex-wrap: wrap; gap: 10px; align-content: center; }
+.perks li { padding: 11px 18px; border-radius: 999px; border: 1px solid var(--card-line); font-size: 16px; font-weight: 500; }
+
+/* Quote + connect list */
+.quote { margin: 12px 0 0; padding: clamp(26px, 4vw, 44px); border-radius: 28px; border: 1px solid var(--card-line); display: grid; gap: 14px; justify-items: start; }
+.quote__eyebrow { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; }
+.quote__text { font-size: clamp(24px, 3.4vw, 42px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; max-width: 22ch; }
+.quote__sub { color: var(--muted); font-size: 16px; line-height: 1.5; max-width: 52ch; }
+.connect { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 860px; margin: 36px auto 0; }
+.connect li { padding: 20px 22px; border-radius: 18px; background: var(--card-bg); border: 1px solid var(--card-line); font-size: 17px; font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; }
 
 /* Case studies */
 .case__hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 2vh; }
@@ -304,9 +326,12 @@ body:not([data-view="home"]) .back { display: inline-flex; }
 @media (max-width: 720px) {
   .dock { display: none; }
   .hero { padding-bottom: 40px; }
-  .hero__apps { display: grid; grid-template-columns: repeat(4, 64px); justify-content: center; gap: 20px 18px; margin-top: 10px; }
+  .hero__apps { display: grid; grid-template-columns: repeat(5, 58px); justify-content: center; gap: 18px 14px; margin-top: 10px; }
+  .scholar__body { grid-template-columns: 1fr; }
+  .connect { grid-template-columns: 1fr; }
   .m-app { text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 12px; font-weight: 500; }
-  .m-app .dock__tile { width: 60px; height: 60px; }
+  .m-app .dock__tile { width: 58px; height: 58px; }
+  .m-app { font-size: 11.5px; text-align: center; }
   .screen__inner { padding-top: 84px; padding-bottom: 60px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .facts { grid-template-columns: 1fr; }
@@ -315,7 +340,7 @@ body:not([data-view="home"]) .back { display: inline-flex; }
   .work-card__art { min-height: 170px; order: 0; }
   .switcher__btn { height: 38px; }
 }
-@media (max-width: 420px) { .hero__apps { grid-template-columns: repeat(4, 58px); gap: 18px 12px; } .m-app .dock__tile { width: 56px; height: 56px; } }
+@media (max-width: 420px) { .hero__apps { grid-template-columns: repeat(5, 54px); gap: 16px 10px; } .m-app .dock__tile { width: 54px; height: 54px; } }
 
 /* ── Reduced motion ────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {

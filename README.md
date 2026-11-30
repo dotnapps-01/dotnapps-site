@@ -28,7 +28,7 @@ from it and marked `noindex` while it is a draft**.
 
 - `founder/index.html`, `styles.css`, `script.js`; GSAP + MorphSVG and DM Sans are
   self-hosted in `founder/vendor` and `founder/fonts` (no CDN, no build step).
-- One page with views (About, Dotnapps, Business OS, Work, Services, Contact) opened
+- One page with views (About, Dotnapps, Business OS, Edlanx, Work, Services, Contact) opened
   from a glass dock (icon grid on phones). Routing is hash-based, so the browser
   back button and deep links like `/founder#bos` work.
 - Motion: word-stagger hero intro, SVG morph page transition, skill-pill burst from the
@@ -36,7 +36,8 @@ from it and marked `noindex` while it is a draft**.
   scroll reveals, counters, marquee, custom cursor, light/dark theme. All of it respects
   `prefers-reduced-motion`.
 - **Change the name, email and social links in the `CONFIG` object at the top of
-  `founder/script.js`.** Text marked `[like this]` in `index.html` is a placeholder.
+  `founder/script.js`.** The copy is written from the founder's LinkedIn profile; edit it in
+  `founder/index.html` (the typed About text is the `<template id="about-template">`).
 - The hero portrait is `founder/assets/avatar.webp` (640×640). Replace that file to change it.
 - Preview: `python3 -m http.server 8080`, then open `http://localhost:8080/founder/`.
 
