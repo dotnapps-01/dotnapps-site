@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Founder — Dotnapps</title>
+  <meta name="description" content="Founder of Dotnapps — a product and engineering studio that also runs Business OS, its own suite of business apps.">
+  <!-- Draft: remove this line when the details are final and you want search engines to index it. -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ececeb">
+  <meta property="og:title" content="Founder — Dotnapps">
+  <meta property="og:description" content="Product and engineering founder. Building software and Business OS at Dotnapps.">
+  <meta property="og:image" content="/og.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/founder/fonts/dm-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/founder/styles.css">
+  <script>
+    /* Set the theme before first paint so there is no flash. */
+    (function () {
+      var t = "light";
+      try { t = localStorage.getItem("founder-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body data-view="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="cursor-dot" data-cursor-dot aria-hidden="true"></div>
+  <div class="skill-burst" data-skill-burst aria-hidden="true"></div>
+
+  <!-- Morphing page-transition overlay -->
+  <div class="page-transition" aria-hidden="true">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+      <path d="M0,100 C30,100 70,100 100,100 L100,100 L0,100 Z"/>
+    </svg>
+  </div>
+
+  <header class="page-header">
+    <div class="switcher" role="group" aria-label="Site controls">
+      <button class="switcher__btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/></svg>
+      </button>
+      <button class="switcher__btn switcher__about" type="button" data-view-toggle="about"><span>about</span></button>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <main class="hero" id="main">
+    <div class="hero__content">
+      <div class="hero__identity">
+        <div class="hero__avatar-stack" data-avatar tabindex="0" role="img" aria-label="Founder portrait placeholder. Hover or tap for a message.">
+          <!-- Replace this block with <img class="hero__avatar" src="/founder/assets/avatar.png" alt="" width="320" height="320"> when you have a photo. -->
+          <div class="hero__avatar">
+            <svg viewBox="26 27.4 48 45.1" aria-hidden="true"><path d="M27 28.4H43.1V43.8H27Z M47.6 28.4H59.3L73 42.1V66.3L67.9 71.5H56.2V42.4H47.6Z M43.1 47.9L27 54.7V67.2L32 71.5H43.1Z"/></svg>
+          </div>
+          <div class="avatar-bubble" aria-hidden="true">
+            <div class="avatar-bubble__content">
+              <span class="avatar-bubble__text"></span>
+              <span class="avatar-bubble__tail"></span>
+            </div>
+          </div>
+        </div>
+        <p class="hero__name" data-bind="name">Founder Name</p>
+      </div>
+
+      <h1 class="hero__title">
+        <span class="hero__line">
+          <span class="hero__copy">Product</span>
+          <button class="hero__stack" type="button" data-stack-trigger aria-label="Reveal skills">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 10 16 17 3 10Z"/><path d="M3 15.5 16 22.5 29 15.5"/><path d="M3 21 16 28 29 21"/></svg>
+          </button>
+          <span class="hero__copy">&amp; engineering</span>
+        </span>
+        <span class="hero__line words-stagger" data-words>founder at Dotnapps</span>
+      </h1>
+
+      <nav class="hero__apps" aria-label="Primary links" data-mobile-apps></nav>
+    </div>
+  </main>
+
+  <!-- VIEWS -->
+  <section class="screen" id="screen" aria-hidden="true">
+    <div class="screen__inner">
+
+      <!-- ABOUT -->
+      <article class="panel panel--about" data-panel="about" aria-label="About the founder" hidden>
+        <div class="about">
+          <div class="about__copy" data-about-typing aria-live="off"></div>
+          <template id="about-template">
+            <p class="about__p about__p--lead">Hi there 👋</p>
+            <p class="about__p">I’m <strong data-bind="name">Founder Name</strong>, founder of <a href="#studio" data-view-toggle="studio">Dotnapps</a> — a product &amp; engineering studio that designs and builds software for other companies: web apps, SaaS products, MVPs and AI agents.</p>
+            <p class="about__p">Alongside client work we run our own product line, <a href="#bos" data-view-toggle="bos">Business OS</a> — an AI-powered operating system for a whole business, with 22 apps on one login.</p>
+            <p class="about__p">[Add your story here — where you started, what pushed you to found Dotnapps, and what you care about when you build.]</p>
+            <p class="about__p">I believe in shipping real products, not just decks. If you have something to build, I’d love to hear about it.</p>
+            <p class="about__p">Let’s connect</p>
+          </template>
+          <div class="about__cta">
+            <a class="badge badge--link" data-bind-href="linkedin" target="_blank" rel="noreferrer noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5v9M5 5.6v.1M9.5 18.5v-9M9.5 13c0-2.2 1.5-3.5 3.3-3.5s3.2 1.2 3.2 3.6v5.4"/></svg>LinkedIn</a>
+            <a class="badge badge--link" data-bind-href="instagram" target="_blank" rel="noreferrer noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.8 7.3v.1"/></svg>Instagram</a>
+            <a class="badge badge--link" data-bind-mailto="email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 6 7.5-6"/></svg>Email</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- DOTNAPPS -->
+      <article class="panel case" data-panel="studio" aria-label="Dotnapps" hidden>
+        <header class="case__hero reveal">
+          <svg class="case__logo" viewBox="26 27.4 48 45.1" aria-hidden="true"><path d="M27 28.4H43.1V43.8H27Z M47.6 28.4H59.3L73 42.1V66.3L67.9 71.5H56.2V42.4H47.6Z M43.1 47.9L27 54.7V67.2L32 71.5H43.1Z"/></svg>
+          <div class="badge">Founder</div>
+          <p class="case__years">[Year] — present</p>
+          <p class="case__summary">Dotnapps designs and builds software for other companies, and runs Business OS, its own suite of business apps.</p>
+          <p class="case__meta">Visit <a href="https://www.dotnapps.com" target="_blank" rel="noreferrer noopener">dotnapps.com</a></p>
+        </header>
+
+        <section class="case__headline reveal">
+          <h2>Unlock your digital potential.</h2>
+          <p>I started Dotnapps to be the team a business calls when it needs software that actually ships — from the first prototype to a product people rely on every day. We work two ways: done-for-you services for businesses that want to be online fast, and custom builds for teams that need something of their own.</p>
+        </section>
+
+        <section class="stats" aria-label="Dotnapps at a glance">
+          <div class="stat reveal"><b data-count="24">24</b><span>custom-build services</span></div>
+          <div class="stat reveal"><b data-count="5">5</b><span>practices under one roof</span></div>
+          <div class="stat reveal"><b data-count="22">22</b><span>Business OS apps</span></div>
+          <div class="stat reveal"><b data-count="1">1</b><span>login for everything</span></div>
+        </section>
+
+        <section class="facts reveal" aria-label="Role details">
+          <div class="fact"><span>Role</span><b>Founder &amp; product lead</b></div>
+          <div class="fact"><span>Focus</span><b>Software, AI agents and a business OS</b></div>
+          <div class="fact"><span>Base</span><b>India-first, working globally</b></div>
+        </section>
+      </article>
+
+      <!-- BUSINESS OS -->
+      <article class="panel case" data-panel="bos" aria-label="Business OS" hidden>
+        <header class="case__hero reveal">
+          <svg class="case__logo case__logo--grid" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="18" height="18" rx="5"/><rect x="26" y="4" width="18" height="18" rx="5"/><rect x="4" y="26" width="18" height="18" rx="5"/><rect x="26" y="26" width="18" height="18" rx="5"/></svg>
+          <div class="badge">Our own product</div>
+          <p class="case__years">India-first</p>
+          <p class="case__summary">Business OS is an AI-powered operating system for your whole business: 22 apps for sales, finance, people, operations, support, analytics and teamwork — one login, one set of information.</p>
+        </header>
+
+        <section class="case__headline reveal">
+          <h2>Fewer apps, that work together.</h2>
+          <p>Most teams stitch together a dozen tools that never quite agree. Business OS puts them on one platform, so a lead becomes an invoice becomes a report without anyone copying and pasting between tabs.</p>
+        </section>
+
+        <section class="cards cards--grid cards--three" aria-label="Business OS app groups">
+          <article class="card reveal"><h3>Sales &amp; Marketing</h3><p>Capture leads, follow up automatically and see what is actually closing.</p></article>
+          <article class="card reveal"><h3>Finance &amp; Operations</h3><p>Invoicing, expenses and day-to-day operations in the same place.</p></article>
+          <article class="card reveal"><h3>People</h3><p>Hiring, onboarding and team records without the spreadsheet sprawl.</p></article>
+          <article class="card reveal"><h3>Work &amp; Collaboration</h3><p>Tasks, projects and conversations that stay connected to the work.</p></article>
+          <article class="card reveal"><h3>Support &amp; Knowledge</h3><p>Answer customers faster and keep what your team knows findable.</p></article>
+          <article class="card reveal"><h3>Intelligence &amp; Automation</h3><p>AI built into every app, plus automations that run while you sleep.</p></article>
+        </section>
+      </article>
+
+      <!-- WORK -->
+      <article class="panel case" data-panel="work" aria-label="Selected work" hidden>
+        <header class="case__hero case__hero--text reveal">
+          <p class="case__intro">We build for the way your industry works — shipped products, not just designs. <span class="note">[Swap these cards for your real case studies.]</span></p>
+        </header>
+        <ol class="work-list">
+          <li class="work-card reveal"><div class="work-card__copy"><div class="work-card__meta"><span class="badge">Industry</span><span class="badge">Product &amp; Software</span></div><h2>Fintech &amp; Payments</h2><p>Secure, compliant products for moving and managing money — from onboarding flows to dashboards the finance team trusts.</p></div><div class="work-card__art art--1" aria-hidden="true"></div></li>
+          <li class="work-card reveal"><div class="work-card__copy"><div class="work-card__meta"><span class="badge">Industry</span><span class="badge">AI &amp; Automation</span></div><h2>Healthtech &amp; Clinics</h2><p>Booking, records and patient follow-up that take work off the front desk, including WhatsApp and voice AI.</p></div><div class="work-card__art art--2" aria-hidden="true"></div></li>
+          <li class="work-card reveal"><div class="work-card__copy"><div class="work-card__meta"><span class="badge">Industry</span><span class="badge">Digital Transformation</span></div><h2>Logistics &amp; Supply Chain</h2><p>Tracking, dispatch and reporting tools that replace phone calls and spreadsheets with one live view.</p></div><div class="work-card__art art--3" aria-hidden="true"></div></li>
+          <li class="work-card reveal"><div class="work-card__copy"><div class="work-card__meta"><span class="badge">Industry</span><span class="badge">Design &amp; Experience</span></div><h2>Retail &amp; E-commerce</h2><p>Online stores and storefront tools designed to turn browsers into buyers, and buyers into regulars.</p></div><div class="work-card__art art--4" aria-hidden="true"></div></li>
+          <li class="work-card reveal"><div class="work-card__copy"><div class="work-card__meta"><span class="badge">Industry</span><span class="badge">SaaS &amp; MVPs</span></div><h2>B2B SaaS &amp; PropTech</h2><p>From the first MVP to a multi-tenant product — including a real estate suite for agents and developers.</p></div><div class="work-card__art art--5" aria-hidden="true"></div></li>
+        </ol>
+      </article>
+
+      <!-- SERVICES -->
+      <article class="panel case" data-panel="services" aria-label="Services" hidden>
+        <header class="case__hero case__hero--text reveal">
+          <p class="case__intro">Ready-made services, or built to order — <strong>24 custom-build services across five practices.</strong></p>
+        </header>
+
+        <section class="cards cards--grid cards--five" aria-label="Practices">
+          <article class="card reveal"><span class="card__n">01</span><h3>Product &amp; Software Development</h3><p>Web apps, SaaS products and MVPs, built end to end.</p></article>
+          <article class="card reveal"><span class="card__n">02</span><h3>AI &amp; Automation</h3><p>AI agents, WhatsApp and voice assistants, workflow automation.</p></article>
+          <article class="card reveal"><span class="card__n">03</span><h3>Design &amp; Digital Experience</h3><p>Interfaces and brand experiences people enjoy using.</p></article>
+          <article class="card reveal"><span class="card__n">04</span><h3>Digital Transformation</h3><p>Move paper, spreadsheets and phone calls onto software.</p></article>
+          <article class="card reveal"><span class="card__n">05</span><h3>Technology &amp; Growth</h3><p>Cloud, performance and the tech that helps you scale.</p></article>
+        </section>
+
+        <section class="marquee reveal" aria-label="Ready-made services">
+          <h2 class="marquee__title">Ready-made, done for you</h2>
+          <div class="marquee__row" aria-hidden="true"><div class="marquee__track" data-marquee></div></div>
+          <ul class="sr-only">
+            <li>Websites</li><li>Online booking</li><li>WhatsApp AI</li><li>Voice AI</li><li>Lead follow-up</li><li>CRM &amp; invoicing</li><li>Online stores</li><li>Real estate suite</li>
+          </ul>
+        </section>
+      </article>
+
+      <!-- CONTACT -->
+      <article class="panel case" data-panel="contact" aria-label="Contact" hidden>
+        <header class="case__hero case__hero--text reveal">
+          <h2 class="contact__title">Have something to build?</h2>
+          <p class="case__intro">Tell me a little about it. This opens an email to me with your note filled in.</p>
+        </header>
+        <form class="form reveal" data-contact-form novalidate>
+          <label>Your name<input name="name" type="text" autocomplete="name" required></label>
+          <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+          <label>What are you building?<textarea name="msg" rows="5" required></textarea></label>
+          <button class="btn" type="submit"><span>Send</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+
+    </div>
+    <button class="back" type="button" data-view-toggle="home" aria-label="Back to home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg><span>Back</span>
+    </button>
+  </section>
+
+  <!-- DOCK -->
+  <nav class="dock" aria-label="Primary links">
+    <div class="dock__glass"><ul class="dock__track" data-dock></ul></div>
+  </nav>
+
+  <noscript><p class="noscript">This portfolio needs JavaScript. You can still reach the founder at <a href="mailto:hello@dotnapps.com">hello@dotnapps.com</a>.</p></noscript>
+
+  <script src="/founder/vendor/gsap.min.js"></script>
+  <script src="/founder/vendor/MorphSVGPlugin.min.js"></script>
+  <script src="/founder/script.js"></script>
+</body>
+</html>

@@ -20,6 +20,27 @@ dependencies — open it in a browser or serve the folder statically.
   `prefers-reduced-motion`
 - Responsive from ~320px up
 
+## Founder portfolio (`/founder`)
+
+A separate, self-contained personal portfolio for the Dotnapps founder, in
+[`founder/`](founder/). It does not touch the company site and is **not linked
+from it and marked `noindex` while it is a draft**.
+
+- `founder/index.html`, `styles.css`, `script.js`; GSAP + MorphSVG and DM Sans are
+  self-hosted in `founder/vendor` and `founder/fonts` (no CDN, no build step).
+- One page with views (About, Dotnapps, Business OS, Work, Services, Contact) opened
+  from a glass dock (icon grid on phones). Routing is hash-based, so the browser
+  back button and deep links like `/founder#bos` work.
+- Motion: word-stagger hero intro, SVG morph page transition, skill-pill burst from the
+  stack icon, avatar speech bubble, macOS-style dock magnification, typed About copy,
+  scroll reveals, counters, marquee, custom cursor, light/dark theme. All of it respects
+  `prefers-reduced-motion`.
+- **Change the name, email and social links in the `CONFIG` object at the top of
+  `founder/script.js`.** Text marked `[like this]` in `index.html` is a placeholder.
+- To use a photo, replace the avatar block in `index.html` (there is a comment) with an
+  `<img class="hero__avatar" src="/founder/assets/avatar.png" alt="">`.
+- Preview: `python3 -m http.server 8080`, then open `http://localhost:8080/founder/`.
+
 ## Chat assistant
 
 A floating chat widget on every page: an AI assistant (BLOOP) first, with a
