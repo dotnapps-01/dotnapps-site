@@ -7,7 +7,6 @@
     name: "Vikasvarun R M",
     email: "founder@dotnapps.com",
     linkedin: "https://www.linkedin.com/in/vikasvarunrm",
-    instagram: "https://www.instagram.com/dotnapps",
     edlanx: "https://www.edlanx.com",
     siteTitle: "Vikasvarun R M — Founder, Dotnapps & Edlanx",
   };
@@ -40,7 +39,6 @@
     code: '<svg viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.4 5.5l-2.8 13"/></svg>',
     plane: '<svg viewBox="0 0 24 24"><path d="M20.5 3.5 10.8 13.2M20.5 3.5l-6.2 17-3.5-7.3-7.3-3.5Z"/></svg>',
     in: '<svg viewBox="0 0 24 24"><path d="M5.5 9.5v9M5.5 5.6v.1M10 18.5v-9M10 13.2c0-2.3 1.5-3.7 3.4-3.7s3.1 1.3 3.1 3.7v5.3"/></svg>',
-    ig: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.8"/><circle cx="12" cy="12" r="3.7"/><path d="M16.9 7.2v.1"/></svg>',
     mail: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.6"/><path d="m4.5 7.6 7.5 6 7.5-6"/></svg>',
   };
 
@@ -53,7 +51,6 @@
     { label: "Contact", view: "contact", icon: "plane", g: ["#4fdca3", "#14975f"] },
     { divider: true },
     { label: "LinkedIn", href: CONFIG.linkedin, icon: "in", g: ["#3b95e6", "#0a56a5"] },
-    { label: "Instagram", href: CONFIG.instagram, icon: "ig", g: ["#fbb04b", "#d6249f"] },
     { label: "Email", href: "mailto:" + CONFIG.email, icon: "mail", g: ["#a4a4aa", "#5f5f64"] },
   ];
 
