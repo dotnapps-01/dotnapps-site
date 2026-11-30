@@ -5,7 +5,7 @@
 
   const CONFIG = {
     name: "Founder Name",
-    email: "hello@dotnapps.com",
+    email: "founder@dotnapps.com",
     linkedin: "https://www.linkedin.com/in/vikasvarunrm",
     instagram: "https://www.instagram.com/dotnapps",
     siteTitle: "Founder — Dotnapps",
