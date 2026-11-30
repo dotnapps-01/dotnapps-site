@@ -37,8 +37,7 @@ from it and marked `noindex` while it is a draft**.
   `prefers-reduced-motion`.
 - **Change the name, email and social links in the `CONFIG` object at the top of
   `founder/script.js`.** Text marked `[like this]` in `index.html` is a placeholder.
-- To use a photo, replace the avatar block in `index.html` (there is a comment) with an
-  `<img class="hero__avatar" src="/founder/assets/avatar.png" alt="">`.
+- The hero portrait is `founder/assets/avatar.webp` (640×640). Replace that file to change it.
 - Preview: `python3 -m http.server 8080`, then open `http://localhost:8080/founder/`.
 
 ## Chat assistant
