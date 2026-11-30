@@ -19,8 +19,6 @@
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   const phone = window.matchMedia("(max-width: 720px)");
   const hasGsap = typeof window.gsap !== "undefined";
-  const hasMorph = hasGsap && typeof window.MorphSVGPlugin !== "undefined";
-  if (hasMorph) window.gsap.registerPlugin(window.MorphSVGPlugin);
 
   /* ── Bind CONFIG into the page ───────────────── */
   const bind = (root) => {
@@ -388,29 +386,18 @@
   };
   aboutCopy.addEventListener("pointerdown", () => { skipTyping = true; });
 
-  /* ── Router + morph transition ───────────────── */
+  /* ── Router + soft-fade transition ───────────── */
   const VIEWS = {
     home: { title: CONFIG.siteTitle },
-    about: { title: "About", color: "#4f8dff" },
-    studio: { title: "Dotnapps", color: "#6a6aff" },
-    bos: { title: "Business OS", color: "#2f5fe0" },
-    edlanx: { title: "Edlanx", color: "#e8890c" },
-    work: { title: "Work", color: "#f2542d" },
-    services: { title: "Services", color: "#6a49e8" },
-    contact: { title: "Contact", color: "#14b57a" },
+    about: { title: "About" },
+    studio: { title: "Dotnapps" },
+    bos: { title: "Business OS" },
+    edlanx: { title: "Edlanx" },
+    work: { title: "Work" },
+    services: { title: "Services" },
+    contact: { title: "Contact" },
   };
-  const SHAPES = {
-    collapsed: "M0,100 C30,100 70,100 100,100 L100,100 L0,100 Z",
-    crest: "M0,100 C25,-12 75,-12 100,100 L100,100 L0,100 Z",
-    covered: "M0,0 C30,0 70,0 100,0 L100,100 L0,100 Z",
-  };
-
-  /* The three shapes share one structure, so a straight point-to-point morph is exact (and symmetric). */
-  const morph = (shape) => ({ shape, type: "linear", shapeIndex: 0 });
-
   const panels = new Map($$("[data-panel]").map((p) => [p.dataset.panel, p]));
-  const overlay = $(".page-transition");
-  const overlayPath = $("path", overlay);
   const mainEl = $("#main");
   let current = "home";
   let animating = false;
@@ -443,43 +430,36 @@
     }
   };
 
-  const resetOverlay = () => {
+  /* Soft fade: the outgoing screen blurs and fades, the incoming one eases in. No shapes, no colour. */
+  let fadeTl = null;
+  const resetFx = () => {
     animating = false;
-    if (!hasMorph) return;
-    window.gsap.set(overlay, { autoAlpha: 0 });
-    window.gsap.set(overlayPath, { attr: { d: SHAPES.collapsed } });
+    fadeTl = null;
+    if (hasGsap) window.gsap.set([mainEl, screen], { clearProps: "opacity,filter,transform" });
   };
 
   const transition = (target) => {
-    const instant = !hasMorph || reduceMotion.matches;
-    if (instant) { applyView(target); return; }
+    if (!hasGsap || reduceMotion.matches) { applyView(target); return; }
     const g = window.gsap;
 
-    if (animating) { // quick second click: skip straight there
-      g.killTweensOf([overlay, overlayPath]);
-      resetOverlay();
+    if (animating) { // quick second click: cancel the running fade (including its pending page swap) and go straight there
+      if (fadeTl) fadeTl.kill();
+      resetFx();
       applyView(target);
       return;
     }
 
     animating = true;
     const opening = target !== "home";
-    const color = VIEWS[opening ? target : current].color;
-    g.killTweensOf([overlay, overlayPath]);
-    g.set(overlay, { autoAlpha: 1 });
-    g.set(overlayPath, { fill: color, attr: { d: opening ? SHAPES.collapsed : SHAPES.covered } });
-
-    const tl = g.timeline({ onComplete: resetOverlay });
-    if (opening) {
-      tl.to(overlayPath, { duration: 0.46, morphSVG: morph(SHAPES.crest), ease: "power2.in" })
-        .to(overlayPath, { duration: 0.42, morphSVG: morph(SHAPES.covered), ease: "power2.out" })
-        .add(() => applyView(target))
-        .to(overlay, { autoAlpha: 0, delay: 0.08, duration: 0.45, ease: "power1.out" });
-    } else {
-      applyView("home");
-      tl.to(overlayPath, { duration: 0.4, morphSVG: morph(SHAPES.crest), ease: "power2.in" })
-        .to(overlayPath, { duration: 0.38, morphSVG: morph(SHAPES.collapsed), ease: "power2.out" });
-    }
+    const outEl = opening ? mainEl : screen;
+    const inEl = opening ? screen : mainEl;
+    fadeTl = g.timeline({ onComplete: resetFx })
+      .to(outEl, { opacity: 0, scale: opening ? 0.98 : 1.02, filter: "blur(10px)", duration: 0.3, ease: "power1.in" })
+      .add(() => {
+        applyView(target);
+        g.set(inEl, { opacity: 0, scale: opening ? 1.02 : 0.98, filter: "blur(10px)" });
+      })
+      .to(inEl, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" });
   };
 
   const go = (view, { push = true } = {}) => {
@@ -508,7 +488,6 @@
     if (target !== current) transition(target);
   });
 
-  resetOverlay();
   const initial = location.hash.slice(1);
   if (VIEWS[initial] && initial !== "home") applyView(initial);
   else applyView("home");

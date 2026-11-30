@@ -27,12 +27,12 @@ A separate, self-contained personal portfolio for the Dotnapps founder, in
 (canonical URL, `ProfilePage` JSON-LD and a `sitemap.xml` entry); it is not linked from
 the company site's navigation yet.
 
-- `founder/index.html`, `styles.css`, `script.js`; GSAP + MorphSVG and DM Sans are
+- `founder/index.html`, `styles.css`, `script.js`; GSAP and DM Sans are
   self-hosted in `founder/vendor` and `founder/fonts` (no CDN, no build step).
 - One page with views (About, Dotnapps, Business OS, Edlanx, Work, Services, Contact) opened
   from a glass dock (icon grid on phones). Routing is hash-based, so the browser
   back button and deep links like `/founder#bos` work.
-- Motion: word-stagger hero intro, SVG morph page transition, skill-pill burst from the
+- Motion: word-stagger hero intro, soft blur-fade page transition, skill-pill burst from the
   stack icon, avatar speech bubble, macOS-style dock magnification, typed About copy,
   scroll reveals, counters, marquee, custom cursor, light/dark theme. All of it respects
   `prefers-reduced-motion`.
