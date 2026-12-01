@@ -465,6 +465,14 @@
   let animating = false;
   let lastToggle = null;
 
+  /* Focus goes back to the icon you used only for keyboard navigation. Touch and mouse users get no ring:
+     browsers (iOS Safari especially) draw a focus box around an element that script focuses. */
+  let keyboardNav = false;
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Tab" || e.key === "Enter" || e.key === " " || e.key.startsWith("Arrow")) keyboardNav = true;
+  }, true);
+  window.addEventListener("pointerdown", () => { keyboardNav = false; }, true);
+
   /* views that live under another page: the dock highlights the parent */
   const PARENT = { bos: "products" };
 
@@ -490,8 +498,10 @@
       if (view === "about") startAbout();
       panel.tabIndex = -1;
       panel.focus({ preventScroll: true });
-    } else if (lastToggle && document.body.contains(lastToggle) && lastToggle.offsetParent !== null) {
+    } else if (keyboardNav && lastToggle && document.body.contains(lastToggle) && lastToggle.offsetParent !== null) {
       lastToggle.focus({ preventScroll: true });
+    } else if (document.activeElement && document.activeElement !== document.body) {
+      document.activeElement.blur();   // nothing should look selected after a tap or click
     }
   };
 
