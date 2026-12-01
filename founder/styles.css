@@ -539,3 +539,31 @@ body { text-rendering: geometricPrecision; }
 .sent__check path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw-stroke 0.5s var(--ease-out) 0.45s forwards; }
 @keyframes draw-stroke { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .sent__check circle, .sent__check path { stroke-dashoffset: 0 !important; } .tl__dot { transform: scale(1); } }
+
+/* ── Three kinds of icon ─────────────────────────────────────────────────────
+   Companies: large brand-coloured tiles.  Pages: small light tiles with a coloured line icon.
+   Links out: small round dark (light in dark mode) buttons. Same app-icon feel, clearly different jobs. */
+.dock__track { align-items: center; }
+.mark { font-weight: 700; letter-spacing: -0.05em; line-height: 1; font-size: 38px; margin-top: -3px; }
+
+.dock__item.k-co .dock__tile { width: 62px; height: 62px; border-radius: 27%; }
+.dock__item.k-pg .dock__tile { width: 48px; height: 48px; border-radius: 15px; }
+.dock__item.k-ln .dock__tile { width: 42px; height: 42px; }
+.k-pg .dock__tile { background: var(--glass-bg); border: 1px solid var(--card-line); box-shadow: none; color: var(--g2); }
+:root[data-theme="dark"] .k-pg .dock__tile { color: var(--g1); }
+.k-pg .dock__tile svg { stroke-width: 1.7; }
+.k-ln .dock__tile { border-radius: 50%; background: var(--page-fg); color: var(--page-bg); box-shadow: none; }
+
+@media (max-width: 720px) {
+  .hero__apps { display: flex; flex-direction: column; align-items: center; gap: 22px; width: min(100%, 346px); grid-template-columns: none; margin-top: 0; }
+  .grp { display: flex; justify-content: center; gap: 16px; }
+  .grp--pg { gap: 8px; }
+  .grp--ln { gap: 26px; }
+  .m-app.k-co { width: 76px; font-size: 0.78rem; font-weight: 700; color: var(--page-fg); }
+  .m-app.k-pg { width: 54px; }
+  .m-app.k-ln { width: 66px; font-size: 0.7rem; }
+  .m-app.k-co .dock__tile { width: 68px; height: 68px; border-radius: 27%; }
+  .m-app.k-pg .dock__tile { width: 48px; height: 48px; border-radius: 15px; }
+  .m-app.k-ln .dock__tile { width: 44px; height: 44px; }
+  .m-app .mark { font-size: 42px; }
+}

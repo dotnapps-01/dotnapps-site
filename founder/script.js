@@ -68,7 +68,7 @@
   const ICONS = {
     logo: '<svg class="fill" viewBox="26 27.4 48 45.1"><path d="M27 28.4H43.1V43.8H27Z M47.6 28.4H59.3L73 42.1V66.3L67.9 71.5H56.2V42.4H47.6Z M43.1 47.9L27 54.7V67.2L32 71.5H43.1Z"/></svg>',
     grid: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg>',
-    cap: '<svg viewBox="0 0 24 24"><path d="m12 4.5 9.5 4.5-9.5 4.5L2.5 9Z"/><path d="M6.5 11.5v4.2c0 1.2 2.6 2.8 5.5 2.8s5.5-1.6 5.5-2.8v-4.2"/><path d="M21.5 9v5.5"/></svg>',
+    ed: '<span class="mark" aria-hidden="true">e</span>',
     route: '<svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></svg>',
     pen: '<svg viewBox="0 0 24 24"><path d="m4 20 1-4.2L16.6 4.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.2 19Z"/><path d="m14.5 6.3 3.2 3.2M4 20l4.2-1"/></svg>',
     layers: '<svg viewBox="0 0 24 24"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8Z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5"/><path d="m3.5 16.5 8.5 4.5 8.5-4.5"/></svg>',
@@ -78,19 +78,20 @@
     mail: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.6"/><path d="m4.5 7.6 7.5 6 7.5-6"/></svg>',
   };
 
+  /* kind: co = a company, pg = a page on this site, ln = a link out. Each kind gets its own look. */
   const APPS = [
-    { label: "Dotnapps", view: "studio", icon: "logo", g: ["#3a3a3f", "#0d0d0f"] },
-    { label: "Business OS", view: "bos", icon: "grid", g: ["#6ea2ff", "#2f5fe0"] },
-    { label: "Edlanx", view: "edlanx", icon: "cap", g: ["#ffcf5c", "#e8890c"] },
-    { label: "Work", view: "work", icon: "layers", g: ["#ff9a6c", "#f2542d"] },
-    { label: "Services", view: "services", icon: "code", g: ["#9a82ff", "#4b2fd6"] },
-    { label: "Journey", view: "journey", icon: "route", g: ["#5ad6ee", "#1590b3"] },
-    { label: "Writing", view: "writing", icon: "pen", g: ["#ff93ad", "#df3f6c"] },
-    { label: "Contact", view: "contact", icon: "plane", g: ["#4fdca3", "#14975f"] },
-    { divider: true },
-    { label: "LinkedIn", href: CONFIG.linkedin, icon: "in", g: ["#3b95e6", "#0a56a5"] },
-    { label: "Email", href: "mailto:" + CONFIG.email, icon: "mail", g: ["#a4a4aa", "#5f5f64"] },
+    { label: "Dotnapps", kind: "co", view: "studio", icon: "logo", g: ["#3a3a3f", "#0d0d0f"] },
+    { label: "Business OS", kind: "co", view: "bos", icon: "grid", g: ["#6ea2ff", "#2f5fe0"] },
+    { label: "Edlanx", kind: "co", view: "edlanx", icon: "ed", g: ["#ffcf5c", "#e8890c"] },
+    { label: "Work", kind: "pg", view: "work", icon: "layers", g: ["#ff9a6c", "#f2542d"] },
+    { label: "Services", kind: "pg", view: "services", icon: "code", g: ["#9a82ff", "#4b2fd6"] },
+    { label: "Journey", kind: "pg", view: "journey", icon: "route", g: ["#5ad6ee", "#1590b3"] },
+    { label: "Writing", kind: "pg", view: "writing", icon: "pen", g: ["#ff93ad", "#df3f6c"] },
+    { label: "Contact", kind: "pg", view: "contact", icon: "plane", g: ["#4fdca3", "#14975f"] },
+    { label: "LinkedIn", kind: "ln", href: CONFIG.linkedin, icon: "in", g: ["#3b95e6", "#0a56a5"] },
+    { label: "Email", kind: "ln", href: "mailto:" + CONFIG.email, icon: "mail", g: ["#a4a4aa", "#5f5f64"] },
   ];
+  const KINDS = ["co", "pg", "ln"];
 
   const tile = (app) =>
     `<span class="dock__tile" style="--g1:${app.g[0]};--g2:${app.g[1]}">${ICONS[app.icon]}</span>`;
@@ -101,15 +102,14 @@
       : `href="${app.href}" ${app.href.startsWith("mailto:") ? "" : 'target="_blank" rel="noreferrer noopener"'}`;
 
   const dockTrack = $("[data-dock]");
-  dockTrack.innerHTML = APPS.map((a) =>
-    a.divider
-      ? '<li class="dock__divider" aria-hidden="true"><span></span></li>'
-      : `<li class="dock__item"><a class="dock__link" ${linkAttrs(a)} aria-label="${a.label}">${tile(a)}<span class="dock__label">${a.label}</span></a></li>`
-  ).join("");
+  dockTrack.innerHTML = KINDS.map((k) => APPS.filter((a) => a.kind === k)
+    .map((a) => `<li class="dock__item k-${k}"><a class="dock__link" ${linkAttrs(a)} aria-label="${a.label}">${tile(a)}<span class="dock__label">${a.label}</span></a></li>`)
+    .join(""))
+    .join('<li class="dock__divider" aria-hidden="true"><span></span></li>');
 
-  $("[data-mobile-apps]").innerHTML = APPS.filter((a) => !a.divider)
-    .map((a) => `<a class="m-app" ${linkAttrs(a)} aria-label="${a.label}">${tile(a)}<span>${a.label}</span></a>`)
-    .join("");
+  $("[data-mobile-apps]").innerHTML = KINDS.map((k) => `<div class="grp grp--${k}">` + APPS.filter((a) => a.kind === k)
+    .map((a) => `<a class="m-app k-${k}" ${linkAttrs(a)} aria-label="${a.label}">${tile(a)}<span>${a.label}</span></a>`)
+    .join("") + "</div>").join("");
 
   /* ── Theme ───────────────────────────────────── */
   const root = document.documentElement;
@@ -271,17 +271,19 @@
     const tiles = links.map((l) => $(".dock__tile", l));
     let rest = [];
     let raf = 0;
-    const SIZE = 54, MAX = 0.62, SIGMA = 66;
+    let widths = [];
+    const MAX = 0.62, SIGMA = 66;
 
     const measure = () => {
       tiles.forEach((t) => (t.style.transform = ""));
       rest = tiles.map((t) => { const b = t.getBoundingClientRect(); return b.left + b.width / 2; });
+      widths = tiles.map((t) => t.offsetWidth);
     };
     const track = $("[data-dock]");
     const apply = (px) => {
       raf = 0;
       const scales = rest.map((cx) => 1 + MAX * Math.exp(-((px - cx) ** 2) / (2 * SIGMA * SIGMA)));
-      const extra = scales.map((s) => (s - 1) * SIZE);
+      const extra = scales.map((s, i) => (s - 1) * widths[i]);
       const total = extra.reduce((a, b) => a + b, 0);
       // Widen the glass by the same amount so the magnified tiles stay inside it.
       // Tiles keep their layout position (the dock is centred), only their transform moves.
