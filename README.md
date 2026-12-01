@@ -40,6 +40,9 @@ the company site's navigation yet.
   `founder/script.js`.** The copy is written from the founder's LinkedIn profile; edit it in
   `founder/index.html` (the typed About text is the `<template id="about-template">`).
 - The hero portrait is `founder/assets/avatar.webp` (640×640). Replace that file to change it.
+- **Icons come in three kinds** (`kind` in `APPS`, `founder/script.js`): `co` companies (large brand tiles),
+  `pg` pages on this site (small light tiles) and `ln` links out (small round buttons). Add an app by adding
+  one line with its kind; the dock and the phone grid group themselves.
 - **Contact form** posts to the company site's `/api/lead` as a `contact` lead from page `/founder`, so it
   lands in the admin's Leads tab (and the CRM webhook if enabled) like the other forms. It does not email
   anyone; if the lead system is unavailable or the form is paused it opens an email to the founder instead.
