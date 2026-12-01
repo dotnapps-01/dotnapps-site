@@ -141,4 +141,17 @@ document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click',
   }
 }));
 
+// Inside the floating window (content.js iframe): scale the whole UI to fit the frame.
+if (window !== top) {
+  Object.assign(document.body.style, { width: 'max-content', margin: '0 auto' }); // centred when the frame is wider than the UI
+  const fit = () => {
+    document.body.style.zoom = 1;
+    const { width, height } = document.body.getBoundingClientRect();
+    document.body.style.zoom = Math.min(innerWidth / width, innerHeight / height);
+  };
+  addEventListener('resize', fit);
+  document.addEventListener('click', () => setTimeout(fit)); // ƒ(x) and tab switches change the natural size
+  fit();
+}
+
 render();
