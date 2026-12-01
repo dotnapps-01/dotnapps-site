@@ -594,3 +594,17 @@ body { text-rendering: geometricPrecision; }
 .el-ink { fill: var(--page-fg); }
 .el-orange { fill: var(--edlanx); }
 .k-co .dock__tile svg.rocket { width: 60%; height: 60%; }
+
+/* ── Hero roles: two lines, one role each (CEO of Dotnapps, MD of Edlanx) ─────────
+   Plain flowing text now (the flex version dropped word spaces). On phones each role
+   breaks into two short lines at the same size, with a little air between the roles. */
+.hero__title { display: block; text-align: center; }
+.hero__line { display: block; }
+.hero__line + .hero__line { margin-top: 0.04em; }
+.nb { white-space: nowrap; }
+.br-m { display: none; }
+.hero__stack { vertical-align: -0.07em; margin-inline: 0.05em 0.02em; }
+@media (max-width: 720px) {
+  .br-m { display: inline; }
+  .hero__line + .hero__line { margin-top: 0.3em; }
+}
