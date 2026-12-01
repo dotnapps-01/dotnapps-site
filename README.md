@@ -29,7 +29,7 @@ the company site's navigation yet.
 
 - `founder/index.html`, `styles.css`, `script.js`; GSAP and DM Sans are
   self-hosted in `founder/vendor` and `founder/fonts` (no CDN, no build step).
-- One page with views (About, Dotnapps, Business OS, Edlanx, Work, Services, Contact) opened
+- One page with views (About, Dotnapps, Business OS, Edlanx, Work, Services, Journey, Writing, Contact) opened
   from a glass dock (icon grid on phones). Routing is hash-based, so the browser
   back button and deep links like `/founder#bos` work.
 - Motion: word-stagger hero intro, soft blur-fade page transition, skill-pill burst from the
@@ -40,7 +40,17 @@ the company site's navigation yet.
   `founder/script.js`.** The copy is written from the founder's LinkedIn profile; edit it in
   `founder/index.html` (the typed About text is the `<template id="about-template">`).
 - The hero portrait is `founder/assets/avatar.webp` (640×640). Replace that file to change it.
-- Preview: `python3 -m http.server 8080`, then open `http://localhost:8080/founder/`.
+- **Contact form** posts to the company site's `/api/lead` as a `contact` lead from page `/founder`, so it
+  lands in the admin's Leads tab (and the CRM webhook if enabled) like the other forms. It does not email
+  anyone; if the lead system is unavailable or the form is paused it opens an email to the founder instead.
+  The optional "I'm reaching out as" chip is added to the message as a `[Topic]` prefix.
+- **Book a call:** set `bookingUrl` in `founder/script.js` (a Cal.com, Calendly or Google Calendar link).
+  While it is empty the buttons stay hidden.
+- **Writing page:** add posts to `CONFIG.posts` in `founder/script.js` (title, optional quote and excerpt, url).
+- **Share image:** `founder/assets/og.png` (1200×630) is used for link previews on LinkedIn, WhatsApp and X.
+- **Journey page:** the timeline is plain HTML in `founder/index.html` (`data-panel="journey"`).
+- Preview: `python3 -m http.server 8080`, then open `http://localhost:8080/founder/` (the contact form needs
+  `npx vercel dev` to reach `/api/lead`; without it the form falls back to email).
 
 ## Chat assistant
 
