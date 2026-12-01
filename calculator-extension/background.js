@@ -5,7 +5,7 @@ chrome.contextMenus.onClicked.addListener(async (_info, tab) => {
   try {
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js'] });
   } catch {
-    // Restricted page (chrome://, Web Store): show "!" on this tab's icon; it clears when the tab navigates.
-    await chrome.action.setBadgeText({ tabId: tab.id, text: '!' });
+    // Scripts can't run on New Tab, chrome:// or the Web Store, so open a small standalone window instead.
+    await chrome.windows.create({ url: 'popup.html?fit', type: 'popup', width: 300, height: 480 });
   }
 });
