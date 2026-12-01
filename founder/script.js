@@ -7,6 +7,8 @@
     name: "Vikasvarun R M",
     email: "founder@dotnapps.com",
     linkedin: "https://www.linkedin.com/in/vikasvarunrm",
+    instagram: "https://www.instagram.com/thisisvikasvarun",
+    reddit: "https://www.reddit.com/u/Initial-Variation158/s/DBXiAr45Yj",
     edlanx: "https://www.edlanx.com",
     /* Paste a Cal.com / Calendly / Google Calendar booking link here and "Book a call" buttons appear. Empty = hidden. */
     bookingUrl: "",
@@ -68,27 +70,32 @@
   const ICONS = {
     logo: '<svg class="fill" viewBox="26 27.4 48 45.1"><path d="M27 28.4H43.1V43.8H27Z M47.6 28.4H59.3L73 42.1V66.3L67.9 71.5H56.2V42.4H47.6Z M43.1 47.9L27 54.7V67.2L32 71.5H43.1Z"/></svg>',
     grid: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg>',
-    ed: '<span class="mark" aria-hidden="true">e</span>',
+    ed: '<svg class="fill rocket" viewBox="0 0 100 87"><path fill-rule="evenodd" d="M36 85.3C36.1 84.9 36.7 81.6 37.5 78C38.3 74.4 38.9 71.2 39 70.8C39 69.2 34.8 70.1 30 72.5L25.1 75L18 63C9 47.8 9.2 48.3 12.9 47.5C16.7 46.7 17.2 45.9 16.1 42.8C15.4 40.9 14.2 40.3 8.4 39.5L1.5 38.5L6.8 33.2C14.1 25.8 22.6 22 33.2 21.3C40.8 20.7 41.8 20.4 47.6 16.3C60.9 7 77.6 1.5 90.6 2.2C94.6 2.4 98.2 2.8 98.6 3.2C100 4.7 96.5 17.8 92.4 25.9C87.4 35.9 80.3 44.2 71.5 50.6C65.7 54.7 65 55.6 63 61.5C59.7 71.4 53.8 78.9 46 82.9C41.9 85.1 36 86.5 36 85.3ZM79.1 29.1C84.6 23.5 80.8 14 73 14C68.7 14 64 18.7 64 23C64 27.3 68.7 32 73 32C75.2 32 77.1 31.1 79.1 29.1Z"/></svg>',
     route: '<svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></svg>',
     pen: '<svg viewBox="0 0 24 24"><path d="m4 20 1-4.2L16.6 4.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.2 19Z"/><path d="m14.5 6.3 3.2 3.2M4 20l4.2-1"/></svg>',
+    box: '<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>',
     layers: '<svg viewBox="0 0 24 24"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8Z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5"/><path d="m3.5 16.5 8.5 4.5 8.5-4.5"/></svg>',
     code: '<svg viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.4 5.5l-2.8 13"/></svg>',
     plane: '<svg viewBox="0 0 24 24"><path d="M20.5 3.5 10.8 13.2M20.5 3.5l-6.2 17-3.5-7.3-7.3-3.5Z"/></svg>',
     in: '<svg viewBox="0 0 24 24"><path d="M5.5 9.5v9M5.5 5.6v.1M10 18.5v-9M10 13.2c0-2.3 1.5-3.7 3.4-3.7s3.1 1.3 3.1 3.7v5.3"/></svg>',
+    ig: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.8"/><circle cx="12" cy="12" r="3.7"/><path d="M16.9 7.2v.1"/></svg>',
+    reddit: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="14.2" rx="7.6" ry="5"/><circle cx="4.9" cy="11" r="1.5"/><circle cx="19.1" cy="11" r="1.5"/><path d="m12 9.2.9-4.7 3.9 1"/><circle cx="17.9" cy="5.7" r="1.2"/><circle cx="9.2" cy="13.4" r=".5"/><circle cx="14.8" cy="13.4" r=".5"/><path d="M9.3 16.1c1.6 1.1 4 1.1 5.4 0"/></svg>',
     mail: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.6"/><path d="m4.5 7.6 7.5 6 7.5-6"/></svg>',
   };
 
   /* kind: co = a company, pg = a page on this site, ln = a link out. Each kind gets its own look. */
   const APPS = [
     { label: "Dotnapps", kind: "co", view: "studio", icon: "logo", g: ["#3a3a3f", "#0d0d0f"] },
-    { label: "Business OS", kind: "co", view: "bos", icon: "grid", g: ["#6ea2ff", "#2f5fe0"] },
-    { label: "Edlanx", kind: "co", view: "edlanx", icon: "ed", g: ["#ffcf5c", "#e8890c"] },
+    { label: "Edlanx", kind: "co", view: "edlanx", icon: "ed", g: ["#ff7a3d", "#ff4700"] },
+    { label: "Products", kind: "pg", view: "products", icon: "box", g: ["#6ea2ff", "#2f5fe0"] },
     { label: "Work", kind: "pg", view: "work", icon: "layers", g: ["#ff9a6c", "#f2542d"] },
     { label: "Services", kind: "pg", view: "services", icon: "code", g: ["#9a82ff", "#4b2fd6"] },
     { label: "Journey", kind: "pg", view: "journey", icon: "route", g: ["#5ad6ee", "#1590b3"] },
     { label: "Writing", kind: "pg", view: "writing", icon: "pen", g: ["#ff93ad", "#df3f6c"] },
     { label: "Contact", kind: "pg", view: "contact", icon: "plane", g: ["#4fdca3", "#14975f"] },
     { label: "LinkedIn", kind: "ln", href: CONFIG.linkedin, icon: "in", g: ["#3b95e6", "#0a56a5"] },
+    { label: "Instagram", kind: "ln", href: CONFIG.instagram, icon: "ig", g: ["#fbb04b", "#d6249f"] },
+    { label: "Reddit", kind: "ln", href: CONFIG.reddit, icon: "reddit", g: ["#ff7a45", "#ff4500"] },
     { label: "Email", kind: "ln", href: "mailto:" + CONFIG.email, icon: "mail", g: ["#a4a4aa", "#5f5f64"] },
   ];
   const KINDS = ["co", "pg", "ln"];
@@ -433,6 +440,7 @@
     home: { title: CONFIG.siteTitle },
     about: { title: "About" },
     studio: { title: "Dotnapps" },
+    products: { title: "Products" },
     bos: { title: "Business OS" },
     edlanx: { title: "Edlanx" },
     work: { title: "Work" },
@@ -447,6 +455,9 @@
   let animating = false;
   let lastToggle = null;
 
+  /* views that live under another page: the dock highlights the parent */
+  const PARENT = { bos: "products" };
+
   const applyView = (view) => {
     const leaving = current;
     current = view;
@@ -457,7 +468,7 @@
     screen.inert = view === "home";
     screen.scrollTop = 0;
     $$("[data-view-toggle]").forEach((el) => {
-      if (el.dataset.viewToggle === view && view !== "home") el.setAttribute("aria-current", "page");
+      if (el.dataset.viewToggle === (PARENT[view] || view) && view !== "home") el.setAttribute("aria-current", "page");
       else el.removeAttribute("aria-current");
     });
     document.title = view === "home" ? CONFIG.siteTitle : `${VIEWS[view].title} — ${CONFIG.siteTitle}`;

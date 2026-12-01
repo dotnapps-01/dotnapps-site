@@ -6,6 +6,7 @@
 @font-face { font-family: "DM Sans"; src: url("/founder/fonts/dm-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 
 :root {
+  --edlanx: #ff4700;
   --page-bg: #ececeb;
   --page-fg: #161616;
   --muted: rgba(22, 22, 22, 0.56);
@@ -211,13 +212,12 @@ body:not([data-view="home"]) .back { display: inline-flex; }
 .tag--soft { background: transparent; border: 1px solid var(--card-line); color: var(--muted); }
 
 /* Edlanx */
-.wordmark { font-size: clamp(44px, 7vw, 72px); font-weight: 700; letter-spacing: -0.06em; line-height: 1; color: #e8890c; }
 .scholar { margin-top: 12px; padding: clamp(24px, 4vw, 44px); border-radius: 28px; background: var(--card-bg); border: 1px solid var(--card-line); display: grid; gap: 28px; }
 .scholar__eyebrow { color: var(--muted); font-size: 14.5px; margin-bottom: 10px; }
 .scholar h2 { font-size: clamp(28px, 4vw, 48px); letter-spacing: -0.045em; line-height: 1.05; }
 .scholar__body { display: grid; grid-template-columns: minmax(200px, 0.8fr) 1.4fr; gap: 20px; align-items: stretch; }
-.stat--big { background: transparent; border-color: color-mix(in srgb, #e8890c 45%, var(--card-line)); }
-.stat--big b { color: #e8890c; }
+.stat--big { background: transparent; border-color: color-mix(in srgb, var(--edlanx) 45%, var(--card-line)); }
+.stat--big b { color: var(--edlanx); }
 .perks { display: flex; flex-wrap: wrap; gap: 10px; align-content: center; }
 .perks li { padding: 11px 18px; border-radius: 999px; border: 1px solid var(--card-line); font-size: 16px; font-weight: 500; }
 
@@ -544,7 +544,6 @@ body { text-rendering: geometricPrecision; }
    Companies: large brand-coloured tiles.  Pages: small light tiles with a coloured line icon.
    Links out: small round dark (light in dark mode) buttons. Same app-icon feel, clearly different jobs. */
 .dock__track { align-items: center; }
-.mark { font-weight: 700; letter-spacing: -0.05em; line-height: 1; font-size: 38px; margin-top: -3px; }
 
 .dock__item.k-co .dock__tile { width: 62px; height: 62px; border-radius: 27%; }
 .dock__item.k-pg .dock__tile { width: 48px; height: 48px; border-radius: 15px; }
@@ -558,12 +557,40 @@ body { text-rendering: geometricPrecision; }
   .hero__apps { display: flex; flex-direction: column; align-items: center; gap: 22px; width: min(100%, 346px); grid-template-columns: none; margin-top: 0; }
   .grp { display: flex; justify-content: center; gap: 16px; }
   .grp--pg { gap: 8px; }
-  .grp--ln { gap: 26px; }
+  .grp--ln { gap: 8px; }
   .m-app.k-co { width: 76px; font-size: 0.78rem; font-weight: 700; color: var(--page-fg); }
   .m-app.k-pg { width: 54px; }
   .m-app.k-ln { width: 66px; font-size: 0.7rem; }
   .m-app.k-co .dock__tile { width: 68px; height: 68px; border-radius: 27%; }
   .m-app.k-pg .dock__tile { width: 48px; height: 48px; border-radius: 15px; }
   .m-app.k-ln .dock__tile { width: 44px; height: 44px; }
-  .m-app .mark { font-size: 42px; }
 }
+
+/* ── Products page, and the way back from a product ─────────────────────────── */
+.products { display: grid; gap: 14px; max-width: 760px; margin: clamp(32px, 6vh, 56px) auto 0; }
+.product { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(18px, 3vw, 32px); align-items: start; padding: clamp(22px, 3.5vw, 36px); border-radius: 28px; border: 1px solid var(--card-line); background: var(--card-bg); transition: transform 0.45s var(--ease-out), box-shadow 0.45s; }
+.product:hover { transform: translateY(-4px); box-shadow: var(--glass-shadow); }
+.product__icon { width: clamp(64px, 9vw, 88px); aspect-ratio: 1; border-radius: 27%; display: grid; place-items: center; background: linear-gradient(160deg, #6ea2ff, #2f5fe0); box-shadow: 0 10px 22px rgba(47, 95, 224, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+.product__icon svg { width: 52%; height: 52%; fill: none; stroke: #fff; stroke-width: 3.4; stroke-linejoin: round; }
+.product__body { display: grid; gap: 12px; justify-items: start; min-width: 0; }
+.product__eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #2f5fe0; }
+:root[data-theme="dark"] .product__eyebrow { color: #7aa8ff; }
+.product h2 { font-size: clamp(1.7rem, 2.6vw + 0.9rem, 2.6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+.product__text { color: var(--muted); line-height: 1.55; max-width: 52ch; }
+.product .btn { margin-top: 6px; text-decoration: none; height: 46px; padding: 0 22px; font-size: 1rem; }
+@media (max-width: 560px) { .product { grid-template-columns: 1fr; } }
+
+.crumb { display: inline-flex; align-items: center; gap: 4px; margin: 0 0 6px; font-size: 0.9rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 0.2s, transform 0.25s var(--ease-out); }
+.crumb svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.crumb:hover { color: var(--page-fg); transform: translateX(-3px); }
+
+/* six page icons no longer fit one row on a phone: two tidy rows of three */
+@media (max-width: 720px) {
+  .grp--pg { flex-wrap: wrap; max-width: 214px; column-gap: 14px; row-gap: 14px; }
+}
+
+/* Edlanx logo (traced from the brand artwork): ink follows the theme, the orange stays the brand orange */
+.edlanx-logo { display: block; width: min(380px, 78vw); height: auto; margin-inline: auto; overflow: visible; }
+.el-ink { fill: var(--page-fg); }
+.el-orange { fill: var(--edlanx); }
+.k-co .dock__tile svg.rocket { width: 60%; height: 60%; }
