@@ -8,6 +8,18 @@
     email: "founder@dotnapps.com",
     linkedin: "https://www.linkedin.com/in/vikasvarunrm",
     edlanx: "https://www.edlanx.com",
+    /* Paste a Cal.com / Calendly / Google Calendar booking link here and "Book a call" buttons appear. Empty = hidden. */
+    bookingUrl: "",
+    /* Writing page: one entry per post. Use a post's own link as `url` when you have it. */
+    posts: [
+      {
+        tag: "LinkedIn",
+        title: "Banks are starting to draw a line on AI agents.",
+        quote: "Cheap AI without guardrails isn’t a saving. It’s a risk.",
+        excerpt: "In the last few weeks, Citi has blocked third party AI agents from logging in to customer accounts, and Wells Fargo has made customers responsible for what their AI agents do…",
+        url: "https://www.linkedin.com/in/vikasvarunrm",
+      },
+    ],
     siteTitle: "Vikasvarun R M — Founder, Dotnapps & Edlanx",
   };
 
@@ -28,11 +40,37 @@
   };
   bind(document);
 
+  /* "Book a call" buttons stay hidden until a booking link is set in CONFIG */
+  if (CONFIG.bookingUrl) {
+    $$("[data-booking]").forEach((el) => { el.href = CONFIG.bookingUrl; el.hidden = false; });
+    $$("[data-booking-line]").forEach((el) => { el.hidden = false; });
+  }
+
+  /* Writing page: build the post list from CONFIG.posts */
+  (() => {
+    const list = $("[data-posts]");
+    if (!list) return;
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    CONFIG.posts.forEach((p) => {
+      const li = el("li", "post reveal");
+      li.appendChild(el("span", "badge", p.tag));
+      li.appendChild(el("h2", "post__title", p.title));
+      if (p.quote) li.appendChild(el("p", "post__quote", p.quote));
+      if (p.excerpt) li.appendChild(el("p", "post__excerpt", p.excerpt));
+      const a = el("a", "badge badge--link", "Read on " + p.tag);
+      a.href = p.url; a.target = "_blank"; a.rel = "noreferrer noopener";
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  })();
+
   /* ── Apps (dock + phone grid) ────────────────── */
   const ICONS = {
     logo: '<svg class="fill" viewBox="26 27.4 48 45.1"><path d="M27 28.4H43.1V43.8H27Z M47.6 28.4H59.3L73 42.1V66.3L67.9 71.5H56.2V42.4H47.6Z M43.1 47.9L27 54.7V67.2L32 71.5H43.1Z"/></svg>',
     grid: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg>',
     cap: '<svg viewBox="0 0 24 24"><path d="m12 4.5 9.5 4.5-9.5 4.5L2.5 9Z"/><path d="M6.5 11.5v4.2c0 1.2 2.6 2.8 5.5 2.8s5.5-1.6 5.5-2.8v-4.2"/><path d="M21.5 9v5.5"/></svg>',
+    route: '<svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></svg>',
+    pen: '<svg viewBox="0 0 24 24"><path d="m4 20 1-4.2L16.6 4.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.2 19Z"/><path d="m14.5 6.3 3.2 3.2M4 20l4.2-1"/></svg>',
     layers: '<svg viewBox="0 0 24 24"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8Z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5"/><path d="m3.5 16.5 8.5 4.5 8.5-4.5"/></svg>',
     code: '<svg viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.4 5.5l-2.8 13"/></svg>',
     plane: '<svg viewBox="0 0 24 24"><path d="M20.5 3.5 10.8 13.2M20.5 3.5l-6.2 17-3.5-7.3-7.3-3.5Z"/></svg>',
@@ -46,6 +84,8 @@
     { label: "Edlanx", view: "edlanx", icon: "cap", g: ["#ffcf5c", "#e8890c"] },
     { label: "Work", view: "work", icon: "layers", g: ["#ff9a6c", "#f2542d"] },
     { label: "Services", view: "services", icon: "code", g: ["#9a82ff", "#4b2fd6"] },
+    { label: "Journey", view: "journey", icon: "route", g: ["#5ad6ee", "#1590b3"] },
+    { label: "Writing", view: "writing", icon: "pen", g: ["#ff93ad", "#df3f6c"] },
     { label: "Contact", view: "contact", icon: "plane", g: ["#4fdca3", "#14975f"] },
     { divider: true },
     { label: "LinkedIn", href: CONFIG.linkedin, icon: "in", g: ["#3b95e6", "#0a56a5"] },
@@ -395,6 +435,8 @@
     edlanx: { title: "Edlanx" },
     work: { title: "Work" },
     services: { title: "Services" },
+    journey: { title: "Journey" },
+    writing: { title: "Writing" },
     contact: { title: "Contact" },
   };
   const panels = new Map($$("[data-panel]").map((p) => [p.dataset.panel, p]));
@@ -492,25 +534,61 @@
   if (VIEWS[initial] && initial !== "home") applyView(initial);
   else applyView("home");
 
-  /* ── Contact form → mailto ───────────────────── */
+  /* ── Contact form → leads dashboard (email as the fallback) ─────────────────
+     Posts to the company site's /api/lead as a "contact" lead from page /founder, so it lands in
+     the admin and the CRM like every other form. If that is unavailable, it opens an email instead. */
   (() => {
     const form = $("[data-contact-form]");
     if (!form) return;
-    const status = $(".form__status", form);
-    form.addEventListener("submit", (e) => {
+    const fields = $("[data-fields]", form), sent = $("[data-sent]", form), status = $("[data-status]", form);
+    const btn = $('button[type="submit"]', form), label = $("[data-send-label]", form);
+    const idle = Array.from(status.childNodes).map((n) => n.cloneNode(true));
+
+    const sendLead = async (payload) => {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 12000);
+      try {
+        const r = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: ctrl.signal });
+        return r.ok;
+      } catch (err) { return false; } finally { clearTimeout(timer); }
+    };
+
+    form.addEventListener("input", (e) => e.target.classList.remove("invalid"));
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (btn.disabled) return;
       const data = new FormData(form);
-      const bad = ["name", "email", "msg"].filter((k) => !String(data.get(k) || "").trim() || (k === "email" && !/^\S+@\S+\.\S+$/.test(data.get(k))));
-      $$("input, textarea", form).forEach((el) => el.classList.toggle("invalid", bad.includes(el.name)));
+      const v = (k) => String(data.get(k) || "").trim();
+      const bad = ["name", "email", "msg"].filter((k) => !v(k) || (k === "email" && !/^\S+@\S+\.\S+$/.test(v(k))));
+      ["name", "email", "msg"].forEach((k) => form.elements[k].classList.toggle("invalid", bad.includes(k)));
       if (bad.length) {
-        status.textContent = "Please fill in your name, a valid email and a few words about the project.";
-        if (hasGsap && !reduceMotion.matches) window.gsap.fromTo(form, { x: -8 }, { x: 0, duration: 0.5, ease: "elastic.out(1, 0.25)" });
+        status.textContent = "Please add your name, a valid email and a few words about what you have in mind.";
+        if (hasGsap && !reduceMotion.matches) window.gsap.fromTo(fields, { x: -8 }, { x: 0, duration: 0.5, ease: "elastic.out(1, 0.25)", clearProps: "transform" });
         return;
       }
-      const subject = encodeURIComponent("Project enquiry from " + data.get("name"));
-      const body = encodeURIComponent(`${data.get("msg")}\n\n— ${data.get("name")} (${data.get("email")})`);
-      status.textContent = "Opening your email app…";
+      const topic = v("topic");
+      const message = (topic ? `[${topic}] ` : "") + v("msg");
+      btn.disabled = true; label.textContent = "Sending…"; status.textContent = "";
+      const ok = await sendLead({ source: "contact", page: "/founder", name: v("name"), email: v("email"), message, website: v("website") });
+      btn.disabled = false; label.textContent = "Send";
+      if (ok) {
+        fields.hidden = true; sent.hidden = false;
+        $("[data-sent-email]", sent).textContent = v("email");
+        sent.focus({ preventScroll: true });
+        return;
+      }
+      status.textContent = "That didn’t go through, so your email app is opening instead.";
+      const subject = encodeURIComponent("Enquiry from " + v("name"));
+      const body = encodeURIComponent(`${message}\n\n— ${v("name")} (${v("email")})`);
       window.location.href = `mailto:${CONFIG.email}?subject=${subject}&body=${body}`;
+    });
+
+    $("[data-send-another]", form).addEventListener("click", () => {
+      form.reset();
+      sent.hidden = true; fields.hidden = false;
+      status.replaceChildren(...idle.map((n) => n.cloneNode(true))); bind(status);
+      form.elements.name.focus({ preventScroll: true });
     });
   })();
 })();

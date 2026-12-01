@@ -478,3 +478,64 @@ body { text-rendering: geometricPrecision; }
   .hero__line { gap: 0.1em; }
   .words-stagger { gap: 0.25em; }
 }
+
+/* ── Journey, Writing and the contact form upgrades ─────────────────────────── */
+.eyebrow { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.case__hero--text .contact__title { max-width: 18ch; text-wrap: balance; }
+
+/* timeline: a line that draws itself, dots that pop in as each step is revealed */
+.timeline { --tl-date: 7rem; position: relative; max-width: 760px; margin: clamp(32px, 6vh, 56px) auto 0; display: grid; gap: 30px; }
+.timeline::before { content: ""; position: absolute; top: 14px; bottom: 14px; left: calc(var(--tl-date) + 13px); width: 2px; border-radius: 2px; background: linear-gradient(var(--page-fg), color-mix(in srgb, var(--page-fg) 10%, transparent)); opacity: 0.4; transform-origin: top; animation: tl-draw 1.8s var(--ease-out) both; }
+.tl { display: grid; grid-template-columns: var(--tl-date) 28px minmax(0, 1fr); align-items: start; }
+.tl__date { font-size: 0.92rem; color: var(--muted); text-align: right; padding: 0.3em 14px 0 0; font-variant-numeric: tabular-nums; }
+.tl__dot { position: relative; width: 12px; height: 12px; margin-top: 0.5em; justify-self: center; border-radius: 50%; background: var(--page-bg); border: 2px solid var(--page-fg); transform: scale(0); }
+.tl.in .tl__dot { transform: scale(1); transition: transform 0.55s var(--ease-out) 0.12s; }
+.tl__body { padding-left: 14px; }
+.tl__body h3 { font-size: clamp(1.1rem, 0.5vw + 1rem, 1.35rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.tl__body p { color: var(--muted); margin-top: 6px; line-height: 1.55; font-size: 1rem; max-width: 52ch; }
+.tl--now .tl__dot { background: var(--accent); border-color: var(--accent); }
+.tl--now .tl__dot::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; animation: tl-pulse 2.6s ease-out 1.6s infinite; }
+@keyframes tl-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes tl-pulse { 0% { opacity: 0.6; transform: scale(0.6); } 70%, 100% { opacity: 0; transform: scale(1.5); } }
+@media (max-width: 560px) {
+  .timeline { --tl-date: 4.4rem; gap: 26px; }
+  .tl__date { font-size: 0.8rem; padding-right: 10px; }
+  .tl__body { padding-left: 10px; }
+}
+
+/* writing */
+.posts { display: grid; gap: 12px; max-width: 760px; margin: clamp(32px, 6vh, 56px) auto 0; }
+.post { padding: clamp(22px, 3.5vw, 36px); border-radius: 24px; border: 1px solid var(--card-line); background: var(--card-bg); display: grid; gap: 14px; justify-items: start; }
+.post__title { font-size: clamp(1.4rem, 2vw + 0.9rem, 2.1rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; text-wrap: balance; }
+.post__quote { font-size: clamp(1.05rem, 1vw + 0.8rem, 1.35rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; padding-left: 14px; border-left: 3px solid var(--accent); }
+.post__excerpt { color: var(--muted); line-height: 1.6; max-width: 60ch; }
+
+/* booking */
+.badge--solid { background: var(--page-fg); color: var(--page-bg); border-color: var(--page-fg); }
+.badge--solid:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.booking-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 12px; margin: 30px 0 0; color: var(--muted); }
+
+/* contact form: topic chips, honeypot, sent state */
+.form__fields { display: grid; gap: 16px; }
+.topics { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.topics legend { padding: 0; margin-bottom: 8px; font-size: 0.875rem; font-weight: 500; color: var(--muted); }
+.form .topic { position: relative; display: inline-block; cursor: pointer; font-size: 0.95rem; color: var(--page-fg); gap: 0; }
+.topic input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.topic span { display: inline-flex; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--card-line); background: var(--card-bg); font-weight: 500; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.topic:hover span { border-color: var(--page-fg); }
+.topic input:checked + span { background: var(--page-fg); color: var(--page-bg); border-color: var(--page-fg); }
+.topic input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.btn[disabled] { opacity: 0.6; cursor: progress; }
+.btn--ghost { background: transparent; color: var(--page-fg); border: 1px solid var(--card-line); }
+.btn--ghost:hover { border-color: var(--page-fg); }
+.sent { display: grid; justify-items: center; text-align: center; gap: 10px; padding: 36px 16px; outline: none; }
+.sent h3 { font-size: clamp(1.6rem, 2vw + 1rem, 2.4rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+.sent p { color: var(--muted); }
+.sent b { color: var(--page-fg); font-weight: 500; overflow-wrap: anywhere; }
+.sent .btn { margin-top: 10px; justify-self: center; }
+.sent__check { width: 64px; height: 64px; fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.sent__check circle { stroke-dasharray: 132; stroke-dashoffset: 132; animation: draw-stroke 0.7s var(--ease-out) forwards; }
+.sent__check path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw-stroke 0.5s var(--ease-out) 0.45s forwards; }
+@keyframes draw-stroke { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .sent__check circle, .sent__check path { stroke-dashoffset: 0 !important; } .tl__dot { transform: scale(1); } }

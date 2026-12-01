@@ -11,7 +11,14 @@
   <meta property="og:url" content="https://www.dotnapps.com/founder">
   <meta property="og:title" content="Vikasvarun R M — Founder, Dotnapps &amp; Edlanx">
   <meta property="og:description" content="Founder &amp; CEO of Dotnapps. Founder &amp; MD of Edlanx. Software that runs the business, education that makes people work-ready.">
-  <meta property="og:image" content="/founder/assets/avatar.webp">
+  <meta property="og:image" content="https://www.dotnapps.com/founder/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vikasvarun R M, Founder and CEO of Dotnapps and Edlanx">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vikasvarun R M — Founder, Dotnapps &amp; Edlanx">
+  <meta name="twitter:description" content="Software that runs the business. Education that makes people work-ready.">
+  <meta name="twitter:image" content="https://www.dotnapps.com/founder/assets/og.png">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/founder/fonts/dm-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -112,6 +119,7 @@
           <div class="about__cta">
             <div class="about__row">
               <a class="badge badge--link" data-bind-href="linkedin" target="_blank" rel="noreferrer noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5v9M5 5.6v.1M9.5 18.5v-9M9.5 13c0-2.2 1.5-3.5 3.3-3.5s3.2 1.2 3.2 3.6v5.4"/></svg>LinkedIn</a>
+              <a class="badge badge--link badge--solid" data-booking hidden target="_blank" rel="noreferrer noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/></svg>Book a call</a>
               <a class="badge badge--link" data-bind-mailto="email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 6 7.5-6"/></svg>Email</a>
             </div>
             <ul class="about__row about__tags" aria-label="Skills and background">
@@ -218,6 +226,36 @@
         </section>
       </article>
 
+      <!-- JOURNEY -->
+      <article class="panel case" data-panel="journey" aria-label="Journey" hidden>
+        <header class="case__hero case__hero--text reveal">
+          <p class="eyebrow">The path so far</p>
+          <h2 class="contact__title">From a college room to two companies.</h2>
+        </header>
+        <ol class="timeline">
+          <li class="tl reveal"><span class="tl__date">Aug 2021</span><span class="tl__dot" aria-hidden="true"></span><div class="tl__body"><h3>Starts B.Sc. Computer Technology</h3><p>Sri Krishna Adithya College of Arts and Science. Becomes Chairman of Computer Technology.</p></div></li>
+          <li class="tl reveal"><span class="tl__date">2023</span><span class="tl__dot" aria-hidden="true"></span><div class="tl__body"><h3>Two problems, up close</h3><p>In the final year of college in Coimbatore: small businesses struggling with scattered tools and manual work, and students graduating with degrees but not the skills companies actually need. The decision: solve both.</p></div></li>
+          <li class="tl reveal"><span class="tl__date">Oct 2023</span><span class="tl__dot" aria-hidden="true"></span><div class="tl__body"><h3>Dotnapps begins</h3><p>Founder &amp; CEO of a software studio that builds products and custom systems for growing businesses. The flagship product is Business OS.</p></div></li>
+          <li class="tl reveal"><span class="tl__date">Jun 2024</span><span class="tl__dot" aria-hidden="true"></span><div class="tl__body"><h3>Graduates</h3><p>B.Sc. Computer Technology, Computer Science (Aug 2021 – Jun 2024).</p></div></li>
+          <li class="tl reveal"><span class="tl__date">Nov 2025</span><span class="tl__dot" aria-hidden="true"></span><div class="tl__body"><h3>Edlanx begins</h3><p>Founder &amp; MD of Edlanx: industry-led programmes with colleges, and a scholarship programme in Bengaluru.</p></div></li>
+          <li class="tl tl--now reveal"><span class="tl__date">Today</span><span class="tl__dot" aria-hidden="true"></span><div class="tl__body"><h3>Two companies, one team in Bengaluru</h3><p>Dotnapps helps businesses grow. Edlanx helps people grow into the talent those businesses need.</p></div></li>
+        </ol>
+      </article>
+
+      <!-- WRITING -->
+      <article class="panel case" data-panel="writing" aria-label="Writing" hidden>
+        <header class="case__hero case__hero--text reveal">
+          <p class="eyebrow">Writing</p>
+          <p class="case__intro">Notes on building software and education companies in Bengaluru.</p>
+        </header>
+        <ol class="posts" data-posts></ol>
+        <aside class="quote reveal" aria-label="More writing">
+          <p class="quote__eyebrow">More on LinkedIn</p>
+          <p class="quote__sub">New posts appear on LinkedIn first. Follow along there.</p>
+          <a class="badge badge--link" data-bind-href="linkedin" target="_blank" rel="noreferrer noopener">Follow on LinkedIn</a>
+        </aside>
+      </article>
+
       <!-- WORK -->
       <article class="panel case" data-panel="work" aria-label="What Dotnapps builds" hidden>
         <header class="case__hero case__hero--text reveal">
@@ -235,7 +273,7 @@
           <p class="quote__eyebrow">Featured on LinkedIn</p>
           <p class="quote__text">“Cheap AI without guardrails isn’t a saving. It’s a risk.”</p>
           <p class="quote__sub">Banks are starting to draw a line on AI agents — thoughts from building in Bengaluru.</p>
-          <a class="badge badge--link" data-bind-href="linkedin" target="_blank" rel="noreferrer noopener">Read more on LinkedIn</a>
+          <a class="badge badge--link" href="#writing" data-view-toggle="writing">More in Writing</a>
         </aside>
       </article>
 
@@ -274,12 +312,30 @@
           <li>A student or professional ready to learn by doing</li>
           <li>A partner who wants to build something meaningful with us</li>
         </ul>
+        <p class="booking-line reveal" data-booking-line hidden>Prefer to talk? <a class="badge badge--link badge--solid" data-booking target="_blank" rel="noreferrer noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/></svg>Book a call</a></p>
         <form class="form reveal" data-contact-form novalidate>
-          <label>Your name<input name="name" type="text" autocomplete="name" required></label>
-          <label>Your email<input name="email" type="email" autocomplete="email" required></label>
-          <label>What would you like to talk about?<textarea name="msg" rows="5" required></textarea></label>
-          <button class="btn" type="submit"><span>Send</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <p class="form__status" role="status" aria-live="polite">This opens an email to <span data-bind="email">founder@dotnapps.com</span> with your note filled in.</p>
+          <div class="form__fields" data-fields>
+            <fieldset class="topics">
+              <legend>I’m reaching out as</legend>
+              <label class="topic"><input type="radio" name="topic" value="Business owner"><span>A business</span></label>
+              <label class="topic"><input type="radio" name="topic" value="College"><span>A college</span></label>
+              <label class="topic"><input type="radio" name="topic" value="Student or professional"><span>A student</span></label>
+              <label class="topic"><input type="radio" name="topic" value="Partner"><span>A partner</span></label>
+              <label class="topic"><input type="radio" name="topic" value="Something else"><span>Something else</span></label>
+            </fieldset>
+            <label>Your name<input id="f-name" name="name" type="text" autocomplete="name" required></label>
+            <label>Your email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+            <label>What would you like to talk about?<textarea id="f-msg" name="msg" rows="5" required></textarea></label>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn" type="submit"><span data-send-label>Send</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <p class="form__status" role="status" aria-live="polite" data-status>Goes straight to <span data-bind="email">founder@dotnapps.com</span>.</p>
+          </div>
+          <div class="sent" data-sent tabindex="-1" hidden>
+            <svg class="sent__check" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="m15 25 6.5 6.5L33 18"/></svg>
+            <h3>Message sent.</h3>
+            <p>Thank you. I’ll reply to <b data-sent-email></b>.</p>
+            <button class="btn btn--ghost" type="button" data-send-another>Send another</button>
+          </div>
         </form>
       </article>
 
