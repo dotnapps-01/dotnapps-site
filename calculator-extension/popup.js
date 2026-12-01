@@ -141,8 +141,8 @@ document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click',
   }
 }));
 
-// Inside the floating window (content.js iframe): scale the whole UI to fit the frame.
-if (window !== top) {
+// Floating window or standalone window (opened with ?fit): scale the whole UI to fit it.
+if (location.search === '?fit') {
   Object.assign(document.body.style, { width: 'max-content', margin: '0 auto' }); // centred when the frame is wider than the UI
   const fit = () => {
     document.body.style.zoom = 1;

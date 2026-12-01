@@ -6,7 +6,7 @@
   const host = document.createElement('div');
   host.id = 'pocketcalc-host';
   const root = host.attachShadow({ mode: 'open' });
-  const W = 330, H = 540;
+  const W = 270, H = 462;
   root.innerHTML = `
     <style>
       .win { box-sizing: border-box; position: fixed; left: ${Math.max(0, innerWidth - W - 40)}px; top: 80px; width: ${W}px; height: ${H}px;
@@ -24,7 +24,7 @@
       <iframe title="PocketCalc" allow="clipboard-write"></iframe>
       <div class="grip" title="Resize"></div>
     </div>`;
-  root.querySelector('iframe').src = chrome.runtime.getURL('popup.html');
+  root.querySelector('iframe').src = chrome.runtime.getURL('popup.html?fit');
   root.querySelector('.x').onclick = () => host.remove();
 
   const win = root.querySelector('.win');
