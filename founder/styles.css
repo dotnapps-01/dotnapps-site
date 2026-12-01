@@ -539,3 +539,44 @@ body { text-rendering: geometricPrecision; }
 .sent__check path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw-stroke 0.5s var(--ease-out) 0.45s forwards; }
 @keyframes draw-stroke { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .sent__check circle, .sent__check path { stroke-dashoffset: 0 !important; } .tl__dot { transform: scale(1); } }
+
+/* ── Visual hierarchy: names, labels and buttons each look different ───────────
+   Company names carry their brand colour. Static labels are plain text (no box).
+   Anything you can click is a real button: solid for the main action, outlined for the rest,
+   with an arrow that says where it goes (↗ leaves the site, → opens a page here). */
+:root { --c-studio: var(--page-fg); --c-bos: #2f5fe0; --c-edlanx: #d97706; }
+:root[data-theme="dark"] { --c-bos: #7aa8ff; --c-edlanx: #ffb547; }
+
+/* company names inside running text: bold, in colour, with a highlighter underline */
+.about__p a.co { font-weight: 700; text-decoration: none; color: var(--brand); background: linear-gradient(color-mix(in srgb, var(--brand) 26%, transparent), color-mix(in srgb, var(--brand) 26%, transparent)) 0 94% / 100% 0.36em no-repeat; transition: background-size 0.25s var(--ease-out); }
+.about__p a.co:hover { color: var(--brand); background-size: 100% 100%; }
+.co--studio { --brand: var(--c-studio); }
+.co--bos { --brand: var(--c-bos); }
+.co--edlanx { --brand: var(--c-edlanx); }
+
+/* the role line above each company's summary: coloured dot + small caps, not a button-shaped pill */
+.role { display: inline-flex; align-items: center; gap: 9px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand); }
+.role::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--brand); }
+.role--studio { --brand: var(--c-studio); }
+.role--bos { --brand: var(--c-bos); }
+.role--edlanx { --brand: var(--c-edlanx); }
+
+/* static labels (tags on work cards and posts): quiet text, no border, separated by a dot */
+.label { font-size: 0.76rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.work-card__meta { gap: 0; row-gap: 4px; align-items: center; }
+.work-card__meta .label + .label::before { content: "·"; margin: 0 0.65em; }
+.tag--soft { border: 0; background: none; padding-inline: 2px; }
+
+/* buttons */
+a.btn { text-decoration: none; }
+.btn--sm { height: 42px; padding: 0 18px; font-size: 0.95rem; gap: 8px; }
+.btn--sm svg { width: 17px; height: 17px; }
+.btn--sm:hover svg { transform: none; }
+.btn--outline { background: transparent; color: var(--page-fg); border: 1px solid color-mix(in srgb, var(--page-fg) 28%, transparent); }
+.btn--outline:hover { background: var(--page-fg); color: var(--page-bg); border-color: var(--page-fg); }
+.btn--sm:not(.btn--outline):hover { background: var(--accent); color: #fff; }
+.btn[target="_blank"]::after, .btn[data-view-toggle]::after { content: ""; flex: none; width: 14px; height: 14px; background: currentColor; transition: transform 0.25s var(--ease-out); -webkit-mask: var(--go-arrow) center / contain no-repeat; mask: var(--go-arrow) center / contain no-repeat; }
+.btn[target="_blank"] { --go-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E"); }
+.btn[data-view-toggle] { --go-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"); }
+.btn[target="_blank"]:hover::after { transform: translate(2px, -2px); }
+.btn[data-view-toggle]:hover::after { transform: translateX(3px); }

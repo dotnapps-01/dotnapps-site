@@ -53,11 +53,11 @@
     const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
     CONFIG.posts.forEach((p) => {
       const li = el("li", "post reveal");
-      li.appendChild(el("span", "badge", p.tag));
+      li.appendChild(el("span", "label", p.tag));
       li.appendChild(el("h2", "post__title", p.title));
       if (p.quote) li.appendChild(el("p", "post__quote", p.quote));
       if (p.excerpt) li.appendChild(el("p", "post__excerpt", p.excerpt));
-      const a = el("a", "badge badge--link", "Read on " + p.tag);
+      const a = el("a", "btn btn--sm", "Read on " + p.tag);
       a.href = p.url; a.target = "_blank"; a.rel = "noreferrer noopener";
       li.appendChild(a);
       list.appendChild(li);
