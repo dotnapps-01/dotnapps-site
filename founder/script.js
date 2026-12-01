@@ -158,9 +158,19 @@
   /* ── Hero intro ──────────────────────────────── */
   const wordsEl = $("[data-words]");
   if (wordsEl) {
-    wordsEl.setAttribute("aria-label", wordsEl.textContent);
-    wordsEl.innerHTML = wordsEl.textContent.split(/\s+/)
-      .map((w) => `<span class="w" aria-hidden="true">${w}</span>`).join(" ");
+    // "A B|C D": words animate in one by one; "|" is a line break on phones only
+    const groups = wordsEl.textContent.split("|").map((g) => g.trim());
+    wordsEl.setAttribute("aria-label", groups.join(" "));
+    wordsEl.replaceChildren();
+    groups.forEach((g, i) => {
+      if (i) { wordsEl.append(" "); const br = document.createElement("br"); br.className = "br-m"; wordsEl.append(br, " "); }
+      g.split(/\s+/).forEach((w, j) => {
+        if (j) wordsEl.append(" ");
+        const span = document.createElement("span");
+        span.className = "w"; span.setAttribute("aria-hidden", "true"); span.textContent = w;
+        wordsEl.append(span);
+      });
+    });
   }
   if (hasGsap && !reduceMotion.matches) {
     const g = window.gsap;
@@ -455,6 +465,14 @@
   let animating = false;
   let lastToggle = null;
 
+  /* Focus goes back to the icon you used only for keyboard navigation. Touch and mouse users get no ring:
+     browsers (iOS Safari especially) draw a focus box around an element that script focuses. */
+  let keyboardNav = false;
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Tab" || e.key === "Enter" || e.key === " " || e.key.startsWith("Arrow")) keyboardNav = true;
+  }, true);
+  window.addEventListener("pointerdown", () => { keyboardNav = false; }, true);
+
   /* views that live under another page: the dock highlights the parent */
   const PARENT = { bos: "products" };
 
@@ -480,8 +498,10 @@
       if (view === "about") startAbout();
       panel.tabIndex = -1;
       panel.focus({ preventScroll: true });
-    } else if (lastToggle && document.body.contains(lastToggle) && lastToggle.offsetParent !== null) {
+    } else if (keyboardNav && lastToggle && document.body.contains(lastToggle) && lastToggle.offsetParent !== null) {
       lastToggle.focus({ preventScroll: true });
+    } else if (document.activeElement && document.activeElement !== document.body) {
+      document.activeElement.blur();   // nothing should look selected after a tap or click
     }
   };
 
