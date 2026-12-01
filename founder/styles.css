@@ -567,3 +567,26 @@ body { text-rendering: geometricPrecision; }
   .m-app.k-ln .dock__tile { width: 44px; height: 44px; }
   .m-app .mark { font-size: 42px; }
 }
+
+/* ── Products page, and the way back from a product ─────────────────────────── */
+.products { display: grid; gap: 14px; max-width: 760px; margin: clamp(32px, 6vh, 56px) auto 0; }
+.product { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(18px, 3vw, 32px); align-items: start; padding: clamp(22px, 3.5vw, 36px); border-radius: 28px; border: 1px solid var(--card-line); background: var(--card-bg); transition: transform 0.45s var(--ease-out), box-shadow 0.45s; }
+.product:hover { transform: translateY(-4px); box-shadow: var(--glass-shadow); }
+.product__icon { width: clamp(64px, 9vw, 88px); aspect-ratio: 1; border-radius: 27%; display: grid; place-items: center; background: linear-gradient(160deg, #6ea2ff, #2f5fe0); box-shadow: 0 10px 22px rgba(47, 95, 224, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+.product__icon svg { width: 52%; height: 52%; fill: none; stroke: #fff; stroke-width: 3.4; stroke-linejoin: round; }
+.product__body { display: grid; gap: 12px; justify-items: start; min-width: 0; }
+.product__eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #2f5fe0; }
+:root[data-theme="dark"] .product__eyebrow { color: #7aa8ff; }
+.product h2 { font-size: clamp(1.7rem, 2.6vw + 0.9rem, 2.6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+.product__text { color: var(--muted); line-height: 1.55; max-width: 52ch; }
+.product .btn { margin-top: 6px; text-decoration: none; height: 46px; padding: 0 22px; font-size: 1rem; }
+@media (max-width: 560px) { .product { grid-template-columns: 1fr; } }
+
+.crumb { display: inline-flex; align-items: center; gap: 4px; margin: 0 0 6px; font-size: 0.9rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 0.2s, transform 0.25s var(--ease-out); }
+.crumb svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.crumb:hover { color: var(--page-fg); transform: translateX(-3px); }
+
+/* six page icons no longer fit one row on a phone: two tidy rows of three */
+@media (max-width: 720px) {
+  .grp--pg { flex-wrap: wrap; max-width: 214px; column-gap: 14px; row-gap: 14px; }
+}

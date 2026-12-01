@@ -71,6 +71,7 @@
     ed: '<span class="mark" aria-hidden="true">e</span>',
     route: '<svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></svg>',
     pen: '<svg viewBox="0 0 24 24"><path d="m4 20 1-4.2L16.6 4.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.2 19Z"/><path d="m14.5 6.3 3.2 3.2M4 20l4.2-1"/></svg>',
+    box: '<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>',
     layers: '<svg viewBox="0 0 24 24"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8Z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5"/><path d="m3.5 16.5 8.5 4.5 8.5-4.5"/></svg>',
     code: '<svg viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.4 5.5l-2.8 13"/></svg>',
     plane: '<svg viewBox="0 0 24 24"><path d="M20.5 3.5 10.8 13.2M20.5 3.5l-6.2 17-3.5-7.3-7.3-3.5Z"/></svg>',
@@ -81,8 +82,8 @@
   /* kind: co = a company, pg = a page on this site, ln = a link out. Each kind gets its own look. */
   const APPS = [
     { label: "Dotnapps", kind: "co", view: "studio", icon: "logo", g: ["#3a3a3f", "#0d0d0f"] },
-    { label: "Business OS", kind: "co", view: "bos", icon: "grid", g: ["#6ea2ff", "#2f5fe0"] },
     { label: "Edlanx", kind: "co", view: "edlanx", icon: "ed", g: ["#ffcf5c", "#e8890c"] },
+    { label: "Products", kind: "pg", view: "products", icon: "box", g: ["#6ea2ff", "#2f5fe0"] },
     { label: "Work", kind: "pg", view: "work", icon: "layers", g: ["#ff9a6c", "#f2542d"] },
     { label: "Services", kind: "pg", view: "services", icon: "code", g: ["#9a82ff", "#4b2fd6"] },
     { label: "Journey", kind: "pg", view: "journey", icon: "route", g: ["#5ad6ee", "#1590b3"] },
@@ -433,6 +434,7 @@
     home: { title: CONFIG.siteTitle },
     about: { title: "About" },
     studio: { title: "Dotnapps" },
+    products: { title: "Products" },
     bos: { title: "Business OS" },
     edlanx: { title: "Edlanx" },
     work: { title: "Work" },
@@ -447,6 +449,9 @@
   let animating = false;
   let lastToggle = null;
 
+  /* views that live under another page: the dock highlights the parent */
+  const PARENT = { bos: "products" };
+
   const applyView = (view) => {
     const leaving = current;
     current = view;
@@ -457,7 +462,7 @@
     screen.inert = view === "home";
     screen.scrollTop = 0;
     $$("[data-view-toggle]").forEach((el) => {
-      if (el.dataset.viewToggle === view && view !== "home") el.setAttribute("aria-current", "page");
+      if (el.dataset.viewToggle === (PARENT[view] || view) && view !== "home") el.setAttribute("aria-current", "page");
       else el.removeAttribute("aria-current");
     });
     document.title = view === "home" ? CONFIG.siteTitle : `${VIEWS[view].title} — ${CONFIG.siteTitle}`;
