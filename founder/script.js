@@ -68,7 +68,7 @@
   const ICONS = {
     logo: '<svg class="fill" viewBox="26 27.4 48 45.1"><path d="M27 28.4H43.1V43.8H27Z M47.6 28.4H59.3L73 42.1V66.3L67.9 71.5H56.2V42.4H47.6Z M43.1 47.9L27 54.7V67.2L32 71.5H43.1Z"/></svg>',
     grid: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg>',
-    ed: '<span class="mark" aria-hidden="true">e</span>',
+    ed: '<svg class="fill rocket" viewBox="0 0 100 87"><path fill-rule="evenodd" d="M36 85.3C36.1 84.9 36.7 81.6 37.5 78C38.3 74.4 38.9 71.2 39 70.8C39 69.2 34.8 70.1 30 72.5L25.1 75L18 63C9 47.8 9.2 48.3 12.9 47.5C16.7 46.7 17.2 45.9 16.1 42.8C15.4 40.9 14.2 40.3 8.4 39.5L1.5 38.5L6.8 33.2C14.1 25.8 22.6 22 33.2 21.3C40.8 20.7 41.8 20.4 47.6 16.3C60.9 7 77.6 1.5 90.6 2.2C94.6 2.4 98.2 2.8 98.6 3.2C100 4.7 96.5 17.8 92.4 25.9C87.4 35.9 80.3 44.2 71.5 50.6C65.7 54.7 65 55.6 63 61.5C59.7 71.4 53.8 78.9 46 82.9C41.9 85.1 36 86.5 36 85.3ZM79.1 29.1C84.6 23.5 80.8 14 73 14C68.7 14 64 18.7 64 23C64 27.3 68.7 32 73 32C75.2 32 77.1 31.1 79.1 29.1Z"/></svg>',
     route: '<svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></svg>',
     pen: '<svg viewBox="0 0 24 24"><path d="m4 20 1-4.2L16.6 4.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.2 19Z"/><path d="m14.5 6.3 3.2 3.2M4 20l4.2-1"/></svg>',
     box: '<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>',
@@ -82,7 +82,7 @@
   /* kind: co = a company, pg = a page on this site, ln = a link out. Each kind gets its own look. */
   const APPS = [
     { label: "Dotnapps", kind: "co", view: "studio", icon: "logo", g: ["#3a3a3f", "#0d0d0f"] },
-    { label: "Edlanx", kind: "co", view: "edlanx", icon: "ed", g: ["#ffcf5c", "#e8890c"] },
+    { label: "Edlanx", kind: "co", view: "edlanx", icon: "ed", g: ["#ff7a3d", "#ff4700"] },
     { label: "Products", kind: "pg", view: "products", icon: "box", g: ["#6ea2ff", "#2f5fe0"] },
     { label: "Work", kind: "pg", view: "work", icon: "layers", g: ["#ff9a6c", "#f2542d"] },
     { label: "Services", kind: "pg", view: "services", icon: "code", g: ["#9a82ff", "#4b2fd6"] },
