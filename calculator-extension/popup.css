@@ -1,0 +1,33 @@
+:root { color-scheme: dark; --orange: #ff9f0a; --dark: #333; --gray: #a5a5a5; --sci: #222; --k: 68px; --gap: 10px; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding: 8px 14px 14px; background: #000; color: #fff; font: 16px -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif; user-select: none; }
+
+nav { display: flex; align-items: center; gap: 4px; height: 32px; }
+nav span { flex: 1; }
+nav button { background: none; border: 0; border-radius: 8px; padding: 4px 8px; color: var(--gray); font: inherit; font-size: 13px; cursor: pointer; }
+nav button.on, nav button[aria-pressed="true"] { color: var(--orange); }
+nav button:hover { background: #1c1c1e; }
+
+#out { display: block; height: 96px; padding: 0 8px; text-align: right; font-size: 64px; font-weight: 300; line-height: 96px; white-space: nowrap; overflow: hidden; cursor: pointer; transition: opacity .15s; }
+#out.copied { opacity: .4; }
+
+.pads { display: flex; gap: var(--gap); }
+.grid { display: grid; grid-template-columns: repeat(4, var(--k)); gap: var(--gap); }
+.grid.sci { grid-template-columns: repeat(3, var(--k)); }
+.k { height: var(--k); border: 0; border-radius: 50%; background: var(--dark); color: #fff; font: inherit; font-size: 30px; cursor: pointer; }
+.k:active { filter: brightness(1.7); }
+.k:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.k.fn { background: var(--gray); color: #000; }
+.k.op { background: var(--orange); font-size: 36px; }
+.k.op.on { background: #fff; color: var(--orange); }
+.k.zero { grid-column: span 2; border-radius: calc(var(--k) / 2); text-align: left; padding-left: 26px; }
+.sci .k { background: var(--sci); font-size: 20px; }
+
+#conv { display: flex; flex-direction: column; gap: 12px; width: 302px; padding-top: 8px; }
+select, input, #res { width: 100%; height: 44px; border: 0; border-radius: 10px; background: #1c1c1e; color: #fff; font: inherit; padding: 0 12px; }
+.row { display: flex; flex-direction: column; gap: 8px; }
+.row input, .row #res { font-size: 32px; font-weight: 300; height: 56px; background: none; padding: 0 4px; overflow: hidden; line-height: 56px; white-space: nowrap; }
+#res { color: var(--orange); }
+#swap { align-self: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--orange); color: #fff; font-size: 22px; cursor: pointer; }
+#note { margin: 0; color: var(--gray); font-size: 12px; min-height: 16px; }

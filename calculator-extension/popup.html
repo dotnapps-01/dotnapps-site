@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <nav>
+    <button data-tab="calc" class="on">Calculator</button>
+    <button data-tab="conv">Convert</button>
+    <span></span>
+    <button id="sci" aria-pressed="false" title="Scientific keys">ƒ(x)</button>
+    <button id="deg" title="Angle unit" hidden>Deg</button>
+  </nav>
+
+  <section id="calc">
+    <output id="out" aria-live="polite" title="Click to copy">0</output>
+    <div class="pads">
+      <div id="sciKeys" class="grid sci" hidden></div>
+      <div id="keys" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="conv" hidden>
+    <select id="cat" aria-label="Category"></select>
+    <div class="row"><input id="amt" type="number" inputmode="decimal" value="1" aria-label="Amount"><select id="from" aria-label="From"></select></div>
+    <button id="swap" aria-label="Swap units">⇅</button>
+    <div class="row"><output id="res" aria-live="polite">0</output><select id="to" aria-label="To"></select></div>
+    <p id="note"></p>
+  </section>
+
+  <script src="calc.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
