@@ -7,6 +7,8 @@
     name: "Vikasvarun R M",
     email: "founder@dotnapps.com",
     linkedin: "https://www.linkedin.com/in/vikasvarunrm",
+    instagram: "https://www.instagram.com/thisisvikasvarun",
+    reddit: "https://www.reddit.com/u/Initial-Variation158/s/DBXiAr45Yj",
     edlanx: "https://www.edlanx.com",
     /* Paste a Cal.com / Calendly / Google Calendar booking link here and "Book a call" buttons appear. Empty = hidden. */
     bookingUrl: "",
@@ -76,6 +78,8 @@
     code: '<svg viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.4 5.5l-2.8 13"/></svg>',
     plane: '<svg viewBox="0 0 24 24"><path d="M20.5 3.5 10.8 13.2M20.5 3.5l-6.2 17-3.5-7.3-7.3-3.5Z"/></svg>',
     in: '<svg viewBox="0 0 24 24"><path d="M5.5 9.5v9M5.5 5.6v.1M10 18.5v-9M10 13.2c0-2.3 1.5-3.7 3.4-3.7s3.1 1.3 3.1 3.7v5.3"/></svg>',
+    ig: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.8"/><circle cx="12" cy="12" r="3.7"/><path d="M16.9 7.2v.1"/></svg>',
+    reddit: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="14.2" rx="7.6" ry="5"/><circle cx="4.9" cy="11" r="1.5"/><circle cx="19.1" cy="11" r="1.5"/><path d="m12 9.2.9-4.7 3.9 1"/><circle cx="17.9" cy="5.7" r="1.2"/><circle cx="9.2" cy="13.4" r=".5"/><circle cx="14.8" cy="13.4" r=".5"/><path d="M9.3 16.1c1.6 1.1 4 1.1 5.4 0"/></svg>',
     mail: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.6"/><path d="m4.5 7.6 7.5 6 7.5-6"/></svg>',
   };
 
@@ -90,6 +94,8 @@
     { label: "Writing", kind: "pg", view: "writing", icon: "pen", g: ["#ff93ad", "#df3f6c"] },
     { label: "Contact", kind: "pg", view: "contact", icon: "plane", g: ["#4fdca3", "#14975f"] },
     { label: "LinkedIn", kind: "ln", href: CONFIG.linkedin, icon: "in", g: ["#3b95e6", "#0a56a5"] },
+    { label: "Instagram", kind: "ln", href: CONFIG.instagram, icon: "ig", g: ["#fbb04b", "#d6249f"] },
+    { label: "Reddit", kind: "ln", href: CONFIG.reddit, icon: "reddit", g: ["#ff7a45", "#ff4500"] },
     { label: "Email", kind: "ln", href: "mailto:" + CONFIG.email, icon: "mail", g: ["#a4a4aa", "#5f5f64"] },
   ];
   const KINDS = ["co", "pg", "ln"];

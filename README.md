@@ -46,6 +46,8 @@ the company site's navigation yet.
 - **Products page** (`data-panel="products"` in `founder/index.html`) lists one `<li class="product">` card per product.
   Business OS is first; its detail page (`data-panel="bos"`) opens from the card and is not on the dock.
   To add a product, copy that `<li>` and give it its own detail panel if it needs one.
+- **Social links** (LinkedIn, Instagram, Reddit) live in `CONFIG` in `founder/script.js`; they appear as round
+  icons on the dock and phone grid and as buttons on About. Email uses `CONFIG.email`.
 - **Contact form** posts to the company site's `/api/lead` as a `contact` lead from page `/founder`, so it
   lands in the admin's Leads tab (and the CRM webhook if enabled) like the other forms. It does not email
   anyone; if the lead system is unavailable or the form is paused it opens an email to the founder instead.
