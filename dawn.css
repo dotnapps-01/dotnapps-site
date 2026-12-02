@@ -166,3 +166,16 @@ body.dawn.home .hero::before { background: linear-gradient(180deg, #b6caef 0%, r
 body.dawn.home .nav-veil { transition: opacity .25s ease; }
 body.dawn.home:has(.nav:not(.scrolled)) .nav-veil { opacity: 0; }
 body.dawn.home .hero::before, body.dawn.home .hero::after { border-radius: 32px 32px 0 0; }
+
+/* Slow drifting light in the home hero. Only transforms move (cheap on phones); it rests while off-screen, while scrolling, and with reduced motion. */
+.hero-glow { position: absolute; z-index: 0; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; overflow: hidden; border-radius: 32px 32px 0 0; pointer-events: none; isolation: isolate; -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 86%); mask-image: linear-gradient(to bottom, #000 50%, transparent 86%); }
+.hero-glow i { position: absolute; display: block; width: max(70vw, 340px); aspect-ratio: 1; border-radius: 50%; will-change: transform; background: radial-gradient(closest-side, var(--g), transparent); animation: glow-a 11s ease-in-out infinite alternate; }
+.hero-glow i:nth-child(1) { --g: rgba(120, 156, 232, .75); left: -22%; top: -12%; }
+.hero-glow i:nth-child(2) { --g: rgba(250, 190, 150, .7); right: -24%; top: 14%; animation-name: glow-b; animation-duration: 14s; }
+.hero-glow i:nth-child(3) { --g: rgba(150, 186, 246, .65); left: 24%; top: 26%; animation-name: glow-c; animation-duration: 17s; }
+@keyframes glow-a { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(46%, 18%, 0) scale(1.18); } }
+@keyframes glow-b { from { transform: translate3d(0, 0, 0) scale(1.1); } to { transform: translate3d(-52%, -14%, 0) scale(.9); } }
+@keyframes glow-c { from { transform: translate3d(-30%, 8%, 0) scale(.9); } to { transform: translate3d(26%, -22%, 0) scale(1.15); } }
+.hero.is-off .hero-glow i, .is-scrolling .hero-glow i { animation-play-state: paused; }
+:root[data-theme="dark"] .hero-glow { opacity: .28; }
+@media (prefers-reduced-motion: reduce) { .hero-glow i { animation: none; } }
