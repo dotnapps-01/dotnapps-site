@@ -158,7 +158,7 @@ body.dawn.home .nav { top: var(--bar-offset, 38px); }
 body.dawn.home .frame { padding-top: 0; }
 body.dawn.home .hero { margin-top: 0; }
 body.dawn.home .hero::before, body.dawn.home .hero::after { top: 0; border-radius: 28px 28px 0 0; }
-body.dawn.home .hero::before { background: linear-gradient(180deg, #b6caef 0%, rgba(182, 202, 239, .55) 14%, transparent 34%), radial-gradient(120% 66% at 50% -8%, #a9c3ee 0%, #c9d9f4 34%, #ebe9f1 52%, #fbe0ce 66%, transparent 81%); }
+body.dawn.home .hero::before { background: linear-gradient(180deg, #cddaf4 0%, rgba(205, 218, 244, .5) 14%, transparent 34%), radial-gradient(120% 66% at 50% -8%, #c6d5f3 0%, #dbe5f7 34%, #f1f0f6 52%, #fcece1 66%, transparent 81%); }
 :root[data-theme="dark"] body.dawn.home .hero::before { background: linear-gradient(180deg, #1c2d5c 0%, transparent 34%), radial-gradient(130% 76% at 50% -6%, #1b2a5e 0%, #24457a 28%, #4a3f52 52%, transparent 78%); }
 .dawn .hero .hero-inner > .hero-caps li { background: none; }
 
@@ -170,9 +170,9 @@ body.dawn.home .hero::before, body.dawn.home .hero::after { border-radius: 32px 
 /* Slow drifting light in the home hero. Only transforms move (cheap on phones); it rests while off-screen, while scrolling, and with reduced motion. */
 .hero-glow { position: absolute; z-index: 0; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; overflow: hidden; border-radius: 32px 32px 0 0; pointer-events: none; isolation: isolate; -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 86%); mask-image: linear-gradient(to bottom, #000 50%, transparent 86%); }
 .hero-glow i { position: absolute; display: block; width: max(70vw, 340px); aspect-ratio: 1; border-radius: 50%; will-change: transform; background: radial-gradient(closest-side, var(--g), transparent); animation: glow-a 11s ease-in-out infinite alternate; }
-.hero-glow i:nth-child(1) { --g: rgba(120, 156, 232, .75); left: -22%; top: -12%; }
-.hero-glow i:nth-child(2) { --g: rgba(250, 190, 150, .7); right: -24%; top: 14%; animation-name: glow-b; animation-duration: 14s; }
-.hero-glow i:nth-child(3) { --g: rgba(150, 186, 246, .65); left: 24%; top: 26%; animation-name: glow-c; animation-duration: 17s; }
+.hero-glow i:nth-child(1) { --g: rgba(120, 156, 232, .34); left: -22%; top: -12%; }
+.hero-glow i:nth-child(2) { --g: rgba(250, 190, 150, .3); right: -24%; top: 14%; animation-name: glow-b; animation-duration: 14s; }
+.hero-glow i:nth-child(3) { --g: rgba(150, 186, 246, .28); left: 24%; top: 26%; animation-name: glow-c; animation-duration: 17s; }
 @keyframes glow-a { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(46%, 18%, 0) scale(1.18); } }
 @keyframes glow-b { from { transform: translate3d(0, 0, 0) scale(1.1); } to { transform: translate3d(-52%, -14%, 0) scale(.9); } }
 @keyframes glow-c { from { transform: translate3d(-30%, 8%, 0) scale(.9); } to { transform: translate3d(26%, -22%, 0) scale(1.15); } }
