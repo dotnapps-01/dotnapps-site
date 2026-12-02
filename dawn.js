@@ -106,13 +106,3 @@
     last = ms; items.forEach(function (it) { if (it.on) draw(it, ms); });
   });
 })();
-
-/* keep the menu just under the announcement strip until the strip has scrolled away */
-(function () {
-  var bar = document.querySelector(".top-bar");
-  if (!bar) return;
-  function place() { document.documentElement.style.setProperty("--bar-offset", Math.max(0, bar.offsetHeight - window.scrollY) + "px"); }
-  window.addEventListener("scroll", place, { passive: true });
-  window.addEventListener("resize", place);
-  place();
-})();

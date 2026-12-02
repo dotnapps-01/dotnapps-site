@@ -138,21 +138,14 @@ body.dawn { --font-head: "Hanken Grotesk", system-ui, sans-serif; --font-body: "
 .dawn { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .11 0 0 0 0 .2 2.2 0 0 0 -.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E"); }
 :root[data-theme="dark"] .dawn { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.2 0 0 0 -.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E"); }
 
-/* Announcement strip above the menu: one short white line that scrolls. The menu starts under it and moves up as it scrolls away.
-   The two halves are identical, so sliding by exactly one half loops without a jump. Pauses on hover and focus; still with reduced motion. */
-body.dawn.home { padding-top: 38px; }
-.top-bar { position: absolute; z-index: 49; top: 0; left: 0; right: 0; height: 38px; display: flex; align-items: center; overflow: hidden; background: var(--frame); color: var(--text); text-decoration: none; white-space: nowrap; font-size: .85rem; }
-.tb-track { display: flex; flex: none; animation: tb-move 32s linear infinite; }
-.tb-half, .tb-item { display: flex; flex: none; align-items: center; }
-.tb-item { gap: .5rem; padding-left: 1.6rem; }
-.tb-item u { font-weight: 600; text-underline-offset: 3px; color: #24488f; }
-.tb-item i { margin-left: 1.1rem; font-style: normal; color: #6f93d6; }
-:root[data-theme="dark"] .tb-item u { color: #a9c3ee; }
-.top-bar:hover .tb-track, .top-bar:focus-visible .tb-track { animation-play-state: paused; }
+/* Announcement strip: one still line that stays at the top; the menu sits just under it */
+body.dawn.home { --barh: calc(38px + env(safe-area-inset-top, 0px)); padding-top: var(--barh); }
+html:has(> body.home) { scroll-padding-top: 38px; }
+.top-bar { position: fixed; z-index: 49; top: 0; left: 0; right: 0; height: var(--barh); box-sizing: border-box; padding: env(safe-area-inset-top, 0px) 10px 0; display: flex; justify-content: center; align-items: center; gap: .45rem; background: var(--frame); color: var(--text); text-decoration: none; white-space: nowrap; font-size: clamp(.72rem, 3.4vw, .86rem); font-weight: 500; }
+.top-bar svg { width: 13px; height: 13px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .top-bar:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
-@keyframes tb-move { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .tb-track { animation: none; } }
-body.dawn.home .nav { top: var(--bar-offset, 38px); }
+body.dawn.home .nav { top: var(--barh); padding-top: 12px; }
+body.dawn.home .nav-veil { top: var(--barh); }
 
 /* the curve belongs to the hero colour, not the strip: the wash starts right under the strip with rounded top corners */
 body.dawn.home .frame { padding-top: 0; }
