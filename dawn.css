@@ -115,14 +115,15 @@ body.dawn { --font-head: "Hanken Grotesk", system-ui, sans-serif; --font-body: "
 @media (prefers-reduced-motion: reduce) { .dawn .pf-grid > .pf-cell { transition: none; } }
 
 /* App icons: white tiles with colour rising from the bottom and dark symbols; six blue-led shades, repeating */
-.dawn .bo-app, .dawn .bb-app, .dawn .pc-ico { --a: #19244f; --b: #3a64b0; --c: #8fc0ff; --tile: #fff; --tile2: #f4f6fb; --edge: #e3e7f0; --glyph: var(--a); }
+.dawn .bo-app, .dawn .bb-app, .dawn .pc-ico { --a: #19244f; --b: #3a64b0; --c: #8fc0ff; --tile: #fff; --tile2: #fbfcfe; --edge: #eceef4; --glyph: color-mix(in srgb, var(--a) 68%, #fff); }
 :root[data-theme="dark"] .dawn .bo-app, :root[data-theme="dark"] .dawn .bb-app, :root[data-theme="dark"] .dawn .pc-ico { --tile: #17171c; --tile2: #1d1d24; --edge: #2c2c36; --glyph: #eef1fa; }
 .dawn .bo-app:nth-of-type(6n+2), .dawn .bb-app:nth-of-type(6n+2), .dawn .sg > li:nth-of-type(6n+2) .pc-ico { --a: #1f4fb0; --b: #4f9ae2; --c: #bdeaff; }
 .dawn .bo-app:nth-of-type(6n+3), .dawn .bb-app:nth-of-type(6n+3), .dawn .sg > li:nth-of-type(6n+3) .pc-ico { --a: #33308a; --b: #6a74d0; --c: #d3c9ff; }
 .dawn .bo-app:nth-of-type(6n+4), .dawn .bb-app:nth-of-type(6n+4), .dawn .sg > li:nth-of-type(6n+4) .pc-ico { --a: #11506c; --b: #2f97a8; --c: #b2f2e2; }
 .dawn .bo-app:nth-of-type(6n+5), .dawn .bb-app:nth-of-type(6n+5), .dawn .sg > li:nth-of-type(6n+5) .pc-ico { --a: #235a55; --b: #55977a; --c: #e3f2b0; }
 .dawn .bo-app:nth-of-type(6n+6), .dawn .bb-app:nth-of-type(6n+6), .dawn .sg > li:nth-of-type(6n+6) .pc-ico { --a: #24488f; --b: #6785bd; --c: #ffc7a0; }
-.dawn .bo-app svg, .dawn .bb-app svg, .dawn .pc-ico svg { background: radial-gradient(82% 82% at 50% 108%, var(--b) 0%, var(--c) 46%, transparent 76%), linear-gradient(150deg, var(--tile), var(--tile2)); border: 1px solid var(--edge); }
+.dawn .bo-app svg, .dawn .bb-app svg, .dawn .pc-ico svg { background: radial-gradient(80% 62% at 50% 108%, color-mix(in srgb, var(--c) 70%, transparent) 0%, color-mix(in srgb, var(--c) 28%, transparent) 50%, transparent 78%), linear-gradient(150deg, var(--tile), var(--tile2)); border: 1px solid var(--edge); box-shadow: none; }
+.dawn .bo-app:hover svg, .dawn .bb-app:hover svg, .dawn .bo-app:focus-visible svg { box-shadow: none; }
 .dawn .bo-app .fg, .dawn .bb-app .fg, .dawn .pc-ico .fg { fill: var(--glyph); }
 .dawn .bo-app .fg2, .dawn .bb-app .fg2, .dawn .pc-ico .fg2 { fill: color-mix(in srgb, var(--glyph) 45%, var(--tile)); }
 .dawn .bo-app .dk, .dawn .bb-app .dk, .dawn .pc-ico .dk { fill: var(--tile); }
