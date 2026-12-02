@@ -161,3 +161,8 @@ body.dawn.home .hero::before, body.dawn.home .hero::after { top: 0; border-radiu
 body.dawn.home .hero::before { background: linear-gradient(180deg, #b6caef 0%, rgba(182, 202, 239, .55) 14%, transparent 34%), radial-gradient(120% 66% at 50% -8%, #a9c3ee 0%, #c9d9f4 34%, #ebe9f1 52%, #fbe0ce 66%, transparent 81%); }
 :root[data-theme="dark"] body.dawn.home .hero::before { background: linear-gradient(180deg, #1c2d5c 0%, transparent 34%), radial-gradient(130% 76% at 50% -6%, #1b2a5e 0%, #24457a 28%, #4a3f52 52%, transparent 78%); }
 .dawn .hero .hero-inner > .hero-caps li { background: none; }
+
+/* The menu's white fade sat on top of the hero's corners: hide it until the page is scrolled, so the curve shows */
+body.dawn.home .nav-veil { transition: opacity .25s ease; }
+body.dawn.home:has(.nav:not(.scrolled)) .nav-veil { opacity: 0; }
+body.dawn.home .hero::before, body.dawn.home .hero::after { border-radius: 32px 32px 0 0; }
