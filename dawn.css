@@ -6,12 +6,7 @@ body.dawn { --font-head: "Hanken Grotesk", system-ui, sans-serif; --font-body: "
 .home .frame { overflow: visible; }   /* lets the wash run to the screen edges; body clips sideways */
 .dawn .hero { text-align: center; clip-path: none; }
 .dawn .hero::before { content: ""; position: absolute; z-index: 0; top: -3rem; bottom: 0; left: calc(50% - 50vw); width: 100vw; pointer-events: none;
-  /* a faint square grid over orange at the top that settles into blue, then white */
-  background:
-    linear-gradient(rgba(255, 255, 255, .45) 1px, transparent 1px) 0 0 / 56px 56px,
-    linear-gradient(90deg, rgba(255, 255, 255, .45) 1px, transparent 1px) 50% 0 / 56px 56px,
-    linear-gradient(180deg, #f6b07e 0%, #fac9a4 20%, #f3ddd4 36%, #c6d6f2 56%, #a9c2ee 70%, #d9e4f8 84%, transparent 98%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 100%); mask-image: linear-gradient(to bottom, #000 74%, transparent 100%); }
+  background: radial-gradient(120% 66% at 50% -8%, #b3c8ea 0%, #cfdcf2 36%, #e6eefa 56%, #fbf3ee 68%, transparent 80%); }
 .dawn .hero .sec-row { justify-content: center; color: #121420; }   /* dark: white failed contrast on the pale blue */
 .dawn .hero .sec-row i { background: #121420; }
 :root[data-theme="dark"] .dawn .hero .sec-row { color: #f5f5f7; }
@@ -32,10 +27,7 @@ body.dawn { --font-head: "Hanken Grotesk", system-ui, sans-serif; --font-body: "
 /* no bar behind the menu at the top of the home page */
 @media (min-width: 821px) { body.dawn.home .nav:not(.scrolled) { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; } }
 
-:root[data-theme="dark"] .dawn .hero::before { background:
-    linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px) 0 0 / 56px 56px,
-    linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px) 50% 0 / 56px 56px,
-    linear-gradient(180deg, #6a3d2a 0%, #3c2a35 30%, #1f2f5c 62%, #131c38 82%, transparent 98%); }
+:root[data-theme="dark"] .dawn .hero::before { background: radial-gradient(130% 76% at 50% -6%, #1b2a5e 0%, #24457a 28%, #4a3f52 52%, transparent 78%); }
 :root[data-theme="dark"] .dawn .hero h1 { color: #f5f5f7; }
 :root[data-theme="dark"] .dawn .hero-rot .h1-end, :root[data-theme="dark"] .dawn .hero-rot .w.g { color: rgba(245, 245, 247, .62); }
 :root[data-theme="dark"] .dawn .hero .hero-inner > p { color: #d6d9e4; }
@@ -126,8 +118,3 @@ body.dawn { --font-head: "Hanken Grotesk", system-ui, sans-serif; --font-body: "
 :root[data-theme="dark"] .dawn .doors > a.door, :root[data-theme="dark"] .dawn .ind-six > li.ind-more, :root[data-theme="dark"] .dawn .pg-end, :root[data-theme="dark"] .dawn canvas.art {
   background: radial-gradient(90% 74% at 50% 112%, color-mix(in srgb, var(--c) 24%, transparent) 0%, transparent 72%), linear-gradient(160deg, var(--tile), var(--tile2)); }
 :root[data-theme="dark"] .dawn canvas.art { color: #dfe5f4; }
-
-/* darker menu and tags where they sit on the hero colour */
-:root:not([data-theme="dark"]) body.dawn.home .nav:not(.scrolled) .nav-links a:not(.btn), :root:not([data-theme="dark"]) body.dawn.home .nav:not(.scrolled) .menu-theme { color: #1a1d2e; }
-.dawn .hero .hero-inner > .hero-caps li { background: none; }
-:root:not([data-theme="dark"]) .dawn .hero .hero-inner > .hero-caps li { color: #2f344a; border-color: rgba(26, 29, 46, .18); }
