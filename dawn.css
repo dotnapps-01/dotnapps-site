@@ -96,7 +96,7 @@ body.dawn { --font-head: "Hanken Grotesk", system-ui, sans-serif; --font-body: "
 .dawn .bo-app:nth-of-type(6n+4), .dawn .bb-app:nth-of-type(6n+4), .dawn .sg > li:nth-of-type(6n+4) .pc-ico { --a: #11506c; --b: #2f97a8; --c: #b2f2e2; }
 .dawn .bo-app:nth-of-type(6n+5), .dawn .bb-app:nth-of-type(6n+5), .dawn .sg > li:nth-of-type(6n+5) .pc-ico { --a: #235a55; --b: #55977a; --c: #e3f2b0; }
 .dawn .bo-app:nth-of-type(6n+6), .dawn .bb-app:nth-of-type(6n+6), .dawn .sg > li:nth-of-type(6n+6) .pc-ico { --a: #24488f; --b: #6785bd; --c: #ffc7a0; }
-.dawn .bo-app svg, .dawn .bb-app svg, .dawn .pc-ico svg { background: radial-gradient(80% 62% at 50% 108%, color-mix(in srgb, var(--c) 70%, transparent) 0%, color-mix(in srgb, var(--c) 28%, transparent) 50%, transparent 78%), linear-gradient(150deg, var(--tile), var(--tile2)); border: 1px solid var(--edge); box-shadow: none; }
+.dawn .bo-app svg, .dawn .bb-app svg, .dawn .pc-ico svg { background: var(--grain), radial-gradient(80% 62% at 50% 108%, color-mix(in srgb, var(--c) 70%, transparent) 0%, color-mix(in srgb, var(--c) 28%, transparent) 50%, transparent 78%), linear-gradient(150deg, var(--tile), var(--tile2)); border: 1px solid var(--edge); box-shadow: none; }
 .dawn .bo-app:hover svg, .dawn .bb-app:hover svg, .dawn .bo-app:focus-visible svg { box-shadow: none; }
 .dawn .bo-app .fg, .dawn .bb-app .fg, .dawn .pc-ico .fg { fill: var(--glyph); }
 .dawn .bo-app .fg2, .dawn .bb-app .fg2, .dawn .pc-ico .fg2 { fill: color-mix(in srgb, var(--glyph) 45%, var(--tile)); }
@@ -112,11 +112,11 @@ body.dawn { --font-head: "Hanken Grotesk", system-ui, sans-serif; --font-body: "
 :root[data-theme="dark"] .dawn .why .mini > li, :root[data-theme="dark"] .dawn .doors > a.door, :root[data-theme="dark"] .dawn .ind-six > li.ind-more, :root[data-theme="dark"] .dawn .pf-grid > li, :root[data-theme="dark"] .dawn .pg-end { --tile: #141418; --tile2: #1a1a21; --edge: #2a2a34; }
 
 .dawn .doors > a.door, .dawn .doors > a.door:hover, .dawn .doors > a.door:focus-visible, .dawn .ind-six > li.ind-more, .dawn .ind-six > li.ind-more:hover, .dawn .pg-end, .dawn canvas.art {
-  background: radial-gradient(90% 74% at 50% 112%, var(--c) 0%, color-mix(in srgb, var(--c) 38%, transparent) 48%, transparent 80%), linear-gradient(160deg, var(--tile), var(--tile2));
+  background: var(--grain), radial-gradient(90% 74% at 50% 112%, var(--c) 0%, color-mix(in srgb, var(--c) 38%, transparent) 48%, transparent 80%), linear-gradient(160deg, var(--tile), var(--tile2));
   border: 1px solid var(--edge); }
 .dawn canvas.art { color: var(--a); }
 :root[data-theme="dark"] .dawn .doors > a.door, :root[data-theme="dark"] .dawn .ind-six > li.ind-more, :root[data-theme="dark"] .dawn .pg-end, :root[data-theme="dark"] .dawn canvas.art {
-  background: radial-gradient(90% 74% at 50% 112%, color-mix(in srgb, var(--c) 24%, transparent) 0%, transparent 72%), linear-gradient(160deg, var(--tile), var(--tile2)); }
+  background: var(--grain), radial-gradient(90% 74% at 50% 112%, color-mix(in srgb, var(--c) 24%, transparent) 0%, transparent 72%), linear-gradient(160deg, var(--tile), var(--tile2)); }
 :root[data-theme="dark"] .dawn canvas.art { color: #dfe5f4; }
 
 /* Film grain over the hero wash: a small generated noise tile, fading out with the colour */
@@ -124,3 +124,7 @@ body.dawn { --font-head: "Hanken Grotesk", system-ui, sans-serif; --font-body: "
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .11 0 0 0 0 .2 2.2 0 0 0 -.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 88%); mask-image: linear-gradient(to bottom, #000 45%, transparent 88%); }
 :root[data-theme="dark"] .dawn .hero::after { filter: invert(1); opacity: .09; }
+
+/* The same light grain as the hero, as one reusable tile for every other gradient (strength is baked into the tile) */
+.dawn { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .11 0 0 0 0 .2 2.2 0 0 0 -.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E"); }
+:root[data-theme="dark"] .dawn { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.2 0 0 0 -.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E"); }
