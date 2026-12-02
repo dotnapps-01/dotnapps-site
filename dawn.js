@@ -45,7 +45,7 @@
   if (!tiles.length || !tiles[0].getContext || !window.IntersectionObserver) return;
   var CH = "2*+=/e.<>{}";
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var GLOW = { sky: "#f6b27c", dusk: "#f2d9a6", ember: "#fff0d2" };
+  var GLOW = { sky: "#f4c3a0", dusk: "#aebfe6", ember: "#f6cfae" };
   /* shapes are drawn in a 100 x 100 box */
   var SHAPE = {
     apps: function (g) { for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) g.fillRect(8 + i * 30, 8 + j * 30, 24, 24); },
@@ -85,11 +85,11 @@
     var g = it.cv.getContext("2d"), t = ms / 1000, p = still ? 2 : it.born ? (ms - it.born) / 1100 : 0;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, it.cv.width, it.cv.height);
     g.globalAlpha = Math.min(1, p) * .6; g.drawImage(it.glow, 0, 0);
-    g.setTransform(it.d, 0, 0, it.d, 0, 0); g.font = "700 " + (it.cw + 3) + 'px "Space Mono", monospace'; g.textAlign = "center"; g.fillStyle = "#fff";
+    g.setTransform(it.d, 0, 0, it.d, 0, 0); g.font = "700 " + (it.cw + 3) + 'px "Space Mono", monospace'; g.textAlign = "center"; g.fillStyle = getComputedStyle(it.cv).color;
     for (var i = 0; i < it.cells.length; i++) {
       var c = it.cells[i]; if ((it.H - c.y) / it.H + c.j > p) continue;
       var w = (Math.sin(c.x * .035 + c.y * .05 - t * 1.6) + 1) / 2;
-      g.globalAlpha = .65 + .35 * w; g.fillText(CH[(c.k + (w > .8 ? (t * 6 | 0) : 0)) % CH.length], c.x, c.y);
+      g.globalAlpha = .35 + .55 * w; g.fillText(CH[(c.k + (w > .8 ? (t * 6 | 0) : 0)) % CH.length], c.x, c.y);
     }
     g.globalAlpha = 1;
   }
