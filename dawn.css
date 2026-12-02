@@ -114,3 +114,11 @@ body.dawn { --font-head: "Hanken Grotesk", system-ui, sans-serif; --font-body: "
   .dawn .pf-grid > .pf-cell > canvas.art { height: 120px; }
 }
 @media (prefers-reduced-motion: reduce) { .dawn .pf-grid > .pf-cell { transition: none; } }
+
+/* App icons: six blue-led shades, repeating, so neighbouring apps are told apart */
+.dawn .bo-app:nth-of-type(6n+1) svg, .dawn .bb-app:nth-of-type(6n+1) svg, .dawn .sg > li:nth-of-type(6n+1) .pc-ico svg { background: radial-gradient(70% 70% at 100% 100%, #6f9ce0 0%, transparent 75%), linear-gradient(150deg, #19244f, #3a64b0); }
+.dawn .bo-app:nth-of-type(6n+2) svg, .dawn .bb-app:nth-of-type(6n+2) svg, .dawn .sg > li:nth-of-type(6n+2) .pc-ico svg { background: radial-gradient(70% 70% at 100% 100%, #9fd6f6 0%, transparent 75%), linear-gradient(150deg, #1f4fb0, #4f9ae2); }
+.dawn .bo-app:nth-of-type(6n+3) svg, .dawn .bb-app:nth-of-type(6n+3) svg, .dawn .sg > li:nth-of-type(6n+3) .pc-ico svg { background: radial-gradient(70% 70% at 100% 100%, #b4b9f2 0%, transparent 75%), linear-gradient(150deg, #33308a, #6a74d0); }
+.dawn .bo-app:nth-of-type(6n+4) svg, .dawn .bb-app:nth-of-type(6n+4) svg, .dawn .sg > li:nth-of-type(6n+4) .pc-ico svg { background: radial-gradient(70% 70% at 100% 100%, #8fdccf 0%, transparent 75%), linear-gradient(150deg, #11506c, #2f97a8); }
+.dawn .bo-app:nth-of-type(6n+5) svg, .dawn .bb-app:nth-of-type(6n+5) svg, .dawn .sg > li:nth-of-type(6n+5) .pc-ico svg { background: radial-gradient(70% 70% at 100% 100%, #c3dc9e 0%, transparent 75%), linear-gradient(150deg, #235a55, #55977a); }
+.dawn .bo-app:nth-of-type(6n+6) svg, .dawn .bb-app:nth-of-type(6n+6) svg, .dawn .sg > li:nth-of-type(6n+6) .pc-ico svg { background: radial-gradient(75% 75% at 100% 100%, #f2ab7c 0%, transparent 75%), linear-gradient(150deg, #24488f, #6785bd); }
