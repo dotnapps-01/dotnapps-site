@@ -63,3 +63,26 @@ body.dawn { --font-head: "Hanken Grotesk", system-ui, sans-serif; --font-body: "
 .dawn .pg-end > .sec-row { border-top: 0; padding-top: 0; }
 /* white pill; the hover wipe fills navy and its second text layer turns white */
 .dawn .pg-end .bh-actions .btn { --frame: #17204f; --ink: #fff; background: #fff; color: #17204f; border-color: #fff; }
+
+/* ---------- Minimal sections (below the hero): no section labels or dotted decoration, plain grey panels instead of boxes ---------- */
+.dawn { --panel: #f4f4f2; --panel-hover: #ededea; }
+:root[data-theme="dark"] .dawn { --panel: #141417; --panel-hover: #1d1d21; }
+
+.dawn .sec-row, .dawn .sec-fig, .dawn .plus-field { display: none; }
+.dawn .hero .sec-row { display: flex; }
+.dawn .px-grid::before { display: none; }
+.dawn .pg-facts > div { border-top: 0; padding-top: .4rem; }
+.dawn .band { padding-top: clamp(3.75rem, 8vw, 7rem); }
+.dawn .pg-end.band { padding-top: clamp(1.8rem, 4vw, 3rem); }
+
+.dawn .sg, .dawn .doors, .dawn .ind-six { border: 0; gap: .5rem; }
+.dawn .sg > li, .dawn .doors > .door, .dawn .ind-six > li, .dawn .model, .dawn .pf, .dawn .faq-shell, .dawn .careers {
+  border: 0; border-radius: 14px; background: var(--panel); box-shadow: none; }
+.dawn .model { padding: 1.3rem; }
+.dawn .pf { overflow: hidden; }
+.dawn .pf-foot { border-top: 0; }
+.dawn .doors > .door:hover, .dawn .ind-six > li:hover { background: var(--panel-hover); }
+/* the gradient cards keep their gradient */
+.dawn .doors > a.door:nth-of-type(2), .dawn .doors > a.door:nth-of-type(2):hover, .dawn .ind-six > li.ind-more, .dawn .ind-six > li.ind-more:hover { background: var(--mesh); }
+.dawn .sg > li .ind-chips li, .dawn .door .ind-chips li { background-color: var(--frame); border-color: transparent; }
+.dawn a.door:nth-of-type(2) .ind-chips li { background-color: rgba(14, 20, 52, .34); }
