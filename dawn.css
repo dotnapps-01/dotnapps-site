@@ -6,7 +6,7 @@ body.dawn { --font-head: "Hanken Grotesk", system-ui, sans-serif; --font-body: "
 .home .frame { overflow: visible; }   /* lets the wash run to the screen edges; body clips sideways */
 .dawn .hero { text-align: center; clip-path: none; }
 .dawn .hero::before { content: ""; position: absolute; z-index: 0; top: -3rem; bottom: 0; left: calc(50% - 50vw); width: 100vw; pointer-events: none;
-  background: radial-gradient(120% 64% at 50% -8%, #bccde8 0%, #dde6f3 30%, #fbefe5 54%, transparent 76%); }
+  background: radial-gradient(120% 66% at 50% -8%, #b3c8ea 0%, #cfdcf2 36%, #e6eefa 56%, #fbf3ee 68%, transparent 80%); }
 .dawn .hero .sec-row { justify-content: center; color: #121420; }   /* dark: white failed contrast on the pale blue */
 .dawn .hero .sec-row i { background: #121420; }
 :root[data-theme="dark"] .dawn .hero .sec-row { color: #f5f5f7; }
@@ -34,8 +34,8 @@ body.dawn { --font-head: "Hanken Grotesk", system-ui, sans-serif; --font-body: "
 
 /* ---------- The mesh: navy into blue, a warm glow, orange in the corner. Small parts only. ---------- */
 .dawn { --mesh:
-  radial-gradient(75% 75% at 100% 100%, rgba(232, 162, 116, .5) 0%, transparent 72%),
-  linear-gradient(150deg, #1c2650 0%, #34507f 58%, #5b779e 100%); }
+  radial-gradient(45% 45% at 100% 100%, rgba(232, 162, 116, .3) 0%, transparent 72%),
+  linear-gradient(150deg, #19244f 0%, #2f55a0 55%, #5a86c8 100%); }
 .dawn .bo-app svg, .dawn .bb-app svg, .dawn .pc-ico svg { background: var(--mesh); }
 
 .dawn a.door:nth-of-type(2), .dawn .ind-six .ind-more, .dawn .pg-end {
@@ -78,9 +78,9 @@ body.dawn { --font-head: "Hanken Grotesk", system-ui, sans-serif; --font-body: "
 /* ---------- Code-art tiles (soft colour field behind each drawing) ---------- */
 .dawn canvas.art { display: block; width: 100%; height: 190px; border-radius: 10px; }
 .dawn canvas.art { color: #2a3866; }
-.dawn canvas.art.sky { background: linear-gradient(160deg, #e9eff8, #fbf5f0); }
+.dawn canvas.art.sky { background: linear-gradient(160deg, #e4edfa, #f3f6fc); }
 .dawn canvas.art.dusk { background: linear-gradient(160deg, #e6eaf6, #f1f4fa); }
-.dawn canvas.art.ember { background: linear-gradient(160deg, #f9f0ea, #eef1f8); }
+.dawn canvas.art.ember { background: linear-gradient(160deg, #eaf0fb, #faf4f0); }
 :root[data-theme="dark"] .dawn canvas.art { color: #dfe5f4; background: linear-gradient(160deg, #171b2b, #1d1a1c); }
 
 /* Why: three columns, art on top */

@@ -5,8 +5,8 @@
   if (!cv || !cv.getContext) return;
   var ctx = cv.getContext("2d"), CH = " .:-=+*{}[]<>/#", W = 0, H = 0, last = 4000;
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var LIGHT = [[23, 33, 82], [63, 116, 184], [120, 150, 175], [205, 150, 95], [238, 138, 82]];
-  var DARK = [[111, 147, 208], [79, 147, 208], [169, 191, 205], [239, 200, 155], [238, 138, 82]];
+  var LIGHT = [[23, 33, 82], [44, 78, 150], [63, 116, 184], [110, 150, 200], [205, 150, 110]];
+  var DARK = [[111, 147, 208], [79, 147, 208], [122, 170, 224], [169, 191, 220], [226, 180, 150]];
   function colour(P, u, a) {
     u = Math.max(0, Math.min(.999, u)) * (P.length - 1);
     var i = u | 0, f = u - i, x = P[i], y = P[i + 1];
@@ -45,7 +45,7 @@
   if (!tiles.length || !tiles[0].getContext || !window.IntersectionObserver) return;
   var CH = "2*+=/e.<>{}";
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var GLOW = { sky: "#f4c3a0", dusk: "#aebfe6", ember: "#f6cfae" };
+  var GLOW = { sky: "#a9c4ee", dusk: "#aebfe6", ember: "#f2d3be" };
   /* shapes are drawn in a 100 x 100 box */
   var SHAPE = {
     apps: function (g) { for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) g.fillRect(8 + i * 30, 8 + j * 30, 24, 24); },
