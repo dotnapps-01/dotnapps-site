@@ -45,7 +45,6 @@
   if (!tiles.length || !tiles[0].getContext || !window.IntersectionObserver) return;
   var CH = "2*+=/e.<>{}";
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var GLOW = { sky: "#a9c4ee", dusk: "#aebfe6", ember: "#f2d3be" };
   /* shapes are drawn in a 100 x 100 box */
   var SHAPE = {
     apps: function (g) { for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) g.fillRect(8 + i * 30, 8 + j * 30, 24, 24); },
@@ -60,7 +59,7 @@
   };
   function paint(g, name, s, ox, oy) { g.save(); g.translate(ox, oy); g.scale(s, s); g.fillStyle = g.strokeStyle = "#000"; SHAPE[name](g); g.restore(); }
 
-  var items = tiles.map(function (cv) { return { cv: cv, name: cv.dataset.art, tone: cv.classList[1], cells: [], on: false, born: 0 }; });
+  var items = tiles.map(function (cv) { return { cv: cv, name: cv.dataset.art, cells: [], on: false, born: 0 }; });
   function layout(it) {
     var cv = it.cv, W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
     var d = Math.min(window.devicePixelRatio || 1, 2); cv.width = W * d; cv.height = H * d; it.W = W; it.H = H; it.d = d;
@@ -75,7 +74,7 @@
       if (px[(Math.round(y - 4) * W + Math.round(x)) * 4 + 3] > 100) it.cells.push({ x: x, y: y, k: (Math.random() * CH.length) | 0, j: Math.random() * .25 });
     /* the soft shape behind the characters: a blurred shadow of the mask (works in every browser) */
     var glow = document.createElement("canvas"); glow.width = W * d; glow.height = H * d;
-    var gg = glow.getContext("2d"); gg.shadowColor = GLOW[it.tone] || "#fff"; gg.shadowBlur = 26 * d; gg.shadowOffsetX = W * d;
+    var gg = glow.getContext("2d"); gg.shadowColor = getComputedStyle(cv).getPropertyValue("--c").trim() || "#b4d2ff"; gg.shadowBlur = 26 * d; gg.shadowOffsetX = W * d;
     gg.drawImage(mask, -W * d, 0, W * d, H * d);
     it.glow = glow;
     draw(it, performance.now());

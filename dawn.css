@@ -32,24 +32,7 @@ body.dawn { --font-head: "Hanken Grotesk", system-ui, sans-serif; --font-body: "
 :root[data-theme="dark"] .dawn .hero-rot .h1-end, :root[data-theme="dark"] .dawn .hero-rot .w.g { color: rgba(245, 245, 247, .62); }
 :root[data-theme="dark"] .dawn .hero .hero-inner > p { color: #d6d9e4; }
 
-/* ---------- The mesh: navy into blue, a warm glow, orange in the corner. Small parts only. ---------- */
-.dawn { --mesh:
-  radial-gradient(45% 45% at 100% 100%, rgba(232, 162, 116, .3) 0%, transparent 72%),
-  linear-gradient(150deg, #19244f 0%, #2f55a0 55%, #5a86c8 100%); }
-
-.dawn a.door:nth-of-type(2), .dawn .ind-six .ind-more, .dawn .pg-end {
-  --text: #fff; --muted: rgba(255, 255, 255, .88); --faint: rgba(255, 255, 255, .78); --ink: #fff; --border: rgba(255, 255, 255, .34); --hl: rgba(255, 255, 255, .24); --hairline: rgba(255, 255, 255, .24);
-  position: relative; overflow: hidden; isolation: isolate; color: #fff; background: var(--mesh); border-color: transparent; }
-.dawn a.door:nth-of-type(2), .dawn a.door:nth-of-type(2):hover, .dawn a.door:nth-of-type(2):focus-visible { background: var(--mesh); }
-.dawn a.door:nth-of-type(2) .ind-chips li { background: rgba(14, 20, 52, .34); color: #fff; }
-.dawn .ind-six .ind-more:hover { background: var(--mesh); }
-.dawn .ind-six .ind-more * { color: #fff; }
-
 .dawn .pg-end { border-radius: 20px; padding: clamp(1.5rem, 4vw, 3rem); margin-block: clamp(1.5rem, 4vw, 3rem); }
-.dawn .pg-end .h2-end { color: rgba(255, 255, 255, .72); }
-.dawn .pg-end > .sec-row { border-top: 0; padding-top: 0; }
-/* white pill; the hover wipe fills navy and its second text layer turns white */
-.dawn .pg-end .bh-actions .btn { --frame: #17204f; --ink: #fff; background: #fff; color: #17204f; border-color: #fff; }
 
 /* ---------- Minimal sections (below the hero): no section labels or dotted decoration, plain grey panels instead of boxes ---------- */
 .dawn { --panel: #f4f4f2; --panel-hover: #ededea; }
@@ -69,19 +52,10 @@ body.dawn { --font-head: "Hanken Grotesk", system-ui, sans-serif; --font-body: "
 .dawn .pf { overflow: hidden; }
 .dawn .pf-foot { border-top: 0; }
 .dawn .doors > .door:hover, .dawn .ind-six > li:hover { background: var(--panel-hover); }
-/* the gradient cards keep their gradient */
-.dawn .doors > a.door:nth-of-type(2), .dawn .doors > a.door:nth-of-type(2):hover, .dawn .ind-six > li.ind-more, .dawn .ind-six > li.ind-more:hover { background: var(--mesh); }
 .dawn .sg > li .ind-chips li, .dawn .door .ind-chips li { background-color: var(--frame); border-color: transparent; }
-.dawn a.door:nth-of-type(2) .ind-chips li { background-color: rgba(14, 20, 52, .34); }
 
 /* ---------- Code-art tiles (soft colour field behind each drawing) ---------- */
 .dawn canvas.art { display: block; width: 100%; height: 190px; border-radius: 10px; }
-.dawn canvas.art { color: #2a3866; }
-.dawn canvas.art.sky { background: linear-gradient(160deg, #e4edfa, #f3f6fc); }
-.dawn canvas.art.dusk { background: linear-gradient(160deg, #e6eaf6, #f1f4fa); }
-.dawn canvas.art.ember { background: linear-gradient(160deg, #eaf0fb, #faf4f0); }
-:root[data-theme="dark"] .dawn canvas.art { color: #dfe5f4; background: linear-gradient(160deg, #171b2b, #1d1a1c); }
-
 /* Why: three columns, art on top */
 .dawn .why .mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; border: 0; max-width: none; }
 .dawn .why .mini > li { display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; padding: .5rem .5rem 1.3rem; border: 0; border-radius: 16px; background: var(--panel); text-align: left; }
@@ -128,3 +102,19 @@ body.dawn { --font-head: "Hanken Grotesk", system-ui, sans-serif; --font-body: "
 .dawn .bo-app .fg2, .dawn .bb-app .fg2, .dawn .pc-ico .fg2 { fill: color-mix(in srgb, var(--glyph) 45%, var(--tile)); }
 .dawn .bo-app .dk, .dawn .bb-app .dk, .dawn .pc-ico .dk { fill: var(--tile); }
 .dawn .bo-app .dks, .dawn .bb-app .dks, .dawn .pc-ico .dks { stroke: var(--tile); }
+
+/* ---------- One colour theme per card, the same white-with-rising-glow as the app icons ---------- */
+.dawn .why .mini > li, .dawn .doors > a.door, .dawn .ind-six > li.ind-more, .dawn .pf-grid > li, .dawn .pg-end { --a: #19244f; --c: #b4d2ff; --tile: #fff; --tile2: #fbfcfe; --edge: #e9ecf4; }
+.dawn .doors > a.door:nth-of-type(1), .dawn .pf-grid > li:nth-child(1), .dawn #custom-build ~ .pg-end { --a: #1f4fb0; --c: #bde4ff; }   /* sky */
+.dawn .why .mini > li:nth-child(2), .dawn .doors > a.door:nth-of-type(2), .dawn .pf-grid > li:nth-child(2), .dawn #start.pg-end { --a: #33308a; --c: #d6cdff; }   /* indigo */
+.dawn .why .mini > li:nth-child(3), .dawn .pf-grid > li:nth-child(3), .dawn #cases ~ .pg-end { --a: #11506c; --c: #bdefe2; }   /* teal */
+.dawn .pf-grid > li:nth-child(4) { --a: #24488f; --c: #ffd6ba; }   /* blue to peach */
+:root[data-theme="dark"] .dawn .why .mini > li, :root[data-theme="dark"] .dawn .doors > a.door, :root[data-theme="dark"] .dawn .ind-six > li.ind-more, :root[data-theme="dark"] .dawn .pf-grid > li, :root[data-theme="dark"] .dawn .pg-end { --tile: #141418; --tile2: #1a1a21; --edge: #2a2a34; }
+
+.dawn .doors > a.door, .dawn .doors > a.door:hover, .dawn .doors > a.door:focus-visible, .dawn .ind-six > li.ind-more, .dawn .ind-six > li.ind-more:hover, .dawn .pg-end, .dawn canvas.art {
+  background: radial-gradient(90% 74% at 50% 112%, var(--c) 0%, color-mix(in srgb, var(--c) 38%, transparent) 48%, transparent 80%), linear-gradient(160deg, var(--tile), var(--tile2));
+  border: 1px solid var(--edge); }
+.dawn canvas.art { color: var(--a); }
+:root[data-theme="dark"] .dawn .doors > a.door, :root[data-theme="dark"] .dawn .ind-six > li.ind-more, :root[data-theme="dark"] .dawn .pg-end, :root[data-theme="dark"] .dawn canvas.art {
+  background: radial-gradient(90% 74% at 50% 112%, color-mix(in srgb, var(--c) 24%, transparent) 0%, transparent 72%), linear-gradient(160deg, var(--tile), var(--tile2)); }
+:root[data-theme="dark"] .dawn canvas.art { color: #dfe5f4; }
