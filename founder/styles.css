@@ -647,3 +647,11 @@ body:not([data-view="home"]) .page-header { display: none; }
   .back { left: 20px; }
   .case__summary, .case__intro { max-width: none; }
 }
+
+/* Phones: a quiet two-line headline (one role per line) instead of four heavy lines. */
+@media (max-width: 720px) {
+  .hero__title { font-size: min(1.55rem, 5.9vw); line-height: 1.14; letter-spacing: -0.02em; }
+  .br-m { display: none; }
+  .hero__line + .hero__line { margin-top: 0.12em; }
+  .hero__content { gap: 24px; }
+}
