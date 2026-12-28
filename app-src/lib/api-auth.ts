@@ -1,6 +1,7 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import { currentWorkspace } from "@/lib/auth/current";
+import { readJson } from "@/lib/http";
 import { can, PERMISSION_TEXT, type Permission } from "@/lib/permissions";
 import type { Workspace } from "@/lib/workspace";
 
@@ -20,13 +21,13 @@ export async function authorize(need: Permission): Promise<{ ws: Workspace } | {
 }
 
 /** Same, plus the parsed JSON body (skip it with `{ body: false }` for routes that take none). */
-export async function authedJson(req: Request, need: Permission, opts: { body?: boolean } = { body: true }): Promise<{ ws: Workspace; body: Record<string, unknown> } | { error: NextResponse }> {
+export async function authedJson(req: Request, need: Permission, opts: { body?: boolean; max?: number } = { body: true }): Promise<{ ws: Workspace; body: Record<string, unknown> } | { error: NextResponse }> {
   const a = await authorize(need);
   if ("error" in a) return a;
   const ws = a.ws;
   if (opts.body === false) return { ws, body: {} };
   try {
-    const body = await req.json();
+    const body = await readJson(req, opts.max ?? 256 * 1024);
     return { ws, body: body && typeof body === "object" ? (body as Record<string, unknown>) : {} };
   } catch {
     return { error: NextResponse.json({ error: "invalid_json" }, { status: 400 }) };

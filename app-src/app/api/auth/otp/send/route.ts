@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http";
 import { NextResponse } from "next/server";
 import { sendOtp } from "@/lib/auth/otp";
 import { normalizeIndianMobile } from "@/lib/auth/phone";
@@ -13,7 +14,7 @@ type Body = { phone?: string; mode?: string; businessName?: string; resend?: boo
 export async function POST(req: Request) {
   let body: Body;
   try {
-    body = await req.json();
+    body = await readJson(req);
   } catch {
     return NextResponse.json({ error: "invalid_json" }, { status: 400 });
   }

@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http";
 import { NextResponse } from "next/server";
 import { currentWorkspace } from "@/lib/auth/current";
 import { saveReviewSettings } from "@/lib/reviews";
@@ -10,7 +11,7 @@ export async function PUT(req: Request) {
   if (!ws) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   let body: unknown;
   try {
-    body = await req.json();
+    body = await readJson(req);
   } catch {
     return NextResponse.json({ error: "invalid_json" }, { status: 400 });
   }

@@ -29,7 +29,16 @@ async function connect(): Promise<Db> {
     const pg = await import("pg");
     // count(*) and other int8 values arrive as numbers, not strings
     pg.types.setTypeParser(20, (v) => Number(v));
-    const pool = new pg.Pool({ connectionString: url, max: Number(process.env.DATABASE_POOL_MAX ?? 10) });
+    const pool = new pg.Pool({
+      connectionString: url,
+      max: Number(process.env.DATABASE_POOL_MAX ?? 10),
+      // a runaway query or a forgotten transaction must not hold a connection (and the pool) hostage
+      statement_timeout: Number(process.env.DATABASE_STATEMENT_TIMEOUT_MS ?? 20_000),
+      idle_in_transaction_session_timeout: 30_000,
+      connectionTimeoutMillis: 10_000,
+    });
+    // an idle connection dropped by the database (restart, failover) emits "error"; unhandled, it would crash the whole server
+    pool.on("error", (e) => console.error(JSON.stringify({ level: "error", msg: "database connection error", error: e.message })));
     const wrap = (c: { query: (s: string, p?: unknown[]) => Promise<{ rows: unknown[] }> }): Queryable => ({
       query: async <T,>(sql: string, params?: unknown[]) => (await c.query(sql, params)).rows as T[],
       exec: async (sql: string) => {

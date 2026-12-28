@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http";
 import { NextResponse } from "next/server";
 import { addStamp, getProgram, joinCard, viewCard } from "@/lib/engage";
 import { normPhone } from "@/lib/engage-input";
@@ -11,7 +12,7 @@ export const dynamic = "force-dynamic";
 export async function POST(req: Request) {
   let b: { code?: unknown; action?: unknown; phone?: unknown; name?: unknown; pin?: unknown; optIn?: unknown };
   try {
-    b = await req.json();
+    b = await readJson(req);
   } catch {
     return NextResponse.json({ error: "invalid_json" }, { status: 400 });
   }

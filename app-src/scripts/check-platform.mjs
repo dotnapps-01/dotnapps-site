@@ -278,12 +278,18 @@ if (probe.r.status === 422) {
   const q = await call(A, "POST", "/api/qr", { name: "Scan me", type: "url", config: { url: "https://example.com" }, publish: true });
   await fetch(`${B}/q/${q.j.shortCode}`, { redirect: "manual", headers: UA(60) });
   t(await waitFor(() => hits.some((h) => h.url === "/hook3" && JSON.parse(h.body).type === "scan.created")), "webhooks: a QR scan sends scan.created");
-  // failure and retry
+  // failure, then retries later with backoff; the receiver recovers and the same event arrives, once successfully
   respond = { status: 500, headers: {} }; hits.length = 0;
   await call(A, "POST", "/api/tickets", { title: "Fails the first time", category: "Facility" });
-  t(await waitFor(() => hits.filter((h) => h.url === "/hook").length >= 2, 8000), "webhooks: a failed delivery is tried once more straight away");
-  await sleep(400);
-  x = await page(A, "/app/integrations?tab=webhooks"); t(/1 FAILURE/.test(x.html) && /HTTP 500/.test(x.html), "webhooks: the screen shows the failure");
+  t(await waitFor(() => hits.filter((h) => h.url === "/hook").length >= 2, 15000), "webhooks: a failed delivery is queued and tried again later");
+  x = await page(A, "/app/integrations?tab=webhooks"); t(/\d+ FAILURE/.test(x.html) && /HTTP 500/.test(x.html), "webhooks: the screen shows the failure");
+  respond = { status: 200, headers: {} };
+  t(await waitFor(() => hits.some((h) => h.url === "/hook" && h.at > hits.filter((k) => k.url === "/hook")[1].at), 20000), "webhooks: once the receiver is back, the next retry delivers it");
+  const ids = new Set(hits.filter((h) => h.url === "/hook").map((h) => h.headers["skanor-delivery"]));
+  t(ids.size === 1, "webhooks: every retry carries the same event id, so the receiver can de-duplicate");
+  await sleep(1500);
+  const before = hits.filter((h) => h.url === "/hook").length; await sleep(3000);
+  t(hits.filter((h) => h.url === "/hook").length === before, "webhooks: after success, nothing more is sent for that event");
   respond = { status: 302, headers: { location: `http://127.0.0.1:${rport}/elsewhere` } }; hits.length = 0;
   x = await call(A, "POST", `/api/webhooks/${ep1}/test`); t(x.r.status === 200 && x.j.delivered === false && x.j.status === 302, "webhooks: a redirect is a failure, never followed");
   await sleep(300); t(!hits.some((h) => h.url === "/elsewhere"), "webhooks: ...the redirect target was never called");
@@ -308,6 +314,18 @@ if (probe.r.status === 422) {
   x = await call(A, "DELETE", `/api/webhooks/${ep2}`); t(x.r.status === 200, "webhooks: an endpoint is removed");
   x = await call(A, "DELETE", `/api/webhooks/${ep3}`); void ep3;
 }
+// oversize bodies are refused before they are read
+x = await call(anon, "POST", "/api/s/lead", { code: "abc", note: "y".repeat(200_000) }); t(x.r.status === 400, "limits: a 200 KB body to a public form is refused", String(x.r.status));
+x = await call(A, "POST", "/api/folders", { name: "y".repeat(400_000) }); t(x.r.status === 400, "limits: ...and a 400 KB body to an owner route", String(x.r.status));
+// health and the cron entry point
+x = await call(anon, "GET", "/api/health"); t(x.r.status === 200 && x.j.ok === true && x.j.db === "up" && !x.j.webhooks, "health: 200 and the database is up, nothing more shown to the public");
+x = await call(anon, "GET", "/api/cron/webhooks"); t(x.r.status === 401, "cron: refused without the secret");
+x = await call(anon, "GET", "/api/cron/webhooks", undefined, { authorization: "Bearer wrong-secret-wrong-secret" }); t(x.r.status === 401, "cron: refused with the wrong secret");
+if (process.env.CRON_SECRET) {
+  const bearer = { authorization: `Bearer ${process.env.CRON_SECRET}` };
+  x = await call(anon, "POST", "/api/cron/webhooks", undefined, bearer); t(x.r.status === 200 && x.j.ok === true && typeof x.j.tried === "number", "cron: delivers what is due when called with the secret", JSON.stringify(x.j));
+  x = await call(anon, "GET", "/api/health", undefined, bearer); t(x.j.webhooks && typeof x.j.webhooks.pending === "number", "health: with the secret it also reports the webhook backlog", JSON.stringify(x.j));
+} else skip("cron and deep health with the secret (set CRON_SECRET on the server and for this script)");
 receiver.close();
 
 /* =============================== SUSPEND, VIEW AS, SWITCHES =============================== */

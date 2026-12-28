@@ -9,7 +9,7 @@ const routes = walk(root).filter((f) => /\/route\.ts$/.test(f)).map((f) => relat
 
 // not owner APIs: sign-in, what customers scan and submit, short links, files served by address, the public API (its own keys),
 // the admin console (its own check), and sign-up progress (checks the role itself)
-const PUBLIC = [/^api\/auth\//, /^api\/s\//, /^api\/p\//, /^api\/o\//, /^api\/review\//, /^api\/demo-request\//, /^api\/v1\//, /^api\/admin\//, /^api\/onboarding\//, /^q\//, /^f\//];
+const PUBLIC = [/^api\/auth\//, /^api\/s\//, /^api\/p\//, /^api\/o\//, /^api\/review\//, /^api\/demo-request\//, /^api\/v1\//, /^api\/admin\//, /^api\/onboarding\//, /^api\/cron\//, /^api\/health/, /^q\//, /^f\//];
 
 let pass = 0, fail = 0;
 const t = (ok, msg) => { ok ? pass++ : fail++; console.log(ok ? "PASS" : "FAIL", msg); };

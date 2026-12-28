@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http";
 import { NextResponse } from "next/server";
 import { verifyOtp } from "@/lib/auth/otp";
 import { clearChallengeCookie, readChallengeCookie, startSession } from "@/lib/auth/session";
@@ -10,7 +11,7 @@ export const dynamic = "force-dynamic";
 export async function POST(req: Request) {
   let code = "";
   try {
-    code = String((await req.json()).code ?? "").replace(/\D/g, "");
+    code = String((await readJson(req)).code ?? "").replace(/\D/g, "");
   } catch {
     return NextResponse.json({ error: "invalid_json" }, { status: 400 });
   }

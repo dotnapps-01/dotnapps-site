@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http";
 import { NextResponse } from "next/server";
 import { createResponse, getRatingPage, recentResponsesBy } from "@/lib/reviews";
 import { isLang } from "@/lib/review-i18n";
@@ -10,7 +11,7 @@ const MAX_PER_HOUR = 20;
 export async function POST(req: Request) {
   let b: { code?: unknown; rating?: unknown; lang?: unknown };
   try {
-    b = await req.json();
+    b = await readJson(req);
   } catch {
     return NextResponse.json({ error: "invalid_json" }, { status: 400 });
   }

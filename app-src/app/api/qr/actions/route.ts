@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http";
 import { NextResponse } from "next/server";
 import { authorize } from "@/lib/api-auth";
 import { bulkAction, type BulkAction } from "@/lib/qr-repo";
@@ -14,7 +15,7 @@ export async function POST(req: Request) {
 
   let body: { ids?: unknown; action?: unknown; folderId?: unknown };
   try {
-    body = await req.json();
+    body = await readJson(req);
   } catch {
     return NextResponse.json({ error: "invalid_json" }, { status: 400 });
   }

@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http";
 import { NextResponse } from "next/server";
 import { getEngageQr } from "@/lib/engage-public";
 import { ASSET_PROBLEMS, PROBLEM_CHIPS, parsePublicTicket } from "@/lib/ops-input";
@@ -11,7 +12,7 @@ export const dynamic = "force-dynamic";
 export async function POST(req: Request) {
   let b: Record<string, unknown>;
   try {
-    b = await req.json();
+    b = await readJson(req);
   } catch {
     return NextResponse.json({ error: "invalid_json" }, { status: 400 });
   }

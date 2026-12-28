@@ -1,3 +1,4 @@
+import { clientIp } from "@/lib/http";
 import "server-only";
 import { query } from "@/lib/db";
 import { hmacHex } from "@/lib/auth/crypto";
@@ -24,7 +25,7 @@ export function parseLang(accept: string): "en" | "ta" | "hi" | "other" {
 /** Keyed hash of IP + user agent + code. Identifies a visitor without storing either value. */
 export async function visitorHash(h: Headers, qrId: string): Promise<string> {
   const ua = h.get("user-agent") ?? "";
-  const ip = h.get("x-forwarded-for")?.split(",")[0].trim() ?? h.get("x-real-ip") ?? "";
+  const ip = clientIp(h);
   return (await hmacHex(`${ip}|${ua}|${qrId}`)).slice(0, 32);
 }
 

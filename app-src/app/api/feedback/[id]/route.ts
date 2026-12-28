@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http";
 import { NextResponse } from "next/server";
 import { authorize } from "@/lib/api-auth";
 import { setFeedbackStatus, type FeedbackStatus } from "@/lib/reviews";
@@ -12,7 +13,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
   const { id } = await params;
   let status: unknown;
   try {
-    status = (await req.json()).status;
+    status = (await readJson(req)).status;
   } catch {
     return NextResponse.json({ error: "invalid_json" }, { status: 400 });
   }

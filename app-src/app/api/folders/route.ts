@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http";
 import { NextResponse } from "next/server";
 import { authorize } from "@/lib/api-auth";
 import { createFolder } from "@/lib/qr-repo";
@@ -10,7 +11,7 @@ export async function POST(req: Request) {
   const ws = a.ws;
   let name = "";
   try {
-    name = String((await req.json()).name ?? "").trim().slice(0, 40);
+    name = String((await readJson(req)).name ?? "").trim().slice(0, 40);
   } catch {
     return NextResponse.json({ error: "invalid_json" }, { status: 400 });
   }

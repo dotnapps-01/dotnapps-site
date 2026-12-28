@@ -99,33 +99,35 @@ export function sign(secret: string, t: number, body: string): string {
 }
 
 type Target = { id: string; workspace_id: string; url: string; secret: string };
-const ATTEMPTS = 2;
-const AUTO_DISABLE_AFTER = 20;
 
-async function deliver(ep: Target, eventId: string, type: string, body: string): Promise<{ ok: boolean; status: number | null; error: string }> {
-  let last: { ok: boolean; status: number | null; error: string } = { ok: false, status: null, error: "not sent" };
-  for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
-    const safe = await checkWebhookUrl(ep.url);
-    if (!safe.ok) last = { ok: false, status: null, error: `blocked: ${safe.message}`.slice(0, 200) };
-    else {
-      const t = Math.floor(Date.now() / 1000);
-      try {
-        const res = await fetch(safe.url, {
-          method: "POST",
-          redirect: "manual", // never follow a redirect into somewhere we haven't checked
-          signal: AbortSignal.timeout(5000),
-          headers: { "content-type": "application/json", "user-agent": "Skanor-Webhooks/1", "skanor-event": type, "skanor-delivery": eventId, "skanor-signature": `t=${t},v1=${sign(ep.secret, t, body)}` },
-          body,
-        });
-        last = { ok: res.status >= 200 && res.status < 300, status: res.status, error: res.status >= 200 && res.status < 300 ? "" : `HTTP ${res.status}` };
-      } catch (e) {
-        last = { ok: false, status: null, error: (e instanceof Error ? (e.name === "TimeoutError" ? "timed out after 5 s" : e.message) : "failed").slice(0, 200) };
-      }
+// An event is delivered at least once and tried up to 1 + BACKOFF.length times, spaced out, so a customer's server being down for
+// a few hours loses nothing. The queue lives in Postgres (webhook_outbox) and is worked by drain(), from an in-process timer
+// (instrumentation.ts) and from /api/cron/webhooks, so it survives restarts and works with several app instances.
+const BACKOFF_S = (process.env.WEBHOOK_BACKOFF_SECONDS ?? "10,60,300,1800,7200,21600").split(",").map(Number).filter((n) => n > 0);
+const MAX_ATTEMPTS = BACKOFF_S.length + 1;
+const AUTO_DISABLE_AFTER = 50; // consecutive failed attempts
+
+/** One try at one endpoint: records it, updates the endpoint's health, returns what happened. */
+async function attemptOnce(ep: Target, eventId: string, type: string, body: string, attempt: number): Promise<{ ok: boolean; status: number | null; error: string }> {
+  let last: { ok: boolean; status: number | null; error: string };
+  const safe = await checkWebhookUrl(ep.url);
+  if (!safe.ok) last = { ok: false, status: null, error: `blocked: ${safe.message}`.slice(0, 200) };
+  else {
+    const t = Math.floor(Date.now() / 1000);
+    try {
+      const res = await fetch(safe.url, {
+        method: "POST",
+        redirect: "manual", // never follow a redirect into somewhere we haven't checked
+        signal: AbortSignal.timeout(5000),
+        headers: { "content-type": "application/json", "user-agent": "Skanor-Webhooks/1", "skanor-event": type, "skanor-delivery": eventId, "skanor-signature": `t=${t},v1=${sign(ep.secret, t, body)}` },
+        body,
+      });
+      last = { ok: res.status >= 200 && res.status < 300, status: res.status, error: res.status >= 200 && res.status < 300 ? "" : `HTTP ${res.status}` };
+    } catch (e) {
+      last = { ok: false, status: null, error: (e instanceof Error ? (e.name === "TimeoutError" ? "timed out after 5 s" : e.message) : "failed").slice(0, 200) };
     }
-    await query("insert into webhook_deliveries (endpoint_id, workspace_id, event, event_id, status, ok, error, attempt) values ($1,$2,$3,$4,$5,$6,$7,$8)", [ep.id, ep.workspace_id, type, eventId, last.status, last.ok, last.error, attempt]);
-    if (last.ok) break;
-    if (attempt < ATTEMPTS) await new Promise((r) => setTimeout(r, 1500));
   }
+  await query("insert into webhook_deliveries (endpoint_id, workspace_id, event, event_id, status, ok, error, attempt) values ($1,$2,$3,$4,$5,$6,$7,$8)", [ep.id, ep.workspace_id, type, eventId, last.status, last.ok, last.error, attempt]);
   await query(
     `update webhook_endpoints set last_status = $2, last_at = now(),
             failures = case when $3 then 0 else failures + 1 end,
@@ -133,8 +135,45 @@ async function deliver(ep: Target, eventId: string, type: string, body: string):
       where id = $1`,
     [ep.id, last.status, last.ok, AUTO_DISABLE_AFTER],
   );
-  if (Math.random() < 0.02) await query("delete from webhook_deliveries where at < now() - interval '30 days'");
   return last;
+}
+
+type Due = { id: number; endpoint_id: string; workspace_id: string; event: string; event_id: string; body: string; attempts: number };
+
+/** Delivers what is due. Safe to run from several places at once: each row is claimed for 60 s with SKIP LOCKED. Returns how many it tried. */
+export async function drain(limit = 20): Promise<number> {
+  const due = await query<Due>(
+    `update webhook_outbox set locked_until = now() + interval '60 seconds'
+      where id in (select id from webhook_outbox where status = 'pending' and next_attempt_at <= now() and (locked_until is null or locked_until < now())
+                    order by next_attempt_at limit $1 for update skip locked)
+      returning id, endpoint_id, workspace_id, event, event_id, body, attempts`,
+    [limit],
+  );
+  if (due.length === 0) return 0;
+  const eps = await query<Target & { active: boolean }>("select id, workspace_id, url, secret, active from webhook_endpoints where id = any($1::uuid[])", [[...new Set(due.map((d) => d.endpoint_id))]]);
+  await Promise.all(
+    due.map(async (d) => {
+      try {
+        const ep = eps.find((e) => e.id === d.endpoint_id);
+        const attempt = d.attempts + 1;
+        if (!ep || !ep.active) {
+          await query("update webhook_outbox set status = 'dead', attempts = $2, locked_until = null, last_error = 'endpoint paused or removed' where id = $1", [d.id, attempt]);
+          return;
+        }
+        const r = await attemptOnce(ep, d.event_id, d.event, d.body, attempt);
+        if (r.ok) await query("update webhook_outbox set status = 'done', attempts = $2, locked_until = null, last_error = '' where id = $1", [d.id, attempt]);
+        else if (attempt >= MAX_ATTEMPTS) await query("update webhook_outbox set status = 'dead', attempts = $2, locked_until = null, last_error = $3 where id = $1", [d.id, attempt, r.error]);
+        else await query("update webhook_outbox set attempts = $2, locked_until = null, last_error = $3, next_attempt_at = now() + ($4 || ' seconds')::interval where id = $1", [d.id, attempt, r.error, String(BACKOFF_S[attempt - 1])]);
+      } catch (e) {
+        console.error("[webhook] delivery crashed:", e instanceof Error ? e.message : e); // the claim expires and the row is picked up again
+      }
+    }),
+  );
+  if (Math.random() < 0.02) {
+    await query("delete from webhook_deliveries where at < now() - interval '30 days'");
+    await query("delete from webhook_outbox where (status = 'done' and created_at < now() - interval '7 days') or (status = 'dead' and created_at < now() - interval '30 days')");
+  }
+  return due.length;
 }
 
 const later = (fn: () => Promise<unknown>) => {
@@ -146,15 +185,17 @@ const later = (fn: () => Promise<unknown>) => {
   }
 };
 
-/** Tells every active endpoint that subscribes to `type`. Never throws and never makes the caller wait for the customer's server. */
+/** Queues the event for every active endpoint that subscribes to `type`, then starts delivering. Never throws and never makes the caller wait for the customer's server. */
 export async function emitEvent(workspaceId: string, type: WebhookEvent, data: Record<string, unknown>): Promise<void> {
   try {
     if (!(await flagOn("webhooks_delivery"))) return;
-    const eps = await query<Target>("select id, workspace_id, url, secret from webhook_endpoints where workspace_id = $1 and active and $2 = any(events)", [workspaceId, type]);
-    if (eps.length === 0) return;
     const eventId = randomUUID();
     const body = JSON.stringify({ id: eventId, type, created_at: new Date().toISOString(), data });
-    for (const ep of eps) later(() => deliver(ep, eventId, type, body));
+    const queued = await query(
+      "insert into webhook_outbox (endpoint_id, workspace_id, event, event_id, body) select id, workspace_id, $3::text, $4::uuid, $5::text from webhook_endpoints where workspace_id = $1 and active and $2 = any(events) returning id",
+      [workspaceId, type, type, eventId, body],
+    );
+    if (queued.length) later(() => drain());
   } catch (e) {
     console.error("[webhook] could not emit:", e instanceof Error ? e.message : e);
   }
@@ -166,7 +207,7 @@ export async function sendTest(workspaceId: string, id: string): Promise<{ ok: b
   const [ep] = await query<Target>("select id, workspace_id, url, secret from webhook_endpoints where id = $1 and workspace_id = $2", [id, workspaceId]);
   if (!ep) return null;
   const eventId = randomUUID();
-  return deliver(ep, eventId, "ping", JSON.stringify({ id: eventId, type: "ping", created_at: new Date().toISOString(), data: { message: "This is a test from Skanor." } }));
+  return attemptOnce(ep, eventId, "ping", JSON.stringify({ id: eventId, type: "ping", created_at: new Date().toISOString(), data: { message: "This is a test from Skanor." } }), 1);
 }
 
 /** Like emitEvent, but even the lookup of who is listening happens after the response. For hot paths such as scans. */

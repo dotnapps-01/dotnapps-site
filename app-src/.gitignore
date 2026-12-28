@@ -9,3 +9,5 @@ next-env.d.ts
 
 # browser-test output (screenshots, downloads)
 e2e/out
+backups
+.loadtest.json

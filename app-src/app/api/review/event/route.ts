@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http";
 import { NextResponse } from "next/server";
 import { query } from "@/lib/db";
 import { markGoogleClicked, updateChips, updateRating } from "@/lib/reviews";
@@ -9,7 +10,7 @@ export const dynamic = "force-dynamic";
 export async function POST(req: Request) {
   let b: { id?: unknown; type?: unknown; chips?: unknown; rating?: unknown };
   try {
-    b = await req.json();
+    b = await readJson(req);
   } catch {
     return NextResponse.json({ error: "invalid_json" }, { status: 400 });
   }

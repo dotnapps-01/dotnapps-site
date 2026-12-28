@@ -11,6 +11,8 @@ import { mkdirSync, openSync, rmSync } from "node:fs";
 const port = process.env.PORT ?? "3100";
 const base = `http://localhost:${port}`;
 // Several admin numbers, one handed to each suite: a number may be sent only 5 codes an hour, with 30 seconds between them.
+const CRON_SECRET = "test-cron-secret-0123456789";
+process.env.CRON_SECRET = CRON_SECRET; // the suites read it too
 const newAdmin = () => "9" + String(Math.floor(Math.random() * 1e9)).padStart(9, "0");
 const admins = Array.from({ length: 12 }, newAdmin);
 let nextAdmin = 0;
@@ -22,12 +24,13 @@ const record = (name, ok) => results.push([name, ok]);
 
 if (!process.env.DATABASE_URL) rmSync(new URL("../.data", import.meta.url).pathname, { recursive: true, force: true });
 
-async function startServer(label, extra) {
+async function startServer(label, extra, cmd = "dev") {
   const log = openSync(`${out}server-${label}.log`, "w");
-  const child = spawn("npx", ["next", "dev", "-p", port], {
+  const child = spawn("npx", ["next", cmd, "-p", port], {
     detached: true,
     stdio: ["ignore", log, log],
-    env: { ...process.env, ADMIN_PHONES: admins.map((d) => `+91${d}`).join(","), AUTH_SECRET: process.env.AUTH_SECRET ?? "test-secret-test-secret-1234", ...extra },
+    env: { ...process.env, ADMIN_PHONES: admins.map((d) => `+91${d}`).join(","), WEBHOOK_BACKOFF_SECONDS: "1,2,2,3,3,3", WEBHOOK_POLL_MS: "1000", CRON_SECRET, // retries in seconds, not hours
+    AUTH_SECRET: process.env.AUTH_SECRET ?? "test-secret-test-secret-1234", ...extra },
   });
   for (let i = 0; i < 90; i++) {
     try {
@@ -79,14 +82,30 @@ try {
     }
     server = await startServer("s3", { S3_BUCKET: MOCK.bucket, S3_ACCESS_KEY_ID: MOCK.accessKeyId, S3_SECRET_ACCESS_KEY: MOCK.secretAccessKey, S3_ENDPOINT: `http://127.0.0.1:${mockPort}` });
     run("api: files (S3 storage)", ["scripts/check-files.mjs", base], { MOCK_S3: `http://127.0.0.1:${mockPort}` });
+    if (process.env.DATABASE_URL) run("load test: fixtures", ["scripts/loadtest.mjs", "setup", base]); // (needs a server that shows sign-in codes)
   } finally {
     stopServer(mock);
+  }
+
+  // the production build: the browser security policy exists only there, and it is what real traffic will meet
+  if (process.env.DATABASE_URL) {
+    stopServer(server);
+    await new Promise((r) => setTimeout(r, 2500));
+    console.log("\n=== production build");
+    const built = spawnSync("npx", ["next", "build"], { stdio: "inherit" });
+    record("build: production", built.status === 0);
+    if (built.status === 0) {
+      server = await startServer("prod", {}, "start");
+      run("browser: production smoke (security policy)", ["e2e/prod-smoke.mjs", base]);
+      run("load test: 10 s, 20 clients, no errors", ["scripts/loadtest.mjs", "run", base, "10", "20"]);
+    }
   }
 } catch (e) {
   console.error(String(e.message ?? e));
   record("setup", false);
 } finally {
   if (server) stopServer(server);
+  rmSync(new URL("../.loadtest.json", import.meta.url).pathname, { force: true });
 }
 
 console.log("\n" + results.map(([n, ok]) => `${ok ? "PASS" : "FAIL"}  ${n}`).join("\n"));

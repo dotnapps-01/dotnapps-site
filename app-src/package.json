@@ -18,6 +18,8 @@
     "check:files": "node scripts/check-files.mjs",
     "check:team": "node scripts/check-team.mjs",
     "check:guards": "node scripts/check-guards.mjs",
+    "backup": "node scripts/backup.mjs",
+    "backup:verify": "node scripts/restore-check.mjs",
     "check:storage": "node scripts/check-storage.mjs",
     "check:net": "node scripts/check-net.mjs",
     "e2e": "node e2e/run.mjs",

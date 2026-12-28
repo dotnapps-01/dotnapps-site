@@ -753,4 +753,25 @@ create unique index workspace_members_user_idx on workspace_members(user_id) whe
 create index workspace_members_ws_idx on workspace_members(workspace_id);
 `,
   },
+  {
+    id: "008_webhook_outbox",
+    sql: `
+-- Events waiting to be delivered (or that were, or gave up). drain() in lib/webhooks.ts works through the due rows.
+create table webhook_outbox (
+  id bigserial primary key,
+  endpoint_id uuid not null references webhook_endpoints(id) on delete cascade,
+  workspace_id uuid not null references workspaces(id) on delete cascade,
+  event text not null,
+  event_id uuid not null,
+  body text not null,
+  attempts int not null default 0,
+  next_attempt_at timestamptz not null default now(),
+  locked_until timestamptz,
+  status text not null default 'pending' check (status in ('pending','done','dead')),
+  last_error text not null default '',
+  created_at timestamptz not null default now()
+);
+create index webhook_outbox_due_idx on webhook_outbox(next_attempt_at) where status = 'pending';
+`,
+  },
 ];

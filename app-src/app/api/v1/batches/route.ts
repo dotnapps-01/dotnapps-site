@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http";
 import { NextResponse } from "next/server";
 import { apiError, withApiKey } from "@/lib/api-keys";
 import { auditAsApi } from "@/lib/audit-api";
@@ -15,7 +16,7 @@ export async function POST(req: Request) {
   return withApiKey(req, "write", async ({ ws, keyId }) => {
     let body: Record<string, unknown>;
     try {
-      body = await req.json();
+      body = await readJson(req);
     } catch {
       return apiError(400, "invalid_json", "The body must be JSON.");
     }

@@ -187,3 +187,28 @@ npm run check:team     # needs the dev server with ADMIN_PHONES; invitations, jo
 ```
 
 **Not built:** transferring ownership, one person in several businesses (a workspace switcher), per-location permissions, custom roles, two-factor, and sending the invitation by WhatsApp or email.
+
+## Hardening and operations
+
+**Browser protection.** Every response carries `X-Content-Type-Options`, `X-Frame-Options: DENY`, a referrer policy that sends other sites only the origin (links carry secret tokens in their paths), `Permissions-Policy` (location only for this site, for attendance), and, in production, `Strict-Transport-Security` and a Content-Security-Policy that locks scripts, styles, images, fonts, connections, forms and framing to this origin (`next.config.ts`). The policy allows inline scripts and styles, because the marketing pages are static and can't carry a per-request nonce; moving to nonces needs those pages rendered per request. `e2e/prod-smoke.mjs` opens the main screens in a browser against a production server and fails on any policy violation.
+
+**Requests.** JSON bodies are capped (64 KB public, 256 KB owner screens, 2 MB for CSV imports) and refused before they are parsed. The visitor's address, which the rate limits and visitor counts use, comes from `X-Forwarded-For` counted from the end by `TRUSTED_PROXY_HOPS`, not from the front, which a visitor can write. A server error is logged as one JSON line with the route pattern and never the path (paths hold secret tokens), via `instrumentation.ts`.
+
+**Database.** Queries are cancelled after 20 s (`DATABASE_STATEMENT_TIMEOUT_MS`), forgotten transactions after 30 s, and a dropped idle connection is logged instead of crashing the server.
+
+**Webhooks never get lost.** An event is written to a Postgres queue (`webhook_outbox`) before anything is sent, then delivered at once. A failure is retried after 10 s, 1 min, 5 min, 30 min, 2 h and 6 h (7 tries in all) with the same event id each time, so the receiver can de-duplicate; after that it is marked dead. A timer in the server delivers what is due every 15 s; with several server copies each row is claimed by one of them. On serverless hosting set `WEBHOOK_WORKER=off` and call `GET /api/cron/webhooks` every minute with `Authorization: Bearer $CRON_SECRET`. An endpoint that fails 50 attempts in a row is switched off.
+
+**Health.** `GET /api/health` answers 200 `{"ok":true}` when the database answers and 503 when not, for a load balancer or uptime monitor. With the `CRON_SECRET` bearer header it also reports the webhook backlog (`pending`, `oldest_overdue_seconds`, `dead_last_24h`): alert when the overdue age grows.
+
+**Backups.**
+
+```bash
+DATABASE_URL=... npm run backup                      # backups/skanor-<time>.dump, the newest 14 kept (BACKUP_DIR, BACKUP_KEEP)
+DATABASE_URL=... npm run backup:verify -- backups/skanor-<time>.dump   # restores it into a scratch database, compares row counts, drops it
+```
+
+Run `backup` from a scheduler (cron, a CI schedule) at least daily and copy the file off the server; run `backup:verify` after changing anything about it and on a schedule, because a backup that has never been restored is a hope. The dump holds everything in Postgres, including files stored there. Files in S3 need bucket versioning or replication. To recover: create a database, `pg_restore --no-owner --dbname <url> backups/<file>`, point `DATABASE_URL` at it.
+
+**Load.** `node scripts/loadtest.mjs setup <dev url>` makes some data; `node scripts/loadtest.mjs run <url> [seconds] [clients]` then drives a mix of scans, rating pages, lead forms, health checks and signed-in screens and prints requests per second with p50/p95/p99 per kind. On a 4-core test machine, one production server process, Postgres on the same machine and the load generator beside it: 30 clients gave 206 requests/s with a p95 of 165 ms for a scan redirect, 160 ms for the rating page, 293 ms for a lead submit and 236 ms for the dashboard, with no errors; 100 clients gave the same throughput (193/s) with latencies rising in proportion and still no errors. So one process handles about 200 requests a second and queues beyond that: run one copy per CPU core behind a proxy (each keeps its own `DATABASE_POOL_MAX` connections) for more.
+
+**Reviewed and left as is** (known limits, not bugs): a signed-in session is a signed cookie valid for 30 days and can't be revoked from the server, except that removing a team member or changing their role takes effect at once; sign-in codes are only delivered through the development provider until WhatsApp sending exists; webhook signing secrets are stored in the database as text (they have to be readable to sign); a QR code can point at any web address its owner chooses, so abuse reports need a takedown path (the admin console's suspend); there is no two-factor sign-in.
