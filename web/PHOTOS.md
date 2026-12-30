@@ -25,7 +25,6 @@ Each photo is used in one place only. More, all marked CC0 on Wikimedia Commons:
 - `glacier-motion`: High ice blue iceberg (Unsplash), https://commons.wikimedia.org/wiki/File:High_ice_blue_iceberg_(Unsplash).jpg
 - `glass-motion`: Glass-covered facade (Unsplash), https://commons.wikimedia.org/wiki/File:Glass-covered_facade_(Unsplash).jpg
 - `haze-soft`: Hot Air-Balloon (Unsplash), https://commons.wikimedia.org/wiki/File:Hot_Air-Balloon_(Unsplash).jpg
-- `ice-soft`: Blue iceberg with penguins (Unsplash), https://commons.wikimedia.org/wiki/File:Blue_iceberg_with_penguins_(Unsplash).jpg
 - `kea-half`: Bad hair day for a mountain parrot Kea (Unsplash), https://commons.wikimedia.org/wiki/File:Bad_hair_day_for_a_mountain_parrot_Kea_(Unsplash).jpg
 - `lake-motion`: Clouds mirrored in a mountain lake (Unsplash), https://commons.wikimedia.org/wiki/File:Clouds_mirrored_in_a_mountain_lake_(Unsplash).jpg
 - `lavender-into`: Dragonfly on lavender (Unsplash), https://commons.wikimedia.org/wiki/File:Dragonfly_on_lavender_(Unsplash).jpg

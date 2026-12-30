@@ -1,8 +1,7 @@
 import { ArrowRight, Boxes, Hammer, Store, CalendarCheck, Repeat, MessagesSquare, KeyRound } from 'lucide-react'
 import Shell from '../Shell.jsx'
 import { Pic } from '../lib.jsx'
-import { Form } from '../forms.jsx'
-import { Hero, Head, Ticks, Asks } from './shared.jsx'
+import { Hero, Head, Ticks, Stage, Asks } from './shared.jsx'
 
 const work = [
   [Boxes, 'Orkha', 'Our business OS: nine apps for daily work, projects, people, sales, social media, invoices, subscriptions and accounts.', '/products#orkha', 'See Orkha'],
@@ -44,9 +43,7 @@ export default () => (
       <a className="cta" href="#apply" onClick={choose(name)}>Apply as {name}</a>
     </div></section>)}</div>
     <section className="pg" id="how"><div className="pg-frame"><Head title="How we work" text="The same way for our own products and for clients." /><ul className="tiles3 two">{how.map(([I, h, p]) => <li key={h}><I size={22} strokeWidth={1.6} aria-hidden="true" /><h3>{h}</h3><p>{p}</p></li>)}</ul></div></section>
-    <section className="pg" id="apply" aria-labelledby="apply-title"><div className="pg-frame">
-      <div className="write"><Pic name="ice-soft" /><div className="write-card"><h2 id="apply-title">Apply</h2><p>No cover letter to write: your answers become the note. Prefer email? <a href="mailto:careers@dotnapps.com">careers@dotnapps.com</a></p><Form form="careers" label="Apply" /></div></div>
-    </div></section>
+    <Stage id="apply" title="Apply" text={<>No cover letter needed. Prefer email? <a href="mailto:careers@dotnapps.com">careers@dotnapps.com</a></>} form="careers" label="Apply" />
     <Asks title="Questions people ask" list={asks} />
   </Shell>
 )

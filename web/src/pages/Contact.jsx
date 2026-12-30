@@ -1,8 +1,7 @@
 import { ArrowRight, ArrowUpRight, Mail, MessageCircle, MapPin, Hourglass, Table2, Users } from 'lucide-react'
 import Shell from '../Shell.jsx'
-import { Pic, WHATSAPP } from '../lib.jsx'
-import { Form } from '../forms.jsx'
-import { Hero, Head, Asks } from './shared.jsx'
+import { WHATSAPP } from '../lib.jsx'
+import { Hero, Head, Stage, Asks } from './shared.jsx'
 
 const ways = [[Mail, 'Email', 'hello@dotnapps.com', 'mailto:hello@dotnapps.com'], [MessageCircle, 'WhatsApp', 'Message us', WHATSAPP], [MapPin, 'Where we are', 'Bengaluru, India']]
 const more = [['Start a project', 'project', 'Software or a service you need built or set up'], ['Request Orkha access', 'businessos', 'For running your company on it'], ['Work at Dotnapps', null, 'The roles we look for, and how to apply']]
@@ -19,8 +18,8 @@ export default () => (
     <Hero title="Tell us what is slowing you down" text="Send a short note. The people who would build it read every one, and reply by email.">
       <div className="actions"><a className="primary" href="#write">Write to us <ArrowRight size={16} aria-hidden="true" /></a><a href={WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight size={16} aria-hidden="true" /></a></div>
     </Hero>
-    <section className="pg" id="write" aria-labelledby="write-title"><div className="pg-frame">
-      <div className="write"><Pic name="cosmos-soft" /><div className="write-card"><h2 id="write-title">Write to us</h2><p>Answer a few questions and the note writes itself.</p><Form form="contact" label="Send a note" /></div></div>
+    <Stage id="write" title="Write to us" text="Three short questions." form="contact" label="Send a note" />
+    <section className="pg" aria-label="Other ways to reach us"><div className="pg-frame">
       <div className="talk"><div><h3>Or reach us directly</h3><ul className="ways-in">{ways.map(([I, name, value, href]) => <li key={name}><I size={18} strokeWidth={1.75} aria-hidden="true" /><span>{name}</span>{href ? <a href={href}>{value}</a> : <b>{value}</b>}</li>)}</ul></div>
         <div><h3>Or go straight to</h3><ul className="ways-to">{more.map(([name, form, text]) => <li key={name}><a href={form ? '/#contact' : '/careers'} data-modal={form || undefined}><b>{name}<ArrowUpRight size={14} aria-hidden="true" /></b><span>{text}</span></a></li>)}</ul></div></div>
     </div></section>
