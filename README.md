@@ -106,3 +106,9 @@ Until both are set, `/admin` shows a setup checklist and the site behaves as bef
 - **Hero / Content / Settings** — taglines (no longer shown: the home headline is now fixed in `web/`), Services and Products copy, social links, contact email and a site notice. Saved to the store and read by the site from `/api/config` (changes show within about 15 seconds).
 
 **Local testing without a real store:** `DN_STORE=memory ADMIN_PASSWORD=test vercel dev` keeps data in memory only.
+
+## Orkha on this site
+
+Orkha is drawn like the real app (checked 30 December 2026): the logo and the app pictures in `img/orkha/` are the app's own files, the nine apps are in
+`web/src/data.json`, the set-ups by kind of business and the four agents are written out in `web/src/pages/Products.jsx`. The Assistant in the small copy
+answers by simple word rules from the made-up records on the page. When the app changes, change these places too.

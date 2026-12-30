@@ -12,6 +12,7 @@ export const KINDS = {
   leads: ['New leads', 'New in the last year', 'lead', 'leads', (i) => (busy(i, 0.5, 8) ? 1 + Math.floor(dice(i, 9) * 5 * (0.4 + i / 600)) : 0)],
   team: ['Days your team worked', 'Worked in the last year', 'person in', 'people in', (i) => (weekday(i) ? 2 + Math.round(dice(i, 10) * 2) : 0)],
   tasks: ['Tasks finished', 'Finished in the last year', 'task', 'tasks', (i) => (weekday(i) && busy(i, 0.85, 11) ? 1 + Math.floor(dice(i, 12) * 8) : 0)],
+  calls: ['Service calls fixed', 'Fixed in the last year', 'call', 'calls', (i) => (weekday(i) && busy(i, 0.7, 15) ? 1 + Math.floor(dice(i, 16) * 4) : 0)],
   posts: ['Posts that went out', 'Posted in the last year', 'post', 'posts', (i) => (busy(i, 0.45, 13) ? 1 + Math.floor(dice(i, 14) * 3) : 0)],
 }
 export const days = (kind) => Array.from({ length: 365 }, (_, i) => (i === 364 ? 0 : KINDS[kind][4](i)))

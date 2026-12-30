@@ -45,3 +45,7 @@ Each photo is used in one place only. More, all marked CC0 on Wikimedia Commons:
 - `windows-half`: High rise building from below (Unsplash), https://commons.wikimedia.org/wiki/File:High_rise_building_from_below_(Unsplash).jpg
 - `shop-motion`: Fruit Market (Unsplash), https://commons.wikimedia.org/wiki/File:Fruit_Market_(Unsplash).jpg
 - `maple-into`: Autumn leaves in close-up (Unsplash), https://commons.wikimedia.org/wiki/File:Autumn_leaves_in_close-up_(Unsplash).jpg
+
+- `bee-into`: Bee on lavender (Unsplash), https://commons.wikimedia.org/wiki/File:Bee_on_lavender_(Unsplash).jpg
+- `img/footer.webp`: Autumn forest floor (Unsplash), https://commons.wikimedia.org/wiki/File:Autumn_forest_floor_(Unsplash).jpg
+- `img/orkha/`: the app icons and the logo's picture, copied from the Orkha app; nature photos from the brand folder (CC0 or NASA public domain)

@@ -2,6 +2,54 @@
  "products": {
   "apps": [
    {
+    "id": "ops",
+    "title": "The daily work of your trade, already set up",
+    "ticks": [
+     "Say what your business does and the right lists are there: service calls, appointments, trips, cases or batches.",
+     "Every record has its steps, a person and a date, so nobody asks where it stands.",
+     "Stock warns when it runs low, and licences before they end."
+    ],
+    "pages": [
+     [
+      "Service calls",
+      0
+     ],
+     [
+      "Planned visits",
+      0
+     ],
+     [
+      "Yearly contracts",
+      0
+     ],
+     [
+      "Complaints",
+      0
+     ],
+     [
+      "Stock",
+      0
+     ],
+     [
+      "Purchase requests",
+      0
+     ],
+     [
+      "Vehicles",
+      0
+     ],
+     [
+      "Safety",
+      0
+     ],
+     [
+      "Licences and renewals",
+      0
+     ]
+    ],
+    "alt": "Service calls with their steps, and what is low in stock"
+   },
+   {
     "id": "work",
     "title": "Tasks, mail, chat and files for the whole team",
     "ticks": [
