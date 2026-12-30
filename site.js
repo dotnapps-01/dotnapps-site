@@ -58,7 +58,7 @@
     var fm = document.getElementById("formModal");
     if (fm && typeof fm.showModal === "function") {
       var FORMS = {
-        project:    { title: "Start a project",    sub: "Tell us what you’re building — we reply by email.",     to: "hello@dotnapps.com",   subj: function (d) { return "Project — " + (d.get("name") || "new enquiry"); } },
+        project:    { title: "Start a project",    sub: "Tell us what you’re building. We reply by email.",     to: "hello@dotnapps.com",   subj: function (d) { return "Project — " + (d.get("name") || "new enquiry"); } },
         contact:    { title: "Say hello",          sub: "A short note — we read every one.",                     to: "hello@dotnapps.com",   subj: function () { return "Hello from dotnapps.com"; } },
         careers:    { title: "Join the team",       sub: "Senior engineers and product designers who like shipping.",  to: "careers@dotnapps.com", subj: function (d) { return "Application — " + (d.get("role") || "role"); } },
         businessos: { title: "Orkha access",  sub: "Tell us what you'd run on it.",                              to: "hello@dotnapps.com",   subj: function () { return "Orkha — access request"; } }
@@ -82,7 +82,7 @@
           if (on) { p.querySelector(".mform-done").hidden = true; p.dispatchEvent(new Event("input", { bubbles: true })); p.reset(); }
         });
         fm.showModal();
-        var first = fm.querySelector(".mform:not([hidden]) input, .mform:not([hidden]) textarea");
+        var first = fm.querySelector(".mform:not([hidden]) legend");
         if (first) setTimeout(function () { first.focus(); }, 40);
       };
 
@@ -262,7 +262,7 @@ window.dnConfig = (function () {
     var s = c.settings || {};
     forms(c); formNote(c); analytics(c.analytics);
     if (s.email) { window.__DN_EMAIL = s.email; document.querySelectorAll(".menu-mail").forEach(function (m) { m.textContent = s.email; }); }
-    var soc = s.social || {}, map = { instagram: "Instagram", linkedin: "LinkedIn", whatsapp: "WhatsApp", pinterest: "Pinterest" };
+    var soc = s.social || {}, map = { instagram: "Instagram", linkedin: "LinkedIn", pinterest: "Pinterest" };
     Object.keys(map).forEach(function (k) { if (soc[k]) document.querySelectorAll('.foot-social a[aria-label$="' + map[k] + '"]').forEach(function (a) { a.href = soc[k]; }); });
     var b = s.banner;
     if (b && b.on && b.text) {

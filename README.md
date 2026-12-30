@@ -19,7 +19,8 @@ committed, so the deploy still has no build step.
   under `ready` in `pages.json` with the same id. Only list what we really sell
 - The Real Estate, Online Store and Booking screens on the home page are drawn examples (`hero-and-product-preview/screens.jsx`), marked as such
 - `web/*.html` the title and description of each page
-- `web/src/forms.jsx` all the forms: the questions and the letter that writes itself. The picked answers are sent under the message text, so the API, the admin and the CRM need no new fields
+- `web/src/lib.jsx` has `PHONE`: the number behind every Call button. While it is empty there is no Call button.
+- `web/src/forms.jsx` all the forms: one question at a time (on Contact, on Careers and in the pop-up). The picked answers are sent under the message text, so the API, the admin and the CRM need no new fields
 - `site.js` sends the forms, runs the services search and applies the settings from the admin. It finds services by their class names
 - White, thin grey lines, Satoshi headings and Inter text from `fonts/`; the name Dotnapps beside the logo is Geist Mono (`.word`; the file holds only those letters); each app has its own colour (`web/src/data.json`)
 - "Latest updates" is written by hand from what really shipped, in `web/src/sections/changelog/App.jsx`: add the newest at the top

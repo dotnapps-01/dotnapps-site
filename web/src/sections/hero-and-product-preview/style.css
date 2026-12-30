@@ -24,14 +24,14 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.hero-
 @media(max-width:380px){.tabs button{padding:8px 5px;font-size:12px}}
 
 /* Orkha can be used, so it is not faded out */
-.works .frame{padding-bottom:0;mask-image:none;-webkit-mask-image:none}.works .screen{height:100%;filter:none}
+.works .frame{mask-image:none;-webkit-mask-image:none}.works .screen{height:100%;filter:none}
 
 /* the working Orkha is taller and wider than the pictures of the other products */
-@media(min-width:768px){.product:has(.works.active){height:809px}.product-inner:has(.works.active){height:808px}.panels:has(.works.active){height:720px}}
+@media(min-width:768px){.product{height:716px}.product-inner{height:715px}.product:has(.works.active){height:833px}.product-inner:has(.works.active){height:832px}.panels:has(.works.active){height:720px}}
 @media(min-width:1180px){.works .frame{margin-inline:-62px}}
 
 /* phones: every product shows its whole desktop screen, shrunk to fit */
-@media(max-width:767px){.product,.product-inner{height:auto}.preview{margin-top:8px;padding:0}.panels{height:calc(69vw + 120px)}.panels:has(.works.active){height:calc(75vw + 11px)}.frame{height:auto;padding:4px 4px 0;margin-inline:8px;mask-image:none;-webkit-mask-image:none}.fit{--z:.48;height:calc(522px*var(--z))}.mock{width:760px;transform:scale(var(--z));transform-origin:0 0}.caption{bottom:16px;width:calc(100% - 32px);padding:14px;gap:10px;align-items:flex-start;text-align:left}.learn{text-align:center}.caption p{margin-top:2px}}
+@media(max-width:767px){.product,.product-inner{height:auto}.preview{margin-top:8px;padding:0}.panels{height:calc(69vw + 120px)}.panels:has(.works.active){height:calc(75vw + 13.5px)}.frame{height:auto;padding:4px 4px 0;margin-inline:8px}.fit{--z:.48;height:calc(522px*var(--z))}.mock{width:760px;transform:scale(var(--z));transform-origin:0 0}.caption{bottom:16px;width:calc(100% - 32px);padding:14px;gap:10px;align-items:flex-start;text-align:left}.learn{text-align:center}.caption p{margin-top:2px}}
 @media(max-width:767px){.hero-copy>p{max-width:330px;font-size:15px;line-height:23px}.actions{margin-top:32px}.tab-cutout{width:auto;max-width:400px;margin-inline:auto}.tabs button{flex:1 1 auto;justify-content:center}}
 
 /* the five changing lines, all in one place so the page never jumps. The words flip over like a departures board. */
@@ -52,7 +52,7 @@ h1{display:grid}.line{grid-area:1/1;pointer-events:none}.line .w{display:inline-
 
 /* the top block: everything in the middle, with soft bars behind it */
 .hero{overflow:clip}.bars{position:absolute;left:0;top:0;width:100%;height:82%;pointer-events:none;opacity:0;transition:opacity 1.2s}
-.hero-inner{padding:88px 48px 96px}.hero-inner:before{content:none}.hero-copy{max-width:960px}.actions{align-items:center;gap:12px;margin-top:36px}
+.hero-inner{padding:88px 48px 96px}.hero-inner:before{mask-image:linear-gradient(transparent,#0006 50%,black)}.hero-copy{max-width:960px}.actions{align-items:center;gap:12px;margin-top:36px}
 .announcement{gap:10px;height:32px;border:0;box-shadow:none;background:none;color:#666;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase}.announcement:hover{background:none;color:#171717}.announcement span,.announcement span:first-child{padding:0}.announcement span+span{height:24px;padding:0 9px;border:0;border-radius:6px;background:#f0f0f0;color:#171717;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
 h1{margin-top:28px;font-size:60px;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}.line .grey{color:inherit}.hero-copy>p{max-width:none;margin-top:26px;font-size:19px;line-height:28px;color:#666}
 .under{margin:14px 0 0;font-size:13.5px;line-height:20px;color:#666;animation:appear 1s .4s both}
@@ -62,5 +62,6 @@ h1{margin-top:28px;font-size:60px;line-height:1.12;letter-spacing:-.025em;text-w
 /* the picture behind the product window */
 .product{background:#fff;border-bottom:0}.product-inner{border:0}
 .scene{position:absolute;inset:0 max(16px,calc(50% - 640px));border-radius:28px;background:#d8764a var(--pic) center/cover;opacity:0;transition:opacity .6s}.scene.on{opacity:1}
-.frame{border-color:#ffffff4d;background:#ffffff40;mask-image:none;-webkit-mask-image:none}.caption{border:1px solid #e5e5e5;background:#fff;box-shadow:0 12px 32px -12px #0006;color:#171717}.caption strong{color:#171717}.caption p{color:#525252}.caption .eg{color:#6b6b6b}
-@media(max-width:767px){.product .tabs{background:#fff}.scene{inset:72px 16px 0;border-radius:18px;background-image:var(--pic-s)}}
+/* the whole screen stands on the picture, with the same space above and below; each corner follows the one around it */
+.frame{padding:12px;border:1px solid #ffffff4d;border-radius:24px;background:#ffffff40;mask-image:none;-webkit-mask-image:none}.screen{border-bottom:1px solid #d4d4d4;border-radius:12px;isolation:isolate}.caption{border:1px solid #e5e5e5;background:#fff;box-shadow:0 12px 32px -12px #0006;color:#171717}.caption strong{color:#171717}.caption p{color:#525252}.caption .eg{color:#6b6b6b}
+@media(max-width:767px){.product .tabs{background:#fff}.frame{padding:4px;border-radius:15px}.screen{border-radius:10px}.scene{inset:76px 16px 0;border-radius:22px;background-image:var(--pic-s)}}

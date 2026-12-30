@@ -1,5 +1,5 @@
 .sc-intro h2{margin-top:0}
-.facts{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 32px 32px;padding:300px 36px 36px;border-radius:20px;overflow:hidden}
+.facts{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 32px 32px;padding:300px 36px 36px;border-radius:28px;overflow:hidden}
 .facts{background:#7f97c9}.facts .pic{object-position:50% 0}
 .fact{position:relative;display:flex;flex-direction:column;min-height:250px;padding:24px;border-radius:14px;background:#fff;color:#171717;text-decoration:none;box-shadow:0 0 0 6px #ffffff66,0 20px 40px -20px #0004;transition:transform .2s}.fact:hover{transform:translateY(-2px)}.fact:focus-visible{outline:2px solid #171717;outline-offset:3px}
 .go{position:absolute;right:20px;top:20px;color:#8a8a8a;transition:transform .2s,color .2s}.fact:hover .go{color:#171717;transform:translate(2px,-2px)}
@@ -7,4 +7,4 @@
 .icons{display:grid;grid-template-columns:repeat(4,28px);gap:10px;margin-top:auto}.icons>span:not(.app-icon){display:grid;place-items:center;width:28px;height:28px;border:1px solid #e5e5e5;border-radius:8px;color:#404040}
 .kinds{display:grid;gap:8px;margin:auto 0 0;padding:0;list-style:none}.kinds li{position:relative;display:flex;justify-content:space-between;padding-bottom:7px;font-size:13px;line-height:18px;color:#525252}.kinds span{color:#171717;font-weight:500}.kinds li::before,.kinds li::after{content:"";position:absolute;left:0;bottom:0;height:3px;border-radius:3px;width:100%;background:#eee}.kinds li::after{width:calc(var(--n)/81*100%);background:#171717}
 @media(max-width:1023px){.facts{padding:220px 20px 20px;gap:14px}.fact{padding:20px}.icons{gap:8px}}
-@media(max-width:767px){.facts{grid-template-columns:1fr;margin:0 16px 16px;padding:190px 14px 14px;border-radius:16px}.facts .pic{height:300px;mask-image:linear-gradient(#000 60%,transparent)}.fact{min-height:0;padding:20px}.number{font-size:56px;line-height:56px}.label{margin-bottom:18px}.icons{grid-template-columns:repeat(8,minmax(0,28px));gap:6px}}
+@media(max-width:767px){.facts{grid-template-columns:1fr;margin:0 16px 16px;padding:190px 14px 14px;border-radius:24px}.facts .pic{height:300px;mask-image:linear-gradient(#000 60%,transparent)}.fact{min-height:0;padding:20px}.number{font-size:56px;line-height:56px}.label{margin-bottom:18px}.icons{grid-template-columns:repeat(8,minmax(0,28px));gap:6px}}

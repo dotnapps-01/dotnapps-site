@@ -210,7 +210,7 @@ function cleanPublic(p) {
   const em = str(s.email, 120);
   out.settings = {
     email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) ? em : '',
-    social: { instagram: urlOk(str(soc.instagram, 300)), linkedin: urlOk(str(soc.linkedin, 300)), whatsapp: urlOk(str(soc.whatsapp, 300)), pinterest: urlOk(str(soc.pinterest, 300)) },
+    social: { instagram: urlOk(str(soc.instagram, 300)), linkedin: urlOk(str(soc.linkedin, 300)), pinterest: urlOk(str(soc.pinterest, 300)) },
     banner: { on: !!(s.banner && s.banner.on), text: str(s.banner && s.banner.text, 200), link: urlOk(str(s.banner && s.banner.link, 300), true) }
   };
   /* the words on each form: heading, intro, button, thank-you, and each field's label / hint / (optional fields only) whether it shows.

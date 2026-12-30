@@ -61,7 +61,6 @@
 @media (max-width: 767px) { .pg-head.shot { grid-template-columns: 1fr } .pg-head.shot > div { padding: 32px 16px } .pg-head.shot > div:last-child { order: -1; height: 150px } .pg-band { height: 150px } }
 
 /* a form on the page, on a picture, with the ways to reach us under it */
-.write { position: relative; padding: 48px 40px } .write-card { position: relative; padding: 40px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 8px #ffffff59 } .write-card > p { margin: 10px 0 32px; font-size: 18px; line-height: 28px; color: #525252 } .write-card > p a { display: inline-block; margin: -9px 0; padding: 9px 0; text-decoration: underline; text-underline-offset: 3px }
 .talk { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #e5e5e5 } .talk > div { padding: 40px } .talk > div + div { border-left: 1px solid #e5e5e5 }
 .ways-in { margin-top: 12px !important } .ways-in li { display: flex; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid #e5e5e5 } .ways-in li:last-child { border: 0 } .ways-in span { color: #525252 } .ways-in :is(a, b) { margin-left: auto; padding: 12px 0; font-weight: 500 } .ways-in a:hover { text-decoration: underline; text-underline-offset: 3px }
 .ways-to { display: grid; gap: 4px; margin-top: 12px !important } .ways-to a { display: block; margin-inline: -12px; padding: 8px 12px; border-radius: 10px; transition: background .15s } .ways-to a:hover { background: #f5f5f5 } .ways-to b { display: flex; align-items: center; gap: 4px; font-weight: 500 } .ways-to span { color: #525252 }
@@ -74,7 +73,7 @@
 /* questions that open */
 .asks { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 40px; padding: 72px 40px } .asks details { border-bottom: 1px solid #e5e5e5 } .asks summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; font: 500 17px/24px Satoshi, sans-serif; cursor: pointer; list-style: none } .asks summary::-webkit-details-marker { display: none } .asks summary svg { flex: none; color: #737373; transition: transform .2s } .asks [open] summary svg { transform: rotate(45deg) } .asks p { max-width: 560px; padding-bottom: 20px; line-height: 24px; color: #525252 } .asks p a { text-decoration: underline; text-underline-offset: 3px }
 @media (max-width: 767px) {
-  .talk, .role-top, .role-lists, .asks { grid-template-columns: minmax(0, 1fr) } .asks { gap: 20px; padding: 48px 16px 36px } .write { padding: 20px 10px } .write-card { padding: 28px 16px; border-radius: 18px; box-shadow: 0 0 0 5px #ffffff59 } .write-card > p { margin-bottom: 24px; font-size: 16px; line-height: 24px } .talk > div { padding: 32px 16px } .talk > div + div { border: 0; border-top: 1px solid #e5e5e5 }
+  .talk, .role-top, .role-lists, .asks { grid-template-columns: minmax(0, 1fr) } .asks { gap: 20px; padding: 48px 16px 36px } .talk > div { padding: 32px 16px } .talk > div + div { border: 0; border-top: 1px solid #e5e5e5 }
   .role-top > div:first-child { padding: 36px 16px 32px } .role-top p { font-size: 16px; line-height: 24px } .role-pic { order: -1; height: 170px } .role-lists { gap: 32px; padding: 32px 16px 28px } .role .pg-frame > .cta { margin: 0 16px 36px; min-height: 44px } .tiles3.two { grid-template-columns: 1fr }
 }
 

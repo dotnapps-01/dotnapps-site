@@ -76,3 +76,5 @@
   .app-shot, .app-row:nth-of-type(even) .app-shot { min-height: 0 !important; padding: 20px 0 0 } .app-row .app-shot .ok, .app-row:nth-of-type(even) .app-shot .ok { position: relative; inset: auto; margin: 0 12px; border-bottom: 0; border-radius: 10px 10px 0 0; box-shadow: 0 0 0 4px #ffffffb3 }
 }
 @media (prefers-reduced-motion: reduce) { .ok * { animation: none !important; transition: none !important } }
+/* the overview goes on below the edge: it fades out there instead of being cut */
+.ok-main:has(.ok-trend) { -webkit-mask-image: linear-gradient(#000 calc(100% - 36px), transparent); mask-image: linear-gradient(#000 calc(100% - 36px), transparent) }
