@@ -1,0 +1,90 @@
+{
+ "apps": [
+  {
+   "id": "work",
+   "name": "Work",
+   "kind": "Tasks, mail, chat",
+   "text": "Tasks, mail, chat and files for the whole team.",
+   "color": "#0066CC",
+   "svg": "<path fill-rule=\"evenodd\" d=\"M1.5 12.94A3.56 3.56 0 1 0 8.62 12.94A3.56 3.56 0 1 0 1.5 12.94Z\"/><path fill-rule=\"evenodd\" d=\"M14.22 19.78L21.91 8.15A3.56 3.56 0 0 0 15.97 4.22L8.28 15.85A3.56 3.56 0 0 0 14.22 19.78Z\"/>"
+  },
+  {
+   "id": "projects",
+   "name": "Projects",
+   "kind": "Delivery",
+   "text": "Which projects are late, and who has room.",
+   "color": "#4B48C8",
+   "svg": "<path fill-rule=\"evenodd\" d=\"M1.5 4.5A3 3 0 1 0 7.5 4.5A3 3 0 1 0 1.5 4.5Z\"/><path fill-rule=\"evenodd\" d=\"M4.5 15L6.38 15A3 3 0 0 0 6.38 9L4.5 9A3 3 0 0 0 4.5 15Z\"/><path fill-rule=\"evenodd\" d=\"M10.88 12A3 3 0 1 0 16.88 12A3 3 0 1 0 10.88 12Z\"/><path fill-rule=\"evenodd\" d=\"M4.5 22.5L12 22.5A3 3 0 0 0 12 16.5L4.5 16.5A3 3 0 0 0 4.5 22.5Z\"/><path fill-rule=\"evenodd\" d=\"M16.5 19.5A3 3 0 1 0 22.5 19.5A3 3 0 1 0 16.5 19.5Z\"/>"
+  },
+  {
+   "id": "hr",
+   "name": "HR",
+   "kind": "People and pay",
+   "text": "Attendance, leave, payroll and hiring.",
+   "color": "#1D7F3C",
+   "svg": "<path fill-rule=\"evenodd\" d=\"M1.88 6A4.5 4.5 0 1 0 10.88 6A4.5 4.5 0 1 0 1.88 6Z\"/><path fill-rule=\"evenodd\" d=\"M1.5 22.5V16.88A4.88 4.88 0 0 1 11.25 16.88V22.5Z\"/><path fill-rule=\"evenodd\" d=\"M12.75 1.5H22.5V7.12A4.88 4.88 0 0 1 12.75 7.12Z\"/><path fill-rule=\"evenodd\" d=\"M13.12 18A4.5 4.5 0 1 0 22.12 18A4.5 4.5 0 1 0 13.12 18Z\"/>"
+  },
+  {
+   "id": "crm",
+   "name": "CRM",
+   "kind": "Sales",
+   "text": "Every enquiry, and who to call today.",
+   "color": "#B35300",
+   "svg": "<path fill-rule=\"evenodd\" d=\"M19.42 4.57A10.5 10.5 0 1 0 19.42 19.42L15.71 15.71A5.25 5.25 0 1 1 15.71 8.29Z\"/><path fill-rule=\"evenodd\" d=\"M15.38 12A3.38 3.38 0 1 0 22.12 12A3.38 3.38 0 1 0 15.38 12Z\"/>"
+  },
+  {
+   "id": "social",
+   "name": "Social Media",
+   "kind": "Marketing",
+   "text": "Posts planned, approved and put up on time.",
+   "color": "#C4261D",
+   "svg": "<path fill-rule=\"evenodd\" d=\"M12 1.5A10.5 10.5 0 0 1 12 22.5H3A1.5 1.5 0 0 1 1.5 21V12A10.5 10.5 0 0 1 12 1.5ZM12 18.19L6.52 12.7A3.88 3.88 0 0 1 12 7.22A3.88 3.88 0 0 1 17.48 12.7Z\"/>"
+  },
+  {
+   "id": "invoice",
+   "name": "Invoice",
+   "kind": "Billing",
+   "text": "Quotes, GST invoices and who still owes you.",
+   "color": "#8E3BBD",
+   "svg": "<path fill-rule=\"evenodd\" d=\"M3 4.5A3 3 0 0 1 6 1.5H10.88A7.12 7.12 0 0 0 18 11.62H21V19.5A3 3 0 0 1 18 22.5H6A3 3 0 0 1 3 19.5ZM7.5 15.38A1.5 1.5 0 0 0 7.5 18.38H14.25A1.5 1.5 0 0 0 14.25 15.38Z\"/><path fill-rule=\"evenodd\" d=\"M13.5 5.62A4.12 4.12 0 1 0 21.75 5.62A4.12 4.12 0 1 0 13.5 5.62Z\"/>"
+  },
+  {
+   "id": "saas",
+   "name": "SaaS",
+   "kind": "Subscriptions",
+   "text": "For products you sell by the month or year.",
+   "color": "#C2185B",
+   "svg": "<path fill-rule=\"evenodd\" d=\"M12.63 3.92A9.38 9.38 0 1 0 20.08 11.37A6 6 0 0 1 15.23 10.74A4.97 4.97 0 1 1 13.26 8.77A6 6 0 0 1 12.63 3.92Z\"/><path fill-rule=\"evenodd\" d=\"M14.25 5.62A4.12 4.12 0 1 0 22.5 5.62A4.12 4.12 0 1 0 14.25 5.62Z\"/>"
+  },
+  {
+   "id": "books",
+   "name": "Books",
+   "kind": "Accounts",
+   "text": "Accounts that fill themselves from the other apps.",
+   "color": "#0B7A85",
+   "svg": "<path fill-rule=\"evenodd\" d=\"M3 1.5H12A4.88 4.88 0 0 1 12 11.25H3Z\"/><path fill-rule=\"evenodd\" d=\"M3 12.75H16.12A4.88 4.88 0 0 1 16.12 22.5H3ZM16.12 15.38A2.25 2.25 0 1 0 16.12 19.88A2.25 2.25 0 1 0 16.12 15.38Z\"/>"
+  }
+ ],
+ "social": [
+  {
+   "href": "https://www.instagram.com/dotnapps",
+   "name": "Dotnapps on Instagram",
+   "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle class=\"f\" cx=\"17.2\" cy=\"6.8\" r=\"1\"/></svg>"
+  },
+  {
+   "href": "https://www.linkedin.com/company/dotnapps/",
+   "name": "Dotnapps on LinkedIn",
+   "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle class=\"f\" cx=\"6.5\" cy=\"7\" r=\"1.3\"/><path d=\"M6.5 10.2V18M11 18v-7.8M11 13.4a3.2 3.2 0 0 1 6.4 0V18\"/></svg>"
+  },
+  {
+   "href": "https://wa.me/message/ARFZOHAX4FSUE1",
+   "name": "Dotnapps on WhatsApp",
+   "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20l1.4-4.2A8.2 8.2 0 1 1 8.3 18.7L4 20z\"/><path class=\"f\" d=\"M9.2 8.6c.4 2.6 2.4 4.7 5.2 5.3l1.1-1.2-1.8-1-.9.7a4 4 0 0 1-1.9-1.9l.7-.9-1-1.8-1.4.8z\"/></svg>"
+  },
+  {
+   "href": "https://pin.it/cLCc4nB3o",
+   "name": "Dotnapps on Pinterest",
+   "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle class=\"f\" cx=\"12\" cy=\"12\" r=\"8.6\"/><path class=\"pp\" d=\"M11.4 18.4l1.4-6M10.4 13.2c-1-3.2.9-5.6 3.3-5.6 1.9 0 3 1.2 2.9 2.8-.1 1.8-1.2 3.1-2.6 3.1-.7 0-1.2-.4-1.4-.9\"/></svg>"
+  }
+ ]
+}

@@ -4,6 +4,24 @@
   "trailingSlash": false,
   "headers": [
     {
+      "source": "/web-assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {
@@ -83,12 +101,6 @@
     }
   ],
   "functions": {
-    "api/chat.js": {
-      "maxDuration": 30
-    },
-    "api/live.js": {
-      "maxDuration": 15
-    },
     "api/chats.js": {
       "maxDuration": 15
     }

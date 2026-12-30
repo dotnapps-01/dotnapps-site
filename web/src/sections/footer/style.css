@@ -1,0 +1,15 @@
+@font-face { font-family: GeistMonoFull; src: url('/fonts/geist-mono.woff2') format('woff2'); font-weight: 100 900; font-display: swap }
+.ft { overflow: clip; padding: 64px 0 24px; border-top: 1px solid #e5e5e5; background: #fff; color: #171717; font: 400 14px/20px Inter, sans-serif }
+.ft-in { width: min(1080px, 100% - 32px); margin: auto }
+.ft a { color: inherit; text-decoration: none }
+.ft-logo { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-bottom: 28px } .ft-logo svg { width: 28px } .ft-logo .word { font-size: 24px; line-height: 1 }
+.ft-cols { position: relative; display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 32px }
+.ft h3 { margin: 0 0 8px; font: 500 14px/20px Inter, sans-serif } .ft ul { margin: 0; padding: 0; list-style: none }
+.ft-cols a { display: flex; align-items: center; gap: 8px; width: fit-content; min-height: 34px; color: #525252; transition: color .15s } .ft-cols a:hover { color: #000 }
+.ft-name { display: block; width: min(1280px, 100% - 32px); aspect-ratio: 1 / .235; margin: 28px auto 0; touch-action: pan-y }
+.ft-end { display: flex; align-items: center; gap: 24px; min-height: 64px; color: #525252; font-size: 13px }
+
+.ft-end .cookie-settings { display: inline-flex; align-items: center; min-height: 44px } .ft-end .cookie-settings:hover { color: #000 }
+.ft-social { display: flex; margin: 0 -12px 0 auto } .ft-social a { display: grid; place-items: center; width: 44px; height: 44px; color: #171717 } .ft-social a:hover { color: #525252 }
+.ft-social svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round } .ft-social .f { fill: currentColor; stroke: none } .ft-social .pp { stroke: #fff; stroke-width: 1.5 }
+@media (max-width: 860px) { .ft { padding-top: 40px } .ft-cols { grid-template-columns: 1fr 1fr; gap: 32px 16px } .ft-cols a { min-height: 44px } .ft-end { flex-wrap: wrap; gap: 4px 20px; padding-block: 10px } .ft-social { flex-basis: 100%; margin: 0 -12px } }

@@ -125,7 +125,7 @@
   const syncTheme = () => {
     const dark = root.dataset.theme === "dark";
     themeBtn.setAttribute("aria-pressed", String(dark));
-    if (themeMeta) themeMeta.content = dark ? "#000000" : "#ececeb";
+    if (themeMeta) themeMeta.content = dark ? "#000000" : "#ffffff";
   };
   themeBtn.addEventListener("click", () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
@@ -193,7 +193,7 @@
     const PHRASES = [
       "Hey, I’m glad you’re here.", "Still here.", "Nice cursor.", "You found me.",
       "Let’s build something.", "Hover achieved.", "Dotnapps ships. Edlanx teaches.", "Not a bot. Mostly.",
-      "This is intentional.", "Please, stop!", "Good hover technique.", "Ask me about Business OS.",
+      "This is intentional.", "Please, stop!", "Good hover technique.", "Ask me about Orkha.",
       "Started in a college room.",
     ];
     let i = Math.floor(Math.random() * PHRASES.length);
@@ -221,7 +221,7 @@
     const layer = $("[data-skill-burst]");
     if (!trigger || !layer || !hasGsap) return;
 
-    const SKILLS = ["UI / UX", "Flutter", "AI Agents", "Generative AI", "AI Automation", "Web Apps", "App Architecture", "Software Development", "SaaS", "Business OS", "Edtech", "Real Estate Suite", "Bengaluru", "Learn by doing"];
+    const SKILLS = ["UI / UX", "Flutter", "AI Agents", "Generative AI", "AI Automation", "Web Apps", "App Architecture", "Software Development", "SaaS", "Orkha", "Edtech", "Real Estate Suite", "Bengaluru", "Learn by doing"];
     const PALETTE = [
       { bg: "rgba(255,224,230,.92)", ink: "#8b3354", sh: "rgba(139,51,84,.16)" },
       { bg: "rgba(228,231,255,.92)", ink: "#4650b8", sh: "rgba(70,80,184,.18)" },
@@ -451,7 +451,7 @@
     about: { title: "About" },
     studio: { title: "Dotnapps" },
     products: { title: "Products" },
-    bos: { title: "Business OS" },
+    bos: { title: "Orkha" },
     edlanx: { title: "Edlanx" },
     work: { title: "Work" },
     services: { title: "Services" },
