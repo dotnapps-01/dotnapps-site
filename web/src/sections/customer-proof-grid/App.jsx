@@ -11,7 +11,7 @@ export default () => (
     <Small icon={Truck} name="Logistics" id="logistics-and-supply-chain" /><Small icon={Building} name="Real Estate" id="proptech-and-real-estate" pic="homes-half" />
     <Small icon={Factory} name="Manufacturers" id="manufacturers-and-exporters" pic="containers-half" /><Small icon={Store} name="Retail" id="retail-and-e-commerce" />
     <Big accent="#4B48C8" icon={Code2} mark="Built for you" links={[['Product and software', '/services#cat-a'], ['AI and automation', '/services#cat-b']]} count="24" unit="custom services">From a first version to a rebuild of your main system. <strong>You own the code and the accounts</strong> from day one.</Big>
-    <Big accent="#1D7F3C" mark={<>Orkha<span className="row">{apps.map((a) => <AppIcon key={a.id} id={a.id} size={18} />)}</span></>} links={[['See the apps', '/products#orkha']]} count="8" unit="apps on one login">Each person <strong>sees only their part</strong>. Pay stays private, closed months stay closed, and every change is on record.</Big>
+    <Big accent="#1D7F3C" mark={<>Orkha<span className="row">{apps.map((a) => <AppIcon key={a.id} id={a.id} size={18} />)}</span></>} links={[['See the apps', '/products#orkha']]} count="9" unit="apps on one login">Each person <strong>sees only their part</strong>. Pay stays private, closed months stay closed, and every change is on record.</Big>
     <Small icon={Scissors} name="Salons & Gyms" id="salons-spas-and-gyms" /><Small icon={HeartHandshake} name="NGOs & Trusts" id="ngos-and-trusts" pic="sunfield-half" />
   </div></section>
 )

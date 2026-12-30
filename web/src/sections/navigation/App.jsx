@@ -14,13 +14,13 @@ const company = [
   ['More', [['Latest updates', 'What we shipped this month', '/#updates', History], ['Contact', 'A short note to the team', '/contact', Mail]]],
 ]
 const cards = [
-  ['orkha', 'Eight apps on one login, for the whole company.'],
+  ['orkha', 'Nine apps on one login, for the whole company.'],
   ['rm-online-store', 'Payments, orders and stock in one dashboard.'],
   ['rm-real-estate-suite', 'Plot maps, bookings, payments and follow-up.'],
 ]
 const plots = [['Gauri Desai', '14', '2 of 6'], ['Kabir Nair', '3', 'In full'], ['Asha Rao', '21', '4 of 6'], ['Joseph Das', '8', 'In full'], ['Pooja Sethi', '17', '1 of 6'], ['Imran Qureshi', '26', '3 of 6']]
 /* fills the menu's last row */
-const more = [['New in Orkha', 'What we shipped lately', '/products#news', History], ['Inside Orkha', 'Its eight apps', '/products#orkha', FolderKanban], ['Ask for a demo', 'See one with us', '/contact', Mail]]
+const more = [['New in Orkha', 'What we shipped lately', '/products#news', History], ['Inside Orkha', 'Its nine apps', '/products#orkha', FolderKanban], ['Ask for a demo', 'See one with us', '/contact', Mail]]
 const leads = [['Riverside Clinic', 'Quote sent', '₹1,92,000'], ['Hotel Kaveri', 'Accepted', '₹3,20,000'], ['Greenleaf Cafe', 'Call today', '₹1,05,000'], ['Sunrise School', 'New lead', '₹4,50,000'], ['Blue Harbour', 'Paid', '₹2,16,000'], ['Metro Gym', 'New lead', '₹1,32,000']]
 const Cards = ({ rows, labels }) => <div className="partner-grid">{rows.map(([n, a, b], i) => <div className="partner" key={n}><div className="portrait"><Face name={n} i={i} /></div><div className="person-info"><div className="person-name">{n}</div><div className="stats"><span><small>{labels[0]}</small>{a}</span><span><small>{labels[1]}</small>{b}</span></div></div></div>)}</div>
 const Money = () => <div className="analytics-panels"><div className="metric-panel"><div className="try-link">Order 1042</div><p>Today</p><div className="metric-rows">{[['Orders', '26'], ['To pack', '8'], ['Sent', '18']].map(([a, b], i) => <div key={a}><span><i style={{ background: ['#3b82f6', '#a855f7', '#14b8a6'][i] }} />{a}</span><span>{b}</span></div>)}</div></div><div className="customer-panel"><p>Meera Iyer</p><small>Brass lamp × 2</small><hr /><p>Amount <b>₹3,480</b></p><p>Paid by <b>UPI</b></p><p>Packed <b>Today</b></p></div></div>

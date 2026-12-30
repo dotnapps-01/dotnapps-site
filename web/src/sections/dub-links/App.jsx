@@ -30,7 +30,7 @@ function Bill({ on }) {
     </div></div></div></div>
 }
 export default () => <Showcase pic="kingfisher-motion" id="sales" accent="#B35300" icon={<ProductIcon id="orkha" />} eyebrow="Orkha" title="The whole company on one login"
-  text="Our largest product: eight apps for sales, people, projects and money. It starts with an enquiry and ends in the accounts."
+  text="Our largest product: nine apps for sales, people, daily work and money, set up for your kind of business."
   cta={<a className="cta" href="/products#orkha">Explore Orkha</a>}
   tabs={[
     { icon: Inbox, title: 'No enquiry gets lost', text: 'Bring leads in from Excel, Google Maps or your website form. Repeats are skipped.', href: '/products#crm', panel: () => <Leads /> },

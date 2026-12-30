@@ -7,6 +7,8 @@ export const gst = (n) => Math.round(n * 0.18)
 /* what happens to a bill when its button is pressed */
 export const NEXT = { Quote: ['Accept quote', 'Sent'], Draft: ['Send', 'Sent'], Sent: ['Mark paid', 'Paid'], Overdue: ['Mark paid', 'Paid'] }
 export const STAGES = ['New', 'Quote sent', 'Won']
+/* the steps of a service call, and the button that takes it to the next one */
+export const CALLS = ['New', 'Assigned', 'On site', 'Fixed'], CALL_NEXT = ['Assign', 'Start visit', 'Mark fixed']
 
 export const start = {
   /* at: whose overview Home shows. page: the app that is open, or null on Home */
@@ -18,6 +20,20 @@ export const start = {
     { id: 4, t: 'Harbour app launch', p: 'Harbour booking app', due: 'Tomorrow' },
     { id: 5, t: 'Book the site photographer', p: 'Riverside clinic site', due: 'Tomorrow' },
   ],
+  calls: [
+    { id: 1, t: 'Card machine is offline', who: 'Cedar Cafe', by: 'Nikhil Jain', due: 'Overdue', st: 0 },
+    { id: 2, t: 'Booking page is slow', who: 'Blue Harbour Travel', by: 'Asha Rao', due: 'Today', st: 1 },
+    { id: 3, t: 'Printer will not connect', who: 'Riverside Clinic', by: 'Leela Menon', due: 'Today', st: 0 },
+    { id: 4, t: 'Yearly server check', who: 'Lakshmi Textiles', by: 'Asha Rao', due: 'Tomorrow', st: 2 },
+  ],
+  stock: [{ id: 1, t: 'Network cable', left: 3, warn: 10, unit: 'rolls' }, { id: 2, t: 'Receipt paper', left: 40, warn: 20, unit: 'rolls' }, { id: 3, t: 'Routers', left: 6, warn: 4, unit: 'pieces' }],
+  /* what the agents prepared. Nothing happens before somebody says yes */
+  asks: [
+    { id: 1, by: 'Collections', t: 'Remind Oak & Iron Furniture about INV-879', sub: '31 days late, ₹96,288', app: 'invoice', did: 'Reminder sent to Oak & Iron Furniture' },
+    { id: 2, by: 'Operations', t: 'Buy 20 rolls of network cable', sub: '3 left. You asked to be warned at 10', app: 'ops', did: 'Purchase request made for network cable' },
+    { id: 3, by: 'Task', t: 'Give Pooja Sethi a task: call Nair Foods', sub: 'From a note on the deal', app: 'crm', did: 'Pooja Sethi has the task' },
+  ],
+  chat: [],
   deals: [
     { id: 1, name: 'Nair Foods store', who: 'Nair Foods', amt: 132000, stage: 1 },
     { id: 2, name: 'Zen Spa booking', who: 'Zen Spa', amt: 273000, stage: 1 },
@@ -50,6 +66,9 @@ const upd = (list, k, v, f) => list.map((x) => (x[k] === v ? { ...x, ...f(x) } :
 const say = (s, app, t, go) => ({ ...s, log: [{ app, t }, ...s.log].slice(0, 5), toast: { t, go } })
 const inv = (s, b) => ({ ...s, no: s.no + 1, bills: [{ no: 'INV-' + (s.no + 1), ...b }, ...s.bills] })
 
+/* a reminder about a bill that is paid by now is not asked about any more */
+export const asks = (s) => s.asks.filter((a) => !a.st && !(a.id === 1 && s.bills.some((b) => b.no === 'INV-879' && b.st === 'Paid')))
+
 /* every reading on Home and in Books is worked out from the records, never stored twice */
 export const sums = (s) => {
   const owed = s.bills.filter((b) => b.st === 'Sent' || b.st === 'Overdue'), paid = s.bills.filter((b) => b.st === 'Paid')
@@ -58,7 +77,8 @@ export const sums = (s) => {
     owed: owed.reduce((n, b) => n + total(b), 0), bank: 812400 + paid.reduce((n, b) => n + total(b), 0),
     tax: [...owed, ...paid].reduce((n, b) => n + gst(b.amt), 0), income: 2140000 + [...owed, ...paid].reduce((n, b) => n + b.amt, 0),
     paid, tasks: s.tasks.filter((t) => !t.done).length, on: s.people.filter((p) => p.on).length,
-    need: { work: s.tasks.filter((t) => !t.done && t.due !== 'Tomorrow').length, hr: s.leave.filter((l) => !l.st).length, crm: s.deals.filter((d) => !d.stage).length, social: s.posts.filter((p) => !p.st).length, invoice: s.bills.filter((b) => b.st === 'Overdue' || b.st === 'Quote' || b.st === 'Draft').length, saas: s.subs.filter((x) => x.due).length },
+    asks: asks(s).length, low: s.stock.filter((x) => x.left <= x.warn).length, calls: s.calls.filter((c) => c.st < 3).length,
+    need: { ops: s.calls.filter((c) => !c.st).length, work: s.tasks.filter((t) => !t.done && t.due !== 'Tomorrow').length, hr: s.leave.filter((l) => !l.st).length, crm: s.deals.filter((d) => !d.stage).length, social: s.posts.filter((p) => !p.st).length, invoice: s.bills.filter((b) => b.st === 'Overdue' || b.st === 'Quote' || b.st === 'Draft').length, saas: s.subs.filter((x) => x.due).length },
     late: s.tasks.filter((t) => !t.done && t.due === 'Overdue').length, soon: s.tasks.filter((t) => !t.done && t.due === 'Today').length, ticked: s.tasks.filter((t) => t.done).length,
     waiting: owed.filter((b) => b.st === 'Sent').reduce((n, b) => n + total(b), 0), overdue: owed.filter((b) => b.st === 'Overdue').reduce((n, b) => n + total(b), 0), paidSum: paid.reduce((n, b) => n + total(b), 0),
   }
@@ -71,13 +91,29 @@ export const needs = (s) => [
   s.deals.filter((d) => !d.stage).map((d) => ['crm', d.name, `${rs(d.amt)}, no quote yet`, 'Send quote', ['move', d.id]]),
   s.posts.filter((p) => !p.st).map((p) => ['social', p.t, `${p.where}, ${p.when}`, 'Approve', ['post', p.id]]),
   s.subs.filter((x) => x.due).map((x) => ['saas', `${x.who} renews today`, x.plan, 'Renew', ['renew', x.id]]),
+  s.calls.filter((c) => !c.st).map((c) => ['ops', c.t, `${c.who}, ${c.due === 'Overdue' ? 'late' : 'due ' + c.due.toLowerCase()}`, 'Assign', ['call', c.id]]),
 ].flatMap((list, i) => list.map((x, k) => [k * 10 + i, x])).sort((a, b) => a[0] - b[0]).map((x) => x[1])
+
+/* The Assistant: finds the question's subject by its words and answers from the records on this page, like the app does. Rows open the app they come from. */
+export const QUESTIONS = ['What is late?', 'Who owes us money?', 'What is low in stock?', 'Which deals close soon?']
+export function answer(s, q) {
+  const n = sums(s), has = (...w) => w.some((x) => q.toLowerCase().includes(x)), many = (k, one) => `${k} ${one}${k === 1 ? '' : 's'}`
+  if (has('stock', 'low', 'run out')) { const l = s.stock.filter((x) => x.left <= x.warn); return { t: l.length ? `${many(l.length, 'item')} low in stock.` : 'Nothing is low in stock.', rows: l.map((x) => ['ops', x.t, `${x.left} ${x.unit} left`]) } }
+  if (has('owe', 'money', 'collect', 'unpaid', 'invoice')) { const l = s.bills.filter((b) => b.st === 'Sent' || b.st === 'Overdue'); return { t: l.length ? `You are owed ${rs(n.owed)} on ${many(l.length, 'invoice')}.` : 'Nobody owes you anything.', rows: l.map((b) => ['invoice', `${b.who}, ${b.no}`, rs(total(b))]) } }
+  if (has('deal', 'sale', 'lead', 'close')) { const l = s.deals.filter((d) => d.stage === 1); return { t: l.length ? `${many(l.length, 'deal')} should close soon.` : 'No deal is about to close.', rows: l.map((d) => ['crm', d.name, rs(d.amt)]) } }
+  if (has('who', 'team', 'leave', 'people')) return { t: `${n.on} of ${s.people.length} people are in today.`, rows: s.people.map((p) => ['hr', p.name, p.on ? 'In' : 'Not in yet']) }
+  if (has('late', 'today', 'due', 'task', 'waiting', 'overdue')) { const l = [...s.bills.filter((b) => b.st === 'Overdue').map((b) => ['invoice', `${b.no}, ${b.who}`, '31 days late']), ...s.tasks.filter((t) => !t.done && t.due === 'Overdue').map((t) => ['work', t.t, 'Late']), ...s.calls.filter((c) => c.st < 3 && c.due === 'Overdue').map((c) => ['ops', c.t, 'Late'])]; return { t: l.length ? `${many(l.length, 'thing')} ${l.length === 1 ? 'is' : 'are'} late.` : 'Nothing is late.', rows: l } }
+  return { t: 'This small copy can answer about late work, money, stock, deals and your team. Try one of the questions below.', rows: [] }
+}
 
 export function step(s, [act, v, w]) {
   switch (act) {
     case 'reset': return start
     case 'go': return { ...s, at: v, page: null, toast: null }
     case 'open': return { ...s, page: v, toast: null }
+    case 'ask': { const q = v.trim().slice(0, 120); return { ...s, page: 'ask', toast: null, chat: q ? [...s.chat, { q, ...answer(s, q) }].slice(-6) : s.chat } }
+    case 'call': { const c = s.calls.find((x) => x.id === v); return c.st > 2 ? s : say({ ...s, calls: upd(s.calls, 'id', v, () => ({ st: c.st + 1 })) }, 'ops', c.st === 0 ? `${c.t}: given to ${c.by}` : c.st === 1 ? `${c.by} is on the way to ${c.who}` : `Fixed: ${c.t}`) }
+    case 'yes': { const a = s.asks.find((x) => x.id === v); return a.st ? s : w === 'No' ? { ...s, toast: null, asks: upd(s.asks, 'id', v, () => ({ st: w })) } : say({ ...s, asks: upd(s.asks, 'id', v, () => ({ st: 'Yes' })) }, a.app, a.did) }
     case 'soon': return { ...s, toast: { t: `${v} is in the full Orkha` } }
     case 'addTask': { const t = v.trim().slice(0, 80); return t ? { ...s, toast: null, tasks: [{ id: Math.max(0, ...s.tasks.map((x) => x.id)) + 1, t, p: 'Riverside clinic site', due: 'Today' }, ...s.tasks] } : s }
     case 'tick': {

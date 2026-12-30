@@ -5,7 +5,7 @@ import { Form } from '../forms.jsx'
 import { Hero, Head, Ticks, Asks } from './shared.jsx'
 
 const work = [
-  [Boxes, 'Orkha', 'Our business OS: eight apps for work, projects, people, sales, social media, invoices, subscriptions and accounts.', '/products#orkha', 'See Orkha'],
+  [Boxes, 'Orkha', 'Our business OS: nine apps for daily work, projects, people, sales, social media, invoices, subscriptions and accounts.', '/products#orkha', 'See Orkha'],
   [Store, 'Products that do one job', 'Real Estate Suite, Online Store, Online Booking, WhatsApp AI, Voice AI, Lead Follow-up and Website.', '/products#all', 'See the products'],
   [Hammer, 'Software for other companies', 'A KYC sign-up cut from 11 steps to 3. One operations platform in place of six spreadsheets.', '/work#cases', 'See recent builds'],
 ]
@@ -20,7 +20,7 @@ const roles = [
 ]
 const how = [
   [CalendarCheck, 'Something to use every week', 'Each part goes to the people who asked for it as soon as it works, not at the end.'],
-  [Repeat, 'We use what we make', 'Dotnapps runs on Orkha, so we meet our own bugs before customers do.'],
+  [Repeat, 'We use what we make', 'Orkha grew out of the app Dotnapps runs on, so we meet our own bugs before customers do.'],
   [MessagesSquare, 'No hand-over in the middle', 'The people who scope a job are the ones who build it.'],
   [KeyRound, 'Clients own the work', 'The code and the accounts are theirs from day one.'],
 ]
