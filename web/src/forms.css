@@ -3,7 +3,7 @@
 .mform .ask-steps { display: flex; flex-direction: column; min-height: 500px }
 .mform .steps-line { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr } .mform .steps-line i { height: 2px; background: #ededed; transition: background .4s } .mform .steps-line .on { background: #171717 }
 .mform .step { flex: 1; display: flex; flex-direction: column; animation: step-in .4s ease-out } @keyframes step-in { from { opacity: 0 } }
-.mform :is(legend, .big > label) { width: 100%; font: 500 26px/32px Satoshi, sans-serif; text-wrap: balance } .mform legend { padding: 36px var(--pad) 28px; outline: 0 } .mform legend small { display: block; margin-top: 4px; font: 400 14px/20px Inter, sans-serif; color: #666 }
+.mform :is(legend, .field.big > label) { width: 100%; font: 500 26px/32px Satoshi, sans-serif; text-wrap: balance } .mform legend { padding: 36px var(--pad) 28px; outline: 0 } .mform legend small { display: block; margin-top: 4px; font: 400 14px/20px Inter, sans-serif; color: #666 }
 
 /* the cells; the first line on each side falls outside and is cut off, and a last answer without a neighbour takes the whole row */
 .mform fieldset > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; border-block: var(--line) } .mform .n9 > div { grid-template-columns: repeat(3, minmax(0, 1fr)) } .mform .group:not(.you) > div { grid-template-columns: minmax(0, 1fr) }
