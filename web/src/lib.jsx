@@ -2,10 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import data from './data.json'
 import { solid } from './app-icons.js'
 
-export const { apps, social } = data
+export const { apps } = data
 export const app = (id) => apps.find((a) => a.id === id)
 export const rs = (n) => '₹' + n.toLocaleString('en-IN')
-export const WHATSAPP = 'https://wa.me/message/ARFZOHAX4FSUE1'
+/* the number behind every Call button, written the way people read it (+91 …). Empty: no Call button anywhere */
+export const PHONE = ''
+export const CALL = PHONE && 'tel:' + PHONE.replace(/[^+\d]/g, '')
+export const social = CALL ? [...data.social.slice(0, 2), { href: CALL, name: 'Call Dotnapps', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5H6.2A1.7 1.7 0 0 0 4.5 6.3 13.6 13.6 0 0 0 17.7 19.5a1.7 1.7 0 0 0 1.8-1.7V15l-3.7-1.5-1.6 1.9a10.5 10.5 0 0 1-5.6-5.6l1.9-1.6z"/></svg>' }, ...data.social.slice(2)] : data.social
 
 export function AppIcon({ id, size = 16 }) {
   return <span className="app-icon on-pic" style={{ '--pic': `url(/img/orkha/${id}.webp)`, '--s': size + 'px' }}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d={solid[id]} /></svg></span>
@@ -55,18 +58,18 @@ export const Pic = ({ name }) => <img className="pic" src={`/img/scenes/${name}.
 /* A heading, a stage and three tabs that take turns until somebody picks one. Four sections use it. */
 export function Showcase({ id, icon, eyebrow, title, text, cta, accent, pic, tabs }) {
   const [at, setAt] = useState(0), [auto, setAuto] = useState(true), [hold, setHold] = useState(false)
-  const stage = useRef(null), btns = useRef([]), seen = useSeen(stage), still = useStill(), run = auto && seen && !still && !hold
-  useEffect(() => { if (!run) return; const t = setTimeout(() => setAt((x) => (x + 1) % tabs.length), 6000); return () => clearTimeout(t) }, [run, at, tabs.length])
+  const show = useRef(null), btns = useRef([]), seen = useSeen(show), still = useStill(), plays = auto && !still
   const pick = (i) => { setAt(i); setAuto(false) }
   const key = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = (at + d + tabs.length) % tabs.length; pick(n); btns.current[n].focus() } }
   return (
     <section className="sc" id={id} style={{ '--accent': accent }}><div className="sc-frame">
       <header className="sc-intro"><p className="sc-eye">{icon}{eyebrow}</p><h2>{title}</h2><p className="sc-text">{text}</p>{cta}</header>
-      <div className="sc-show" onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
-        <div className="sc-stage" ref={stage}><Pic name={pic} />{tabs.map((t, i) => <div key={t.title} role="tabpanel" id={`${id}-p${i}`} aria-labelledby={`${id}-t${i}`} inert={i !== at} className={'sc-panel' + (i === at ? ' on' : '')} style={{ '--dir': Math.sign(i - at) }}>{t.panel(i === at && seen && !still)}</div>)}</div>
+      <div className="sc-show" ref={show} onPointerEnter={(e) => e.pointerType === 'mouse' && setHold(true)} onPointerLeave={() => setHold(false)}>
+        <div className="sc-stage"><Pic name={pic} />{tabs.map((t, i) => <div key={t.title} role="tabpanel" id={`${id}-p${i}`} aria-labelledby={`${id}-t${i}`} inert={i !== at} className={'sc-panel' + (i === at ? ' on' : '')} style={{ '--dir': Math.sign(i - at) }}>{t.panel(i === at && seen && !still)}</div>)}</div>
         <div className="sc-tabs" style={{ '--n': tabs.length }} role="tablist" aria-label={eyebrow}>{tabs.map((t, i) => (
           <div className={'sc-tab' + (i === at ? ' on' : '')} key={t.title} role="presentation">
-            <i className="sc-track"><b key={at + '' + run} className={i === at ? (run ? 'run' : 'full') : ''} /></i>
+            {/* the line is the clock: full means the next one. It waits where it is under the mouse or off the screen. */}
+            <i className="sc-track"><b key={at} className={i === at ? (plays ? 'run' : 'full') : ''} style={plays && (!seen || hold) ? { animationPlayState: 'paused' } : undefined} onAnimationEnd={() => setAt((at + 1) % tabs.length)} /></i>
             <button type="button" role="tab" id={`${id}-t${i}`} aria-controls={`${id}-p${i}`} aria-selected={i === at} tabIndex={i === at ? 0 : -1} ref={(el) => { btns.current[i] = el }} onClick={() => pick(i)} onKeyDown={key}><t.icon size={16} strokeWidth={1.75} aria-hidden="true" /><strong>{t.title}</strong><span>{t.text}</span></button>
             {t.href && <a href={t.href}>{t.link || 'Learn more'}<em aria-hidden="true">›</em></a>}
           </div>))}</div>

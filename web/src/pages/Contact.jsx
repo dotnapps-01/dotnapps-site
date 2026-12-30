@@ -1,9 +1,9 @@
-import { ArrowRight, ArrowUpRight, Mail, MessageCircle, MapPin, Hourglass, Table2, Users } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Mail, Phone, MapPin, Hourglass, Table2, Users } from 'lucide-react'
 import Shell from '../Shell.jsx'
-import { WHATSAPP } from '../lib.jsx'
+import { PHONE, CALL } from '../lib.jsx'
 import { Hero, Head, Stage, Asks } from './shared.jsx'
 
-const ways = [[Mail, 'Email', 'hello@dotnapps.com', 'mailto:hello@dotnapps.com'], [MessageCircle, 'WhatsApp', 'Message us', WHATSAPP], [MapPin, 'Where we are', 'Bengaluru, India']]
+const ways = [[Mail, 'Email', 'hello@dotnapps.com', 'mailto:hello@dotnapps.com'], ...(CALL ? [[Phone, 'Phone', PHONE, CALL]] : []), [MapPin, 'Where we are', 'Bengaluru, India']]
 const more = [['Start a project', 'project', 'Software or a service you need built or set up'], ['Request Orkha access', 'businessos', 'For running your company on it'], ['Work at Dotnapps', null, 'The roles we look for, and how to apply']]
 const tips = [[Hourglass, 'What takes too long', 'The job your team repeats every day, or the one that keeps getting missed.'], [Table2, 'What you use today', 'Spreadsheets, paper, WhatsApp groups or another app. We can bring the data over.'], [Users, 'Who would use it', 'How many people, and what each of them needs to see.']]
 const asks = [
@@ -16,7 +16,7 @@ const asks = [
 export default () => (
   <Shell>
     <Hero title="Tell us what is slowing you down" text="Send a short note. The people who would build it read every one, and reply by email.">
-      <div className="actions"><a className="primary" href="#write">Write to us <ArrowRight size={16} aria-hidden="true" /></a><a href={WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight size={16} aria-hidden="true" /></a></div>
+      <div className="actions"><a className="primary" href="#write">Write to us <ArrowRight size={16} aria-hidden="true" /></a>{CALL && <a href={CALL}>Call us <Phone size={16} aria-hidden="true" /></a>}</div>
     </Hero>
     <Stage id="write" title="Write to us" text="Three short questions." form="contact" label="Send a note" />
     <section className="pg" aria-label="Other ways to reach us"><div className="pg-frame">

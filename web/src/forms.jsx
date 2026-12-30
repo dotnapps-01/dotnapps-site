@@ -12,7 +12,7 @@ const you = (company, mail = 'Email') => [
   { name: 'name', label: 'Your name', required: true, autoComplete: 'name', error: 'Please write your name' },
   { name: 'email', label: mail, type: 'email', required: true, autoComplete: 'email', error: 'Please write it like name@company.com' },
   company && { name: 'company', label: 'Company (optional)', autoComplete: 'organization' },
-  { name: 'phone', label: 'Phone or WhatsApp (optional)', type: 'tel', inputMode: 'tel', autoComplete: 'tel', placeholder: '+91' },
+  { name: 'phone', label: 'Phone (optional)', type: 'tel', inputMode: 'tel', autoComplete: 'tel', placeholder: '+91' },
 ].filter(Boolean)
 const reply = ['A person reads it', 'Whoever would do the work, not a sales desk.']
 const FORMS = {
