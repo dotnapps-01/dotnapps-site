@@ -9,4 +9,4 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 
 @media(max-width:1023px){.intro{align-items:flex-start;text-align:left}}
 
-.shot{position:relative;flex:1;width:100%;min-height:220px;margin-top:48px;border-radius:16px;overflow:hidden}.shot .pic{object-position:50% 25%}@media(max-width:767px){.shot{flex:none;height:180px;min-height:0;margin-top:32px}}
+.shot{position:relative;flex:1;width:100%;min-height:220px;margin-top:48px;border-radius:28px;overflow:hidden}.shot .pic{object-position:50% 25%}@media(max-width:767px){.shot{flex:none;height:180px;min-height:0;margin-top:32px}}

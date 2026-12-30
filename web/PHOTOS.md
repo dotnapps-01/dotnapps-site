@@ -17,7 +17,6 @@ Each photo is used in one place only. More, all marked CC0 on Wikimedia Commons:
 - `balconies-soft`: Apartment building balconies (Unsplash), https://commons.wikimedia.org/wiki/File:Apartment_building_balconies_(Unsplash).jpg
 - `balloon-motion`: Hot Air Balloon (Unsplash), https://commons.wikimedia.org/wiki/File:Hot_Air_Balloon_(Unsplash).jpg
 - `butterfly-half`: Butterfly -u002F provence (Unsplash), https://commons.wikimedia.org/wiki/File:Butterfly_-u002F_provence_(Unsplash).jpg
-- `cosmos-soft`: Black butterfly contrast (Unsplash), https://commons.wikimedia.org/wiki/File:Black_butterfly_contrast_(Unsplash).jpg
 - `desert-motion`: Cactus Plants In The Desert (Unsplash), https://commons.wikimedia.org/wiki/File:Cactus_Plants_In_The_Desert_(Unsplash).jpg
 - `facade-into`: Minimal yellow and blue facade (Unsplash), https://commons.wikimedia.org/wiki/File:Minimal_yellow_and_blue_facade_(Unsplash).jpg
 - `flats-half`: Isaac Benhesed 2017-04-30 (Unsplash 1SbJCq-vHpI), https://commons.wikimedia.org/wiki/File:Isaac_Benhesed_2017-04-30_(Unsplash_1SbJCq-vHpI).jpg

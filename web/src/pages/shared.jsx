@@ -9,8 +9,8 @@ import './pages.css'
 
 /* the home page's top block, without the screens */
 export const Hero = ({ note, title, text, children }) => <div className="hero-and-product-preview-root pg-hero"><div className="main"><section className="hero"><Bars /><div className="hero-inner"><div className="hero-copy">{note}<h1>{title}</h1><p>{text}</p></div>{children}<PauseButton /></div></section></div></div>
-/* a form with its own place on a page, under the same bars */
-export const Stage = ({ id, title, text, form, label }) => <div className="hero-and-product-preview-root pg-hero"><div className="main"><section className="hero stage" id={id} aria-labelledby={id + '-title'}><Bars /><div className="stage-in"><h2 id={id + '-title'}>{title}</h2><p>{text}</p><Form form={form} label={label} /></div><PauseButton /></section></div></div>
+/* a form with its own place on a page: its name on the left, the questions between the lines on the right */
+export const Stage = ({ id, title, text, form, label }) => <section className="pg stage" id={id} aria-labelledby={id + '-title'}><div className="pg-frame"><div className="stage-side"><h2 id={id + '-title'}>{title}</h2><p>{text}</p></div><Form form={form} label={label} /></div></section>
 export const Head = ({ title, text, pic }) => { const words = <><h2>{title}</h2>{text && <p>{text}</p>}</>; return pic ? <header className="pg-head shot"><div>{words}</div><div><Pic name={pic} /></div></header> : <header className="pg-head">{words}</header> }
 export const Ticks = ({ items }) => <ul className="ticks">{items.map((t) => <li key={t}><Check size={16} aria-hidden="true" />{t}</li>)}</ul>
 export const Ask = ({ name, form = 'contact', pre }) => <a className="ask" href="/#contact" data-modal={form} data-prefill={pre} aria-label={'Ask about ' + name}>Ask</a>
