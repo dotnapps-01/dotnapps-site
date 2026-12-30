@@ -1,0 +1,86 @@
+import { useEffect, useRef, useState } from 'react'
+import data from './data.json'
+
+export const { apps, social } = data
+export const app = (id) => apps.find((a) => a.id === id)
+export const rs = (n) => '₹' + n.toLocaleString('en-IN')
+export const WHATSAPP = 'https://wa.me/message/ARFZOHAX4FSUE1'
+
+export function AppIcon({ id, size = 16 }) {
+  const a = app(id)
+  return <span className="app-icon" style={{ '--c': a.color, '--s': size + 'px' }}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" dangerouslySetInnerHTML={{ __html: a.svg }} /></span>
+}
+export const Logo = (p) => <svg viewBox="26 27.4 48 45.1" aria-hidden="true" {...p}><path fill="currentColor" d="M27 28.4H43.1V43.8H27Z M47.6 28.4H59.3L73 42.1V66.3L67.9 71.5H56.2V42.4H47.6Z M43.1 47.9L27 54.7V67.2L32 71.5H43.1Z" /></svg>
+
+const HUES = ['#0066CC', '#1D7F3C', '#B35300', '#8E3BBD', '#0B7A85', '#C2185B', '#4B48C8']
+export const Face = ({ name, i = 0, ...p }) => <span {...p} className={'face ' + (p.className || '')} style={{ '--c': HUES[i % 7], ...p.style }} aria-hidden="true">{name.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>
+
+/* the pause button in the hero stops everything that moves by itself */
+export const pauseAll = (on) => { document.documentElement.classList.toggle('paused', on); dispatchEvent(new Event('dn:pause')) }
+export const usePaused = () => {
+  const [paused, set] = useState(false)
+  useEffect(() => { const f = () => set(document.documentElement.classList.contains('paused')); f(); addEventListener('dn:pause', f); return () => removeEventListener('dn:pause', f) }, [])
+  return paused
+}
+export const useStill = () => {
+  const [still, set] = useState(false), paused = usePaused()
+  useEffect(() => { const m = matchMedia('(prefers-reduced-motion: reduce)'), f = () => set(m.matches); f(); m.addEventListener('change', f); return () => m.removeEventListener('change', f) }, [])
+  return still || paused
+}
+export function useSeen(ref) {
+  const [seen, set] = useState(false)
+  useEffect(() => { const o = new IntersectionObserver(([e]) => set(e.isIntersecting)); o.observe(ref.current); return () => o.disconnect() }, [ref])
+  return seen
+}
+/* on phones a desktop screen `wide` px across is shrunk to fit: this writes how much into --z */
+export function useFit(ref, wide) {
+  const [phone, set] = useState(false)
+  useEffect(() => {
+    const el = ref.current, q = matchMedia('(max-width: 767px)'), f = () => { set(q.matches); if (q.matches && el.clientWidth) el.style.setProperty('--z', el.clientWidth / wide); else if (!q.matches) el.style.removeProperty('--z') }
+    const o = new ResizeObserver(() => requestAnimationFrame(f)); o.observe(el); f(); q.addEventListener('change', f)
+    return () => { o.disconnect(); q.removeEventListener('change', f) }
+  }, [ref, wide])
+  return phone
+}
+/* counts up every `ms` while `on` */
+export function useTick(on, ms) {
+  const [n, set] = useState(0)
+  useEffect(() => { if (!on) return; const t = setInterval(() => set((x) => x + 1), ms); return () => clearInterval(t) }, [on, ms])
+  return n
+}
+
+/* a picture from the brand tool (brand/try), named scene-style; it loads when somebody scrolls near it */
+export const Pic = ({ name }) => <img className="pic" src={`/img/scenes/${name}.webp`} alt="" loading="lazy" decoding="async" />
+
+/* A heading, a stage and three tabs that take turns until somebody picks one. Four sections use it. */
+export function Showcase({ id, icon, eyebrow, title, text, cta, accent, pic, tabs }) {
+  const [at, setAt] = useState(0), [auto, setAuto] = useState(true), [hold, setHold] = useState(false)
+  const stage = useRef(null), btns = useRef([]), seen = useSeen(stage), still = useStill(), run = auto && seen && !still && !hold
+  useEffect(() => { if (!run) return; const t = setTimeout(() => setAt((x) => (x + 1) % tabs.length), 6000); return () => clearTimeout(t) }, [run, at, tabs.length])
+  const pick = (i) => { setAt(i); setAuto(false) }
+  const key = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = (at + d + tabs.length) % tabs.length; pick(n); btns.current[n].focus() } }
+  return (
+    <section className="sc" id={id} style={{ '--accent': accent }}><div className="sc-frame">
+      <header className="sc-intro"><p className="sc-eye">{icon}{eyebrow}</p><h2>{title}</h2><p className="sc-text">{text}</p>{cta}</header>
+      <div className="sc-show" onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
+        <div className="sc-stage" ref={stage}><Pic name={pic} />{tabs.map((t, i) => <div key={t.title} role="tabpanel" id={`${id}-p${i}`} aria-labelledby={`${id}-t${i}`} inert={i !== at} className={'sc-panel' + (i === at ? ' on' : '')} style={{ '--dir': Math.sign(i - at) }}>{t.panel(i === at && seen && !still)}</div>)}</div>
+        <div className="sc-tabs" style={{ '--n': tabs.length }} role="tablist" aria-label={eyebrow}>{tabs.map((t, i) => (
+          <div className={'sc-tab' + (i === at ? ' on' : '')} key={t.title} role="presentation">
+            <i className="sc-track"><b key={at + '' + run} className={i === at ? (run ? 'run' : 'full') : ''} /></i>
+            <button type="button" role="tab" id={`${id}-t${i}`} aria-controls={`${id}-p${i}`} aria-selected={i === at} tabIndex={i === at ? 0 : -1} ref={(el) => { btns.current[i] = el }} onClick={() => pick(i)} onKeyDown={key}><t.icon size={16} strokeWidth={1.75} aria-hidden="true" /><strong>{t.title}</strong><span>{t.text}</span></button>
+            {t.href && <a href={t.href}>{t.link || 'Learn more'}<em aria-hidden="true">›</em></a>}
+          </div>))}</div>
+      </div>
+    </div></section>
+  )
+}
+
+/* One line in large type on a dotted field, with who it is about on the right. */
+export function Strip({ id, children, mark, name, role, img, link }) {
+  return (
+    <section className="strip" id={id}><div className="strip-frame"><div className="strip-in">
+      <div><p className="strip-q">{children}</p>{link}</div>
+      <div className="strip-by"><span className="strip-mark">{mark}</span><b>{name}</b><small>{role}</small>{img}</div>
+    </div></div></section>
+  )
+}
