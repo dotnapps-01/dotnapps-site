@@ -31,7 +31,7 @@ Each photo is used in one place only. More, all marked CC0 on Wikimedia Commons:
 - `lavender-into`: Dragonfly on lavender (Unsplash), https://commons.wikimedia.org/wiki/File:Dragonfly_on_lavender_(Unsplash).jpg
 - `marigold-motion`: Black butterfly (Unsplash), https://commons.wikimedia.org/wiki/File:Black_butterfly_(Unsplash).jpg
 - `mint-soft`: Flowers - 2 (Unsplash), https://commons.wikimedia.org/wiki/File:Flowers_-_2_(Unsplash).jpg
-- `mist-soft`: Mighty peak above clouds (Unsplash), https://commons.wikimedia.org/wiki/File:Mighty_peak_above_clouds_(Unsplash).jpg
+- `sky-into`: Colorful hot air balloon in flight (Unsplash), https://commons.wikimedia.org/wiki/File:Colorful_hot_air_balloon_in_flight_(Unsplash).jpg
 - `parrot-half`: Blue, red and green parrot (Unsplash), https://commons.wikimedia.org/wiki/File:Blue,_red_and_green_parrot_(Unsplash).jpg
 - `sage-soft`: Garden of Succulents (Unsplash), https://commons.wikimedia.org/wiki/File:Garden_of_Succulents_(Unsplash).jpg
 - `strawberry-motion`: A Fresh Healthy Snack (Unsplash), https://commons.wikimedia.org/wiki/File:A_Fresh_Healthy_Snack_(Unsplash).jpg

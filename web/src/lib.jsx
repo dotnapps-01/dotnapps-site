@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import data from './data.json'
-import { Ico } from './orkha/icons.jsx'
+import { solid } from './app-icons.js'
 
 export const { apps, social } = data
 export const app = (id) => apps.find((a) => a.id === id)
@@ -8,7 +8,7 @@ export const rs = (n) => '₹' + n.toLocaleString('en-IN')
 export const WHATSAPP = 'https://wa.me/message/ARFZOHAX4FSUE1'
 
 export function AppIcon({ id, size = 16 }) {
-  return <span className="app-icon on-pic" style={{ '--pic': `url(/img/orkha/${id}.webp)`, '--s': size + 'px' }}><Ico n={id} size={size} /></span>
+  return <span className="app-icon on-pic" style={{ '--pic': `url(/img/orkha/${id}.webp)`, '--s': size + 'px' }}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d={solid[id]} /></svg></span>
 }
 export const Logo = (p) => <svg viewBox="26 27.4 48 45.1" aria-hidden="true" {...p}><path fill="currentColor" d="M27 28.4H43.1V43.8H27Z M47.6 28.4H59.3L73 42.1V66.3L67.9 71.5H56.2V42.4H47.6Z M43.1 47.9L27 54.7V67.2L32 71.5H43.1Z" /></svg>
 
