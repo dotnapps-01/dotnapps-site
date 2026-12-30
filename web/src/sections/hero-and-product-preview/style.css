@@ -31,7 +31,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.hero-
 @media(min-width:1180px){.works .frame{margin-inline:-62px}}
 
 /* phones: every product shows its whole desktop screen, shrunk to fit */
-@media(max-width:767px){.product,.product-inner{height:auto}.preview{margin-top:8px;padding:0}.panels{height:calc(69vw + 120px)}.panels:has(.works.active){height:calc(75vw + 11px)}.frame{height:auto;padding:4px 4px 0;margin-inline:8px}.fit{--z:.48;height:calc(522px*var(--z))}.mock{width:760px;transform:scale(var(--z));transform-origin:0 0}.caption{bottom:16px;width:calc(100% - 32px);padding:14px;gap:10px;align-items:flex-start;text-align:left}.learn{text-align:center}.caption p{margin-top:2px}}
+@media(max-width:767px){.product,.product-inner{height:auto}.preview{margin-top:8px;padding:0}.panels{height:calc(69vw + 120px)}.panels:has(.works.active){height:calc(75vw + 13.5px)}.frame{height:auto;padding:4px 4px 0;margin-inline:8px}.fit{--z:.48;height:calc(522px*var(--z))}.mock{width:760px;transform:scale(var(--z));transform-origin:0 0}.caption{bottom:16px;width:calc(100% - 32px);padding:14px;gap:10px;align-items:flex-start;text-align:left}.learn{text-align:center}.caption p{margin-top:2px}}
 @media(max-width:767px){.hero-copy>p{max-width:330px;font-size:15px;line-height:23px}.actions{margin-top:32px}.tab-cutout{width:auto;max-width:400px;margin-inline:auto}.tabs button{flex:1 1 auto;justify-content:center}}
 
 /* the five changing lines, all in one place so the page never jumps. The words flip over like a departures board. */
@@ -64,4 +64,4 @@ h1{margin-top:28px;font-size:60px;line-height:1.12;letter-spacing:-.025em;text-w
 .scene{position:absolute;inset:0 max(16px,calc(50% - 640px));border-radius:28px;background:#d8764a var(--pic) center/cover;opacity:0;transition:opacity .6s}.scene.on{opacity:1}
 /* the whole screen stands on the picture, with the same space above and below; each corner follows the one around it */
 .frame{padding:12px;border:1px solid #ffffff4d;border-radius:24px;background:#ffffff40;mask-image:none;-webkit-mask-image:none}.screen{border-bottom:1px solid #d4d4d4;border-radius:12px;isolation:isolate}.caption{border:1px solid #e5e5e5;background:#fff;box-shadow:0 12px 32px -12px #0006;color:#171717}.caption strong{color:#171717}.caption p{color:#525252}.caption .eg{color:#6b6b6b}
-@media(max-width:767px){.product .tabs{background:#fff}.frame{padding:4px;border-radius:15px}.screen{border-radius:10px}.scene{inset:72px 16px 0;border-radius:22px;background-image:var(--pic-s)}}
+@media(max-width:767px){.product .tabs{background:#fff}.frame{padding:4px;border-radius:15px}.screen{border-radius:10px}.scene{inset:76px 16px 0;border-radius:22px;background-image:var(--pic-s)}}
