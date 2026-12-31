@@ -57,7 +57,7 @@ const others = [
     [Star, 'Reviews', 'Customers scan, rate the visit and post on Google. You answer from one inbox.'],
     [Users, 'Leads and offers', 'A scan can open your menu, a form, an offer or a loyalty card.'],
     [Ticket, 'Bookings and tickets', 'Tables, visitors, complaints and events, each from its own code.'],
-    [QrCode, 'Codes drawn as pictures', 'Every picture is scan-tested before you can print it.']]],
+    [QrCode, 'Codes in your own look', 'Pick the style, the colour and the words, with your logo in the middle.']]],
   ['klip', Klip, '63 free tools for PDFs, pictures and documents. The work is done in your browser, so your files stay with you.', [
     [Files, 'Pages in order', 'Merge, split, turn and take out the pages of a PDF.'],
     [FileType2, 'From one format to another', 'PDF to Word, pictures to PDF, and Word, Excel or PowerPoint to PDF.'],

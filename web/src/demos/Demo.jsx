@@ -16,7 +16,7 @@ export default function Demo({ app: App, name, look, story, on = true }) {
     if (i === story.length) { const t = setTimeout(reset, 3600); return () => clearTimeout(t) }
     /* looked for again each time: a button may only come once the step before has finished */
     const find = () => box.current.querySelector(`[data-k="${story[i]}"]`), el = find(), main = el?.closest('.dm-main')
-    if (main) { const r = el.getBoundingClientRect(), m = main.getBoundingClientRect(), k = main.offsetWidth / m.width; if (r.top < m.top + 60 || r.bottom > m.bottom - 60) main.scrollBy({ top: (r.top - m.top) * k - main.clientHeight / 2, behavior: 'smooth' }) }
+    if (main) { const r = el.getBoundingClientRect(), m = main.getBoundingClientRect(), k = main.offsetWidth / m.width; if (r.top < m.top + 60 / k || r.bottom > m.bottom - 60 / k) main.scrollBy({ top: (r.top - m.top) * k - main.clientHeight / 2, behavior: 'smooth' }) }
     const t1 = setTimeout(() => { const el = find(); if (!el) return setPtr(null); const r = el.getBoundingClientRect(), b = box.current.getBoundingClientRect(); setPtr({ x: r.left - b.left + r.width * .6, y: r.top - b.top + r.height * .6 }) }, i ? 1300 : 1900)
     const t2 = setTimeout(() => { find()?.click(); setI(i + 1) }, i ? 2500 : 3200)
     return () => { clearTimeout(t1); clearTimeout(t2) }

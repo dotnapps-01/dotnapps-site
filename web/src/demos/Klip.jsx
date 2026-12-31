@@ -25,5 +25,6 @@ function App({ say }) {
       <ul>{pages.map(([n, r], i) => <li key={n}><span style={{ rotate: r + 'deg' }}><Page n={n} /></span><p>Page {n}<button type="button" aria-label={'Turn page ' + n} data-k={'turn' + n} onClick={() => change(pages.map((p, k) => (k === i ? [n, r + 90] : p)))}><RotateCw size={14} /></button><button type="button" aria-label={'Take out page ' + n} data-k={'out' + n} disabled={pages.length === 1} onClick={() => change(pages.filter((_, k) => k !== i))}><X size={14} /></button></p></li>)}</ul></div>
   </div>
 }
-const STORY = ['file', 'tool-compress', 'save', 'turn4', 'out2', 'undo', 'tool-word']
+/* stays on the top part, so the big words are always in view */
+const STORY = ['file', 'tool-compress', 'save', 'tool-word', 'tool-sign']
 export default (p) => <Demo app={App} name="Klip" look="klip" story={STORY} {...p} />
