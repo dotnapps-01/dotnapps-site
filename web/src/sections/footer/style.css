@@ -10,6 +10,6 @@
 .ft-end { display: flex; align-items: center; gap: 24px; min-height: 64px; color: #525252; font-size: 13px }
 
 .ft-end .cookie-settings { display: inline-flex; align-items: center; min-height: 44px } .ft-end .cookie-settings:hover { color: #000 }
-.ft-social { display: flex; margin: 0 -12px 0 auto } .ft-social a { display: grid; place-items: center; width: 44px; height: 44px; color: #171717 } .ft-social a:hover { color: #525252 }
-.ft-social svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round } .ft-social .f { fill: currentColor; stroke: none } .ft-social .pp { stroke: #fff; stroke-width: 1.5 }
+.ft-social { display: flex; margin: 0 -12px 0 auto } .ft-social a { display: grid; place-items: center; width: 44px; height: 44px; color: #171717 } .ft-social a:hover img { transform: translateY(-2px) }
+.ft-social img { display: block; transition: transform .15s }
 @media (max-width: 860px) { .ft { padding-top: 40px } .ft-cols { grid-template-columns: 1fr 1fr; gap: 32px 16px } .ft-cols a { min-height: 44px } .ft-end { flex-wrap: wrap; gap: 4px 20px; padding-block: 10px } .ft-social { flex-basis: 100%; margin: 0 -12px } }

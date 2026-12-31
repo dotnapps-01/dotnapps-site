@@ -262,8 +262,8 @@ window.dnConfig = (function () {
     var s = c.settings || {};
     forms(c); formNote(c); analytics(c.analytics);
     if (s.email) { window.__DN_EMAIL = s.email; document.querySelectorAll(".menu-mail").forEach(function (m) { m.textContent = s.email; }); }
-    var soc = s.social || {}, map = { instagram: "Instagram", linkedin: "LinkedIn", pinterest: "Pinterest" };
-    Object.keys(map).forEach(function (k) { if (soc[k]) document.querySelectorAll('.foot-social a[aria-label$="' + map[k] + '"]').forEach(function (a) { a.href = soc[k]; }); });
+    var soc = s.social || {}, map = ["instagram", "threads", "linkedin", "whatsapp", "pinterest"];
+    map.forEach(function (k) { if (soc[k]) document.querySelectorAll('a[data-social="' + k + '"]').forEach(function (a) { a.href = soc[k]; }); });
     var b = s.banner;
     if (b && b.on && b.text) {
       var seen = ""; try { seen = sessionStorage.getItem("dn-banner") || ""; } catch (e) {}

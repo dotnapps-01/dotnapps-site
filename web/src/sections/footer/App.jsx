@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react'
-import { Logo, CALL, social, useSeen, useStill } from '../../lib.jsx'
+import { Logo, PHONE, CALL, WHATSAPP, social, SocialIcon, useSeen, useStill } from '../../lib.jsx'
 import { products, ProductIcon } from '../../products.jsx'
 
 const G = [
   ['Products', [...products.map((p) => [p.name, p.href, p.id]), ['Made for clients', '/products#clients'], ['All products', '/products']]],
   ['Services', [['Set up for you', '/services#done-for-you'], ['Business systems', '/services#ready-made'], ['Built for you', '/services#custom-build'], ['All 81 services', '/services'], ['Industries', '/work']]],
   ['Company', [['About us', '/about'], ['How we work', '/#process'], ['Recent builds', '/work#cases'], ['Latest updates', '/#updates'], ['Founder', '/founder'], ['Careers', '/careers']]],
-  ['Contact', [['Contact us', '/contact'], ['hello@dotnapps.com', 'mailto:hello@dotnapps.com'], ...(CALL ? [['Call us', CALL]] : [])]],
+  ['Contact', [['Contact us', '/contact'], ['hello@dotnapps.com', 'mailto:hello@dotnapps.com'], ...(CALL ? [[PHONE, CALL]] : []), ['WhatsApp', WHATSAPP]]],
 ]
 
 /* The name, made of a picture that turns into code. The pieces fly in, and move away from the pointer. */
@@ -52,5 +52,5 @@ export default function Footer() {
     return () => { off = true; cancelAnimationFrame(id); ro.disconnect(); c.removeEventListener('pointermove', move); c.removeEventListener('pointerleave', gone) }
   }, [seen, still])
   return <footer className="ft"><div className="ft-in"><a className="ft-logo" href="/" aria-label="Dotnapps home"><Logo /><b className="word">Dotnapps</b></a>
-    <nav className="ft-cols" aria-label="Footer">{G.map(([title, items]) => <div key={title}><h3>{title}</h3><ul>{items.map(([t, h, id]) => <li key={t}><a href={h}>{id && <ProductIcon id={id} size={18} />}{t}</a></li>)}</ul></div>)}</nav></div><canvas ref={box} className="ft-name" role="img" aria-label="Dotnapps" /><div className="ft-in"><div className="ft-end"><span>© Dotnapps</span><span>Made in Bengaluru</span><span className="foot-links" /><div className="ft-social">{social.map((s) => <a key={s.name} href={s.href} target={s.href === CALL ? undefined : '_blank'} rel="noopener noreferrer" aria-label={s.name} dangerouslySetInnerHTML={{ __html: s.svg }} />)}</div></div></div></footer>
+    <nav className="ft-cols" aria-label="Footer">{G.map(([title, items]) => <div key={title}><h3>{title}</h3><ul>{items.map(([t, h, id]) => <li key={t}><a href={h} data-social={h === WHATSAPP ? 'whatsapp' : undefined}>{id && <ProductIcon id={id} size={18} />}{t}</a></li>)}</ul></div>)}</nav></div><canvas ref={box} className="ft-name" role="img" aria-label="Dotnapps" /><div className="ft-in"><div className="ft-end"><span>© Dotnapps</span><span>Made in Bengaluru</span><span className="foot-links" /><div className="ft-social">{social.map((s) => <a key={s.id} href={s.href} data-social={s.id} target="_blank" rel="noopener noreferrer" aria-label={s.name}><SocialIcon id={s.id} /></a>)}</div></div></div></footer>
 }
