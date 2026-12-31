@@ -2,7 +2,7 @@
 .dm.ok .ok-status p { margin-right: auto } .dm .ok-status { background: #fff; border-top: 1px solid #ececec }
 .dm-main { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: auto; scrollbar-width: none } .dm-main::-webkit-scrollbar { display: none } .dm-main:focus-visible { outline: 2px solid #2563eb; outline-offset: -2px }
 .ok .dm-brand { display: flex; align-items: center; gap: 10px } .dm-brand img { border-radius: 26% } .dm-brand b { font-size: 15px } .dm-brand small { display: block }
-.dm small { display: block } .dm button:disabled { opacity: .45; cursor: default }
+.dm img { aspect-ratio: 1 } .dm small { display: block } .dm button:disabled { opacity: .45; cursor: default }
 
 /* Insola: green, with the sun in the corner */
 .insola { --bg: #fff; --ink: #14201a; --dim: #5d6963; --border: #e5e9e7; --sun: #f8d64e; --lit: radial-gradient(circle at 100% 0, #f8d64ed9, transparent 18px), linear-gradient(100deg, #0b4a2c, #197a43) #0f5a33 }
