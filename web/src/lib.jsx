@@ -5,10 +5,12 @@ import { solid } from './app-icons.js'
 export const { apps } = data
 export const app = (id) => apps.find((a) => a.id === id)
 export const rs = (n) => '₹' + n.toLocaleString('en-IN')
-/* the number behind every Call button, written the way people read it (+91 …). Empty: no Call button anywhere */
+/* the phone number shown on the site, written the way people read it (+91 …). Empty: no number anywhere */
 export const PHONE = ''
 export const CALL = PHONE && 'tel:' + PHONE.replace(/[^+\d]/g, '')
-export const social = CALL ? [...data.social.slice(0, 2), { href: CALL, name: 'Call Dotnapps', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5H6.2A1.7 1.7 0 0 0 4.5 6.3 13.6 13.6 0 0 0 17.7 19.5a1.7 1.7 0 0 0 1.8-1.7V15l-3.7-1.5-1.6 1.9a10.5 10.5 0 0 1-5.6-5.6l1.9-1.6z"/></svg>' }, ...data.social.slice(2)] : data.social
+export const { social } = data
+export const WHATSAPP = social.find((s) => s.id === 'whatsapp').href
+export const SocialIcon = ({ id, size = 24 }) => <img src={`/img/social/${id}.svg`} width={size} height={size} alt="" />
 
 export function AppIcon({ id, size = 16 }) {
   return <span className="app-icon on-pic" style={{ '--pic': `url(/img/orkha/${id}.webp)`, '--s': size + 'px' }}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d={solid[id]} /></svg></span>
