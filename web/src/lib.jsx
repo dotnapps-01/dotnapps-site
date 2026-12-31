@@ -6,7 +6,7 @@ export const { apps } = data
 export const app = (id) => apps.find((a) => a.id === id)
 export const rs = (n) => '₹' + n.toLocaleString('en-IN')
 /* the phone number shown on the site, written the way people read it (+91 …). Empty: no number anywhere */
-export const PHONE = ''
+export const PHONE = '+91 86676 74239'
 export const CALL = PHONE && 'tel:' + PHONE.replace(/[^+\d]/g, '')
 export const { social } = data
 export const WHATSAPP = social.find((s) => s.id === 'whatsapp').href
