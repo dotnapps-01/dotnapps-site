@@ -5,7 +5,7 @@ import { solid } from './app-icons.js'
 export const { apps } = data
 export const app = (id) => apps.find((a) => a.id === id)
 export const rs = (n) => '₹' + n.toLocaleString('en-IN')
-/* the phone number shown on the site, written the way people read it (+91 …). Empty: no number anywhere */
+/* the number behind every Call us link; the number itself is not shown. Empty: no Call us anywhere */
 export const PHONE = '+91 86676 74239'
 export const CALL = PHONE && 'tel:' + PHONE.replace(/[^+\d]/g, '')
 export const { social } = data
