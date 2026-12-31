@@ -15,22 +15,20 @@ const company = [
 ]
 const cards = [
   ['orkha', 'Nine apps on one login, for the whole company.'],
-  ['rm-online-store', 'Payments, orders and stock in one dashboard.'],
-  ['rm-real-estate-suite', 'Plot maps, bookings, payments and follow-up.'],
+  ['insola', 'Roof design, projects and service for solar.'],
+  ['skanor', 'Reviews and repeat visits from one QR code.'],
 ]
-const plots = [['Gauri Desai', '14', '2 of 6'], ['Kabir Nair', '3', 'In full'], ['Asha Rao', '21', '4 of 6'], ['Joseph Das', '8', 'In full'], ['Pooja Sethi', '17', '1 of 6'], ['Imran Qureshi', '26', '3 of 6']]
-/* fills the menu's last row */
-const more = [['New in Orkha', 'What we shipped lately', '/products#news', History], ['Inside Orkha', 'Its nine apps', '/products#orkha', FolderKanban], ['Ask for a demo', 'See one with us', '/contact', Mail]]
+const sites = [['Blue Hill Storage', '80 kW', '25%'], ['Meadow Textiles', '50 kW', '60%'], ['Palm Court', '10 kW', 'All of it'], ['Riverbank School', '5.8 kW', '40%'], ['Hill View', '25 kW', 'All of it'], ['Lake Farm', '7.5 kW', '10%']]
 const leads = [['Riverside Clinic', 'Quote sent', '₹1,92,000'], ['Hotel Kaveri', 'Accepted', '₹3,20,000'], ['Greenleaf Cafe', 'Call today', '₹1,05,000'], ['Sunrise School', 'New lead', '₹4,50,000'], ['Blue Harbour', 'Paid', '₹2,16,000'], ['Metro Gym', 'New lead', '₹1,32,000']]
 const Cards = ({ rows, labels }) => <div className="partner-grid">{rows.map(([n, a, b], i) => <div className="partner" key={n}><div className="portrait"><Face name={n} i={i} /></div><div className="person-info"><div className="person-name">{n}</div><div className="stats"><span><small>{labels[0]}</small>{a}</span><span><small>{labels[1]}</small>{b}</span></div></div></div>)}</div>
-const Money = () => <div className="analytics-panels"><div className="metric-panel"><div className="try-link">Order 1042</div><p>Today</p><div className="metric-rows">{[['Orders', '26'], ['To pack', '8'], ['Sent', '18']].map(([a, b], i) => <div key={a}><span><i style={{ background: ['#3b82f6', '#a855f7', '#14b8a6'][i] }} />{a}</span><span>{b}</span></div>)}</div></div><div className="customer-panel"><p>Meera Iyer</p><small>Brass lamp × 2</small><hr /><p>Amount <b>₹3,480</b></p><p>Paid by <b>UPI</b></p><p>Packed <b>Today</b></p></div></div>
+const Scans = () => <div className="analytics-panels"><div className="metric-panel"><div className="try-link">Table 4</div><p>Today</p><div className="metric-rows">{[['Scans', '312'], ['Reviews', '48'], ['Came back', '27']].map(([a, b], i) => <div key={a}><span><i style={{ background: ['#3b82f6', '#a855f7', '#14b8a6'][i] }} />{a}</span><span>{b}</span></div>)}</div></div><div className="customer-panel"><p>Meera Iyer</p><small>Loved the coffee</small><hr /><p>Rating <b>5 of 5</b></p><p>Posted <b>Google</b></p><p>Answered <b>Today</b></p></div></div>
 const Chevron = ({ open }) => <svg className={'chevron ' + (open ? 'up' : '')} viewBox="0 0 9 9" fill="none" aria-hidden="true"><path d="M7.278 3.389 4.5 6.167 1.722 3.389" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
 
 function Row({ item: [title, desc, href, Icon], compact, id }) {
   return <a className={'menu-row ' + (compact ? 'compact' : '')} href={href}><span className="menu-icon">{id ? <ProductIcon id={id} size={20} /> : <Icon size={16} strokeWidth={1.75} />}</span><span><strong>{title}</strong>{desc && <small>{desc}</small>}</span></a>
 }
 const Foot = ({ foot }) => <a className="marketplace" href={foot[2]}><div><strong>{foot[0]}</strong><p>{foot[1]} <span>→</span></p></div></a>
-const Product = () => <> <div className="product-menu"><div className="product-cards">{cards.map(([id, d], i) => <a className={'product-card card-' + i} href={'/products#' + id} key={id}><div className="card-copy"><ProductIcon id={id} /><strong>{products.find((p) => p.id === id).name}</strong><p>{d}</p></div><div className="illustration" aria-hidden="true">{i === 1 ? <Money /> : <Cards rows={i ? plots : leads} labels={i ? ['Plot', 'Paid'] : ['Stage', 'Worth']} />}</div><div className="tint" /></a>)}</div><div className="all-apps">{products.filter((p) => !cards.some(([id]) => id === p.id)).map((p) => <Row key={p.id} id={p.id} item={[p.name, p.kind, p.href]} />)}{more.map((x) => <Row key={x[0]} item={x} />)}</div></div><Foot foot={['All products', 'See everything we make', '/products']} /></>
+const Product = () => <> <div className="product-menu"><div className="product-cards">{cards.map(([id, d], i) => <a className={'product-card card-' + i} href={'/products#' + id} key={id}><div className="card-copy"><ProductIcon id={id} /><strong>{products.find((p) => p.id === id).name}</strong><p>{d}</p></div><div className="illustration" aria-hidden="true">{i === 2 ? <Scans /> : <Cards rows={i ? sites : leads} labels={i ? ['Size', 'Built'] : ['Stage', 'Worth']} />}</div><div className="tint" /></a>)}</div><div className="all-apps">{products.filter((p) => !cards.some(([id]) => id === p.id)).map((p) => <Row key={p.id} id={p.id} item={[p.name, p.kind, p.href]} />)}</div></div><Foot foot={['All products', 'See everything we make', '/products']} /></>
 const Columns = ({ cols, foot }) => <><div className="columns">{cols.map(([name, items]) => <div className="column" key={name}><p className="column-title">{name}</p>{items.map((x) => <Row key={x[0]} item={x} compact={!x[1]} />)}</div>)}</div><Foot foot={foot} /></>
 
 const MENUS = {
@@ -43,7 +41,7 @@ const names = [...Object.keys(MENUS), 'Industries', 'Updates']
 /* phones: one list; Products, Services and Company open underneath the row that was tapped */
 const lists = { Products: products.map((p) => [p.name, p.href, null, p.id]), Services: services.flatMap((g) => g[1]).map(([n, , h, I]) => [n, h, I]), Company: company.flatMap((g) => g[1]).map(([n, , h, I]) => [n, h, I]) }
 const all = { Products: '/products', Services: '/services' }
-const steps = [['Products', 'Eight, ready to use', '', Boxes], ['Services', '81, set up or built for you', '', Wrench], ['Company', 'About us, careers and our work', '', Building2], ['Industries', '18 we already serve', '/work', Map], ['Updates', 'What we shipped this month', '/#updates', History]]
+const steps = [['Products', 'Eleven of our own', '', Boxes], ['Services', '81, set up or built for you', '', Wrench], ['Company', 'About us, careers and our work', '', Building2], ['Industries', '18 we already serve', '/work', Map], ['Updates', 'What we shipped this month', '/#updates', History]]
 const Step = ({ item: [title, desc, , Icon] }) => <><i className="step-icon"><Icon size={18} strokeWidth={1.75} aria-hidden="true" /></i><span className="step-text"><strong>{title}</strong><small>{desc}</small></span></>
 function PhoneMenu({ open, close }) {
   const [at, setAt] = useState(null)

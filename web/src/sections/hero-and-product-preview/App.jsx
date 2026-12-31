@@ -1,24 +1,18 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
-import { useFit, useSeen, useStill } from '../../lib.jsx'
+import { useSeen, useStill } from '../../lib.jsx'
 import Orkha from '../../orkha/App.jsx'
-import { ProductIcon } from '../../products.jsx'
+import Insola from '../../demos/Insola.jsx'
+import Skanor from '../../demos/Skanor.jsx'
+import Klip from '../../demos/Klip.jsx'
+import { product, ProductIcon } from '../../products.jsx'
 import Bars, { PauseButton } from './Bars.jsx'
-import { screens } from './screens.jsx'
 import { LINES, fromAdmin, rows } from './lines.js'
 
-const demos = [
-  ['orkha', 'Orkha'],
-  ['rm-real-estate-suite', 'Real estate', 'Every plot, who booked it and what they still owe'],
-  ['rm-online-store', 'Online store', 'Orders, payments and stock for your own shop'],
-  ['rm-online-booking', 'Booking', 'Customers pick a time themselves, and pay when they book'],
-]
+const demos = [['orkha', Orkha], ['insola', Insola], ['skanor', Skanor], ['klip', Klip]]
 /* a photo from nature turning into code, behind each product: made with the brand tool (brand/try), every photo is CC0 */
-const scenes = ['jelly', 'leaves', 'flamingo', 'anemone']
+const scenes = ['jelly', 'leaves', 'anemone', 'flamingo']
 const Curve = ({ side }) => <svg className={'curve ' + side} viewBox="0 0 85 64" aria-hidden="true"><path d="M50 45C57.3095 56.6952 71.2084 64 85 64V0H0C13.7915 0 26.6905 7.30481 34 19L50 45Z" /></svg>
-
-/* on phones the whole desktop screen is shrunk to fit, like Orkha */
-const Fit = ({ children }) => { const box = useRef(null); useFit(box, 760); return <div className="fit" ref={box}>{children}</div> }
 
 /* the heading: one line at a time, its words flipping over every five seconds. It rests under the pointer. */
 function Lines() {
@@ -48,12 +42,9 @@ export default function App() {
         <p>Ready products, services we set up and software we build. One team in Bengaluru.</p>
       </div><div className="actions"><a className="primary" href="/#contact" data-modal="project">Start a project <ArrowRight size={16} aria-hidden="true" /></a></div><p className="under">A short form opens. No account needed.</p><PauseButton /></div></section>
       <section className="product" aria-label="Our products">{scenes.map((s, i) => <i key={s} aria-hidden="true" className={"scene" + (i === tab ? " on" : "")} style={shown.current.has(i) ? { "--pic": `url(/img/scenes/${s}.webp)`, "--pic-s": `url(/img/scenes/${s}-s.webp)` } : undefined} />)}<div className="product-inner">
-        <div className="tab-cutout"><Curve side="left" /><div className="tabs" role="tablist" aria-label="Choose a product">{demos.map(([id, name], i) => <button type="button" key={id} role="tab" id={'hero-t' + i} aria-selected={i === tab} aria-controls={'hero-p' + i} tabIndex={i === tab ? 0 : -1} ref={(el) => { btns.current[i] = el }} onClick={() => setTab(i)} onKeyDown={key}><ProductIcon id={id} />{name}</button>)}</div><Curve side="right" /></div>
-        <div className="preview"><div className="panels">{demos.map(([id, name, text], i) => { const Screen = screens[id]; return (
-          <div key={id} role="tabpanel" id={'hero-p' + i} aria-labelledby={'hero-t' + i} inert={i !== tab} className={'panel ' + (i === tab ? 'active' : '') + (Screen ? '' : ' works')}>
-            <div className="frame"><div className="screen">{Screen ? <Fit><Screen /></Fit> : <Orkha />}</div></div>
-            {Screen && <div className="caption"><div className="caption-icon"><ProductIcon id={id} size={20} /></div><div className="caption-copy"><strong>{name}</strong><p>{text}<span className="eg"> Example screen</span></p></div><a className="learn" href={'/products#' + id}>Learn more</a></div>}
-          </div>) })}</div></div>
+        <div className="tab-cutout"><Curve side="left" /><div className="tabs" role="tablist" aria-label="Choose a product">{demos.map(([id], i) => <button type="button" key={id} role="tab" id={'hero-t' + i} aria-selected={i === tab} aria-controls={'hero-p' + i} tabIndex={i === tab ? 0 : -1} ref={(el) => { btns.current[i] = el }} onClick={() => setTab(i)} onKeyDown={key}><ProductIcon id={id} />{product(id).name}</button>)}</div><Curve side="right" /></div>
+        <div className="preview"><div className="panels">{demos.map(([id, Demo], i) => (
+          <div key={id} role="tabpanel" id={'hero-p' + i} aria-labelledby={'hero-t' + i} inert={i !== tab} className={'panel works ' + (i === tab ? 'active' : '')}><div className="frame"><div className="screen">{shown.current.has(i) && <Demo on={i === tab} />}</div></div></div>))}</div></div>
       </div></section>
     </div>
   )

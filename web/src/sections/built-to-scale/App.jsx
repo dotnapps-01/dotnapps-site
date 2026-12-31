@@ -10,7 +10,7 @@ function Count({ to }) {
 }
 const kinds = [['Set up for you', 49], ['Ready-made', 8], ['Built for you', 24]]
 const facts = [
-  [8, 'products of our own', '/products', <div className="icons" aria-hidden="true">{products.map((p) => <ProductIcon key={p.id} id={p.id} size={28} />)}</div>],
+  [products.length, 'products of our own', '/products', <div className="icons" aria-hidden="true">{products.map((p) => <ProductIcon key={p.id} id={p.id} size={28} />)}</div>],
   [81, 'services to choose from', '/services', <ul className="kinds">{kinds.map(([name, n]) => <li key={name} style={{ '--n': n }}>{name}<span>{n}</span></li>)}</ul>],
   [18, 'industries we serve', '/work', <div className="icons" aria-hidden="true">{[HeartPulse, GraduationCap, Truck, Store, Factory, Building2, Scissors, HeartHandshake].map((I, i) => <span key={i}><I size={15} strokeWidth={1.75} /></span>)}</div>],
 ]
