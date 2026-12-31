@@ -24,7 +24,7 @@ export default function Demo({ app: App, name, look, story, on = true }) {
   return (
     <div className={'ok dm ' + look} ref={box} role="group" aria-label={name + ', a small working copy'} onPointerEnter={stop} onPointerDown={stop} onFocus={stop}>
       <div className="ok-stagebox" inert={phone}><div className="ok-win"><App key={round} say={say} /><div className="ok-say" aria-live={run ? 'off' : 'polite'}>{toast && <div className="ok-toast"><Check size={16} aria-hidden="true" /><span>{toast.t}</span></div>}</div></div></div>
-      <div className="ok-status"><p>{phone ? 'Open this on a computer to try it.' : run ? 'Playing by itself. Touch it to take over.' : <>It works, so press anything.<span> Nothing is saved.</span></>}</p>{!run && !phone && <><button type="button" onClick={reset}>Reset</button>{!still && <button type="button" onClick={() => { reset(); setPlay(true) }}>Play</button>}</>}</div>
+      <div className="ok-status"><p>{phone ? 'Open this on a computer to try it.' : run ? 'Playing by itself. Touch it to take over.' : <>It works, so press anything.<span> Nothing is saved.</span></>}</p>{!run && !phone && <button type="button" onClick={reset}>Reset</button>}</div>
       {ptr && <span className="ok-ptr" style={{ transform: `translate(${ptr.x}px,${ptr.y}px)` }} aria-hidden="true"><MousePointer2 size={22} fill="#171717" stroke="#fff" strokeWidth={1.5} /></span>}
     </div>
   )

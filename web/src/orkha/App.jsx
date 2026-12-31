@@ -226,7 +226,7 @@ export default function Orkha({ only }) {
     return () => { clearTimeout(t1); clearTimeout(t2) }
   }, [run, i])
   useEffect(() => { main.current.scrollTop = 0; const m = box.current.querySelector('.ok-menu'), on = m.querySelector('[data-k][aria-current]'); if (on) m.scrollTop = on.offsetTop > m.clientHeight * 0.7 ? on.offsetTop - 60 : 0 }, [s.at, s.page])
-  const again = () => { send(['reset']); setI(0); setPlay(true) }, reset = () => { send(['reset']); if (only) send(['go', only]) }
+  const reset = () => { send(['reset']); if (only) send(['go', only]) }
   const crumb = ALONE[s.page] ? ALONE[s.page] : s.page ? [NAV[s.page][0], NAV[s.page][1]] : ['Home', 'Overview']
   return (
     <div className={'ok' + (only ? ' only' : '') + (slim ? ' slim' : '') + (dark ? ' night' : '')} ref={box} role="group" aria-label={only ? `${NAV[only][0]} in Orkha, a working example` : 'Orkha, a small working copy'} onPointerEnter={stop} onPointerDown={stop} onFocus={stop}>
@@ -237,7 +237,7 @@ export default function Orkha({ only }) {
             <div className="ok-main" ref={main} tabIndex="0" role="region" aria-label={crumb.join(', ')}><div className="ok-page" key={s.at + s.page}>{Page ? <>{s.page !== 'alerts' && s.page !== 'ask' && <div className={'ok-top' + (s.page === 'agents' ? ' ok-narrow' : '')}><p className="ok-h">{crumb.at(-1)}</p></div>}<Page s={s} n={n} act={act} />{MORE[s.page] && <More s={s} n={n} act={act} span={span} />}</> : <Home s={s} n={n} act={act} span={span} setSpan={setSpan} />}</div></div></div></div>
         <div className="ok-say" aria-live={run ? 'off' : 'polite'}>{s.toast && <div className="ok-toast" key={s.toast.t}><Ico n="check" /><span>{s.toast.t}</span>{s.toast.go && <button type="button" data-k="toast" onClick={() => act('open', s.toast.go[0])}>{s.toast.go[1]}</button>}</div>}</div>
       </div></div>
-      <div className="ok-status"><p>{phone ? 'Open this on a computer to try it.' : run ? 'Playing by itself. Touch it to take over.' : <>It works, so press anything.<span> Nothing is saved.</span></>}</p>{!run && !phone && <><button type="button" onClick={reset}>Reset</button>{!still && !only && <button type="button" onClick={again}>Play</button>}</>}</div>
+      <div className="ok-status"><p>{phone ? 'Open this on a computer to try it.' : run ? 'Playing by itself. Touch it to take over.' : <>It works, so press anything.<span> Nothing is saved.</span></>}</p>{!run && !phone && <button type="button" onClick={reset}>Reset</button>}</div>
       {ptr && <span className="ok-ptr" style={{ transform: `translate(${ptr.x}px,${ptr.y}px)` }} aria-hidden="true"><MousePointer2 size={22} fill="#171717" stroke="#fff" strokeWidth={1.5} /></span>}
     </div>
   )
