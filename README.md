@@ -15,7 +15,7 @@ committed, so the deploy still has no build step.
 - `web/src/sections/` one folder per section of the home page; the header and footer in there are used on every page
 - `web/src/pages/` the other pages, and `pages.json`, which holds every app, service and industry
 - `web/src/orkha/` the small working copy of Orkha on the home and Products pages, drawn like the real staff app (Home as a member of staff sees it, never the owner's). Icons: Iconoir (MIT). Fonts: Geist, Geist Mono, and Manrope for the header (OFL, licences in `fonts/`). Test its rules with `node web/src/orkha/state.test.js`
-- `web/src/products.jsx` the list of products. The menu, footer, home page and Products page all read it: add a product there, and its longer text
+- `web/src/products.jsx` two lists: `products` (our own SaaS products) and `builds` (what we make for clients). The menu, footer, home page and Products page all read it: add a product there, and its longer text
   under `ready` in `pages.json` with the same id. Only list what we really sell
 - The Real Estate, Online Store and Booking screens on the home page are drawn examples (`hero-and-product-preview/screens.jsx`), marked as such
 - `web/*.html` the title and description of each page

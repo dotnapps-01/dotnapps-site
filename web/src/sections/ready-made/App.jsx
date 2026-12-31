@@ -17,9 +17,9 @@ function Follow({ on }) {
   const n = useTick(on, 1300), at = on ? n % 5 : 4
   return <ol className="rm-steps">{steps.map(([I, when, t], i) => <li key={when} className={i <= at ? 'done' : ''}><span><I size={18} strokeWidth={1.75} aria-hidden="true" /></span><b>{when}</b><p>{t}</p></li>)}</ol>
 }
-export default () => <Showcase pic="sands-motion" id="ready-made" accent="#1D7F3C" icon={<ProductIcon id="rm-whatsapp-ai" />} eyebrow="WhatsApp AI, Voice AI and Lead Follow-up" title="Answered while you are busy"
-  text="Most enquiries come when nobody is free. These three reply, book and remind, then hand over to a person when it matters."
-  cta={<a className="cta" href="/products#all">See all products</a>}
+export default () => <Showcase pic="sands-motion" id="ready-made" accent="#1D7F3C" icon={<ProductIcon id="rm-whatsapp-ai" />} eyebrow="Made for clients" title="Answered while you are busy"
+  text="Most enquiries come when nobody is free. We build these three around your business: they reply, book and remind, then hand over to a person when it matters."
+  cta={<a className="cta" href="/products#clients">See what we make for clients</a>}
   tabs={[
     { icon: MessageCircle, title: 'WhatsApp AI', text: 'Answers on your own number and saves each person as a lead.', href: '/products#rm-whatsapp-ai', panel: (on) => <Whatsapp on={on} /> },
     { icon: Phone, title: 'Voice AI', text: 'Picks up your calls in your customers’ language and books the visit.', href: '/products#rm-voice-ai', panel: (on) => <Voice on={on} /> },

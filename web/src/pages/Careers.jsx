@@ -5,8 +5,8 @@ import { Hero, Head, Ticks, Stage, Asks } from './shared.jsx'
 
 const work = [
   [Boxes, 'Orkha', 'Our business OS: nine apps for daily work, projects, people, sales, social media, invoices, subscriptions and accounts.', '/products#orkha', 'See Orkha'],
-  [Store, 'Products that do one job', 'Real Estate Suite, Online Store, Online Booking, WhatsApp AI, Voice AI, Lead Follow-up and Website.', '/products#all', 'See the products'],
-  [Hammer, 'Software for other companies', 'A KYC sign-up cut from 11 steps to 3. One operations platform in place of six spreadsheets.', '/work#cases', 'See recent builds'],
+  [Store, 'Insola, Skanor and Klip', 'Our other three products: software for solar companies, QR codes that bring customers back, and tools for files.', '/products#all', 'See the products'],
+  [Hammer, 'Software for other companies', 'Stores, booking and AI for one business at a time. A KYC sign-up cut from 11 steps to 3. One operations platform in place of six spreadsheets.', '/work#cases', 'See recent builds'],
 ]
 /* the roles on the careers form. What each one does is a draft: Dotnapps should check it before it goes live */
 const roles = [

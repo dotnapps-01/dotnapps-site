@@ -8,7 +8,7 @@ function Count({ to }) {
   useEffect(() => { if (!seen || still || done.current) return; done.current = true; const t0 = performance.now(); let id; const f = (t) => { const p = Math.min(1, (t - t0) / 1100); setN(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) id = requestAnimationFrame(f) }; id = requestAnimationFrame(f); return () => { cancelAnimationFrame(id); setN(to) } }, [seen, still, to])
   return <b className="number" ref={ref}>{n}</b>
 }
-const kinds = [['Set up for you', 49], ['Ready-made', 8], ['Built for you', 24]]
+const kinds = [['Set up for you', 49], ['Business systems', 8], ['Built for you', 24]]
 const facts = [
   [products.length, 'products of our own', '/products', <div className="icons" aria-hidden="true">{products.map((p) => <ProductIcon key={p.id} id={p.id} size={28} />)}</div>],
   [81, 'services to choose from', '/services', <ul className="kinds">{kinds.map(([name, n]) => <li key={name} style={{ '--n': n }}>{name}<span>{n}</span></li>)}</ul>],

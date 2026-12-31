@@ -13,7 +13,7 @@ import Orkha from '../orkha/App.jsx'
 import Insola from '../demos/Insola.jsx'
 import Skanor from '../demos/Skanor.jsx'
 import Klip from '../demos/Klip.jsx'
-import { products, product, ProductIcon } from '../products.jsx'
+import { products, builds, product, ProductIcon } from '../products.jsx'
 import { Hero, Head, Ticks, Ask, Start } from './shared.jsx'
 
 const { apps: list, facts } = data.products, ready = data.services.ready
@@ -71,11 +71,12 @@ const others = [
 
 export default () => (
   <Shell>
-    <Hero note={<a className="announcement" href="#orkha-agents"><span>New in Orkha:</span><span>Agents that ask first</span></a>} title="Products you can start with" text="Orkha runs a whole company, and Insola a solar one. The others each do one job well. Start with one, or add more as you grow.">
+    <Hero note={<a className="announcement" href="#orkha-agents"><span>New in Orkha:</span><span>Agents that ask first</span></a>} title="Four products of our own" text="Orkha, Insola, Skanor and Klip are software we make and run ourselves. For everything else, we build it for you.">
       <div className="actions"><a className="primary" href="/#contact" data-modal="contact">Ask for a demo <ArrowRight size={16} aria-hidden="true" /></a><a href="#orkha">Try Orkha <ArrowRight size={16} aria-hidden="true" /></a></div>
     </Hero>
-    <section className="pg" id="all" aria-labelledby="all-title"><h2 className="vh" id="all-title">All products</h2><div className="pg-frame"><ul className="cards4 prods">{products.map((p) => { const r = ready.find((x) => x.id === p.id); return <li key={p.id} id={r && p.id}><ProductIcon id={p.id} size={40} /><h3>{p.name}</h3><p>{r ? r.text : p.id === 'orkha' ? 'Nine apps on one login for sales, people, daily work and money. It sets itself up for your kind of business.' : p.text}</p>{r ? <Ask name={r.name} form={r.form} pre={r.pre} /> : <a className="ask" href={'#' + p.id} aria-label={'Try ' + p.name}>Try it</a>}</li> })}
-      <li><span className="app-icon" style={{ '--c': '#171717', '--s': '40px' }}><Code2 aria-hidden="true" /></span><h3>Something of your own</h3><p>When no ready product fits, we build the software with you.</p><a className="ask" href="/#contact" data-modal="project" aria-label="Start a project">Start</a></li></ul></div></section>
+    <section className="pg" id="all"><div className="pg-frame"><Head title="Our products" text="Four SaaS products we make and run ourselves. You use them online, and every update reaches you by itself." /><ul className="cards4 prods">{products.map((p) => <li key={p.id}><ProductIcon id={p.id} size={40} /><h3>{p.name}</h3><p>{p.text}</p><a className="ask" href={'#' + p.id} aria-label={'Try ' + p.name}>Try it</a></li>)}</ul></div></section>
+    <section className="pg" id="clients"><div className="pg-frame"><Head title="Made for clients" text="These are not sign-up products. We make each one for a single business, with your name, your prices and your way of working." /><ul className="cards4 prods">{builds.map((p) => { const r = ready.find((x) => x.id === p.id); return <li key={p.id} id={p.id}><ProductIcon id={p.id} size={40} /><h3>{p.name}</h3><p>{r.text}</p><Ask name={r.name} form={r.form} pre={r.pre} /></li> })}
+      <li id="own"><span className="app-icon" style={{ '--c': '#171717', '--s': '40px' }}><Code2 aria-hidden="true" /></span><h3>Something of your own</h3><p>When none of these fit, we design and build the software with you.</p><a className="ask" href="/#contact" data-modal="project" aria-label="Start a project">Start</a></li></ul></div></section>
     <section className="pg" id="orkha"><div className="pg-frame"><Head title={<span className="ok-title"><ProductIcon id="orkha" size={48} />Orkha</span>} text={<>A business system that sets itself up: nine apps, one set of records.<span className="wide-only"> This small copy works. Ask it a question, or win a deal and follow the money into Books.</span></>} /><div className="ok-frame" id="business-os"><Orkha /></div></div></section>
     {others.map(([id, Demo, text, points]) => { const p = product(id); return <section className="pg" id={id} key={id}><div className="pg-frame"><Head title={<span className="ok-title"><ProductIcon id={id} size={48} />{p.name}</span>} text={text} /><div className="ok-frame"><Demo /></div>
       <ul className="cards4 orkha-cards pts">{points.map(([I, h, t]) => <li key={h}><I size={22} strokeWidth={1.6} aria-hidden="true" /><h3>{h}</h3><p>{t}</p></li>)}</ul>
