@@ -39,13 +39,13 @@ export default function App() {
       <section className="hero"><Bars /><div className="hero-inner"><div className="hero-copy">
         <a className="announcement" href="/services"><span>Services we offer:</span><span>81</span></a>
         <Lines />
-        <p>Ready products, services we set up and software we build. One team in Bengaluru.</p>
-      </div><div className="actions"><a className="primary" href="/#contact" data-modal="project">Start a project <ArrowRight size={16} aria-hidden="true" /></a></div><p className="under">A short form opens. No account needed.</p><PauseButton /></div></section>
+        <p>Products of our own, services we set up and software we build. One team in Bengaluru.</p>
+      </div><div className="actions"><a className="primary" href="/#contact" data-modal="project">Start a project <ArrowRight size={16} aria-hidden="true" /></a></div><p className="under">A short form opens. No account needed.</p></div></section>
       <section className="product" aria-label="Our products">{scenes.map((s, i) => <i key={s} aria-hidden="true" className={"scene" + (i === tab ? " on" : "")} style={shown.current.has(i) ? { "--pic": `url(/img/scenes/${s}.webp)`, "--pic-s": `url(/img/scenes/${s}-s.webp)` } : undefined} />)}<div className="product-inner">
         <div className="tab-cutout"><Curve side="left" /><div className="tabs" role="tablist" aria-label="Choose a product">{demos.map(([id], i) => <button type="button" key={id} role="tab" id={'hero-t' + i} aria-selected={i === tab} aria-controls={'hero-p' + i} tabIndex={i === tab ? 0 : -1} ref={(el) => { btns.current[i] = el }} onClick={() => setTab(i)} onKeyDown={key}><ProductIcon id={id} />{product(id).name}</button>)}</div><Curve side="right" /></div>
         <div className="preview"><div className="panels">{demos.map(([id, Demo], i) => (
           <div key={id} role="tabpanel" id={'hero-p' + i} aria-labelledby={'hero-t' + i} inert={i !== tab} className={'panel works ' + (i === tab ? 'active' : '')}><div className="frame"><div className="screen">{shown.current.has(i) && <Demo on={i === tab} />}</div></div></div>))}</div></div>
-      </div></section>
+      </div><PauseButton /></section>
     </div>
   )
 }

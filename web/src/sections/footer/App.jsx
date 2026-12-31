@@ -3,8 +3,8 @@ import { Logo, CALL, social, useSeen, useStill } from '../../lib.jsx'
 import { products, ProductIcon } from '../../products.jsx'
 
 const G = [
-  ['Products', [...products.map((p) => [p.name, p.href, p.id]), ['All products', '/products']]],
-  ['Services', [['Set up for you', '/services#done-for-you'], ['Ready-made', '/services#ready-made'], ['Built for you', '/services#custom-build'], ['All 81 services', '/services'], ['Industries', '/work']]],
+  ['Products', [...products.map((p) => [p.name, p.href, p.id]), ['Made for clients', '/products#clients'], ['All products', '/products']]],
+  ['Services', [['Set up for you', '/services#done-for-you'], ['Business systems', '/services#ready-made'], ['Built for you', '/services#custom-build'], ['All 81 services', '/services'], ['Industries', '/work']]],
   ['Company', [['About us', '/about'], ['How we work', '/#process'], ['Recent builds', '/work#cases'], ['Latest updates', '/#updates'], ['Founder', '/founder'], ['Careers', '/careers']]],
   ['Contact', [['Contact us', '/contact'], ['hello@dotnapps.com', 'mailto:hello@dotnapps.com'], ...(CALL ? [['Call us', CALL]] : [])]],
 ]

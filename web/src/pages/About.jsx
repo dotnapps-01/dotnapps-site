@@ -4,7 +4,7 @@ import Closing from '../sections/closing-call-to-action/App.jsx'
 import { Hero, Head } from './shared.jsx'
 
 const work = [
-  [Boxes, '11 products of our own', 'Orkha runs a whole company, and Insola a solar one. The others each do one job, such as reviews, files or answering WhatsApp.', '/products', 'See all products'],
+  [Boxes, '4 products of our own', 'Orkha runs a whole company, and Insola a solar one. Skanor puts QR codes to work, and Klip fixes files.', '/products', 'See our products'],
   [Wrench, '49 services we set up for you', 'We set them up, train your team and stay on to support you.', '/services#done-for-you', 'See what we set up'],
   [Code2, '24 kinds of custom work', 'Software, AI, design and moving off paper, for work that no ready-made app does.', '/services#custom-build', 'See what we build'],
 ]
@@ -13,7 +13,7 @@ const path = [
   ['2023', 'Two problems, seen up close', 'In the last year of college in Coimbatore, our founder saw small businesses struggle with scattered tools and work done by hand, and students leave with degrees but not the skills companies need.'],
   ['Oct 2023', 'Dotnapps begins', 'A software studio that makes its own products and builds custom systems for growing businesses.'],
   ['Nov 2025', 'Edlanx begins', <>Our sister company takes on the second problem, with <a href="https://edlanx.com" target="_blank" rel="noopener noreferrer">programmes for colleges and students</a>.</>],
-  ['Today', 'One team in Bengaluru', 'Eleven products and 81 services, for 18 industries.'],
+  ['Today', 'One team in Bengaluru', 'Four products of our own and 81 services, for 18 industries.'],
 ]
 const rules = [
   [MessagesSquare, 'Who plans it, builds it', 'The people who scope your project are the ones who build it. The same people work on our own products.'],

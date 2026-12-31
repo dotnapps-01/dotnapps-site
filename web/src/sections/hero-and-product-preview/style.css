@@ -31,10 +31,10 @@ h1{display:grid}.line{grid-area:1/1;pointer-events:none}.line .w{display:inline-
 @media(max-width:767px){h1{font-size:clamp(34px,calc((100vw - 66px)/7.2),54px);line-height:1.1}.line .row{display:block}.line br{display:none}}
 @media(prefers-reduced-motion:reduce){.line .w{animation:none!important}}
 
-.hold{position:absolute;right:16px;bottom:16px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid #e5e5e5;border-radius:50%;background:#fff;color:#525252}.hold:after{content:'';position:absolute;inset:-7px}.hold:hover{color:#000;border-color:#a3a3a3}
+.hold{position:absolute;z-index:3;right:max(32px,calc(50% - 624px));bottom:16px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid #e5e5e5;border-radius:50%;background:#fff;color:#525252}.hold:after{content:'';position:absolute;inset:-7px}.hold:hover{color:#000;border-color:#a3a3a3}
 /* the product window comes in softly when the page opens */
 .preview{animation:tip 1.4s .3s cubic-bezier(.25,.6,.3,1) backwards}@keyframes tip{from{opacity:0;translate:0 16px}}
-@media(max-width:1111px){.hold{right:32px;bottom:12px}}
+@media(max-width:1111px){.hold{bottom:3px}}@media(max-width:767px){.hold{right:36px;bottom:15px}}
 @media(prefers-reduced-motion:reduce){.preview{animation:none}}
 
 /* a dark main button, then an outline; one under the other on phones */

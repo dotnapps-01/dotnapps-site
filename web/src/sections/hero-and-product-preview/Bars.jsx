@@ -8,13 +8,14 @@ const rand = (i, j) => { const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453;
 const ease = (t) => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t
 const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = ease(x - i), v = ease(y - j); return mix(mix(rand(i, j), rand(i + 1, j), u), mix(rand(i, j + 1), rand(i + 1, j + 1), u), v) }
 
-/* the bars move, so a hero that has them also shows this button */
+/* one for the whole site, on Home's product screens: it stops everything that moves by itself */
 export function PauseButton() {
   const paused = usePaused(), Icon = paused ? Play : Pause, label = paused ? 'Start the movement' : 'Stop the movement'
   return <button type="button" className="hold" aria-label={label} title={label} onClick={() => pauseAll(!paused)}><Icon size={13} fill="currentColor" strokeWidth={1.5} aria-hidden="true" /></button>
 }
 
-export default function Bars() {
+/* `rest`: a page without the button. Its bars slow down and stand still within five seconds */
+export default function Bars({ rest }) {
   const box = useRef(null), time = useRef(0), seen = useSeen(box), still = useStill()
   useEffect(() => {
     const c = box.current, g = c.getContext('2d')
@@ -37,11 +38,15 @@ export default function Bars() {
     }
     draw()
     const size = new ResizeObserver(draw); size.observe(c)
-    let id, last = 0
+    let id, last = 0, left = 4.8
     /* 30 pictures a second is plenty for something this slow */
-    const run = (now) => { id = requestAnimationFrame(run); if (now - last < 32) return; time.current += Math.min(.1, (now - last) / 1000); last = now; draw() }
+    const run = (now) => {
+      if (rest && left <= 0) return
+      id = requestAnimationFrame(run); if (now - last < 32) return
+      const s = Math.min(.1, (now - last) / 1000); left -= s; time.current += s * (rest ? Math.min(1, Math.max(0, left / 2)) : 1); last = now; draw()
+    }
     if (seen && !still) id = requestAnimationFrame(run)
     return () => { cancelAnimationFrame(id); size.disconnect() }
-  }, [seen, still])
+  }, [seen, still, rest])
   return <canvas className="bars" ref={box} aria-hidden="true" />
 }

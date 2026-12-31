@@ -6,13 +6,16 @@ export const OrkhaMark = ({ size, strokeWidth, ...p }) => <svg viewBox="22 22 21
 /* Klip's logo: two clips hooked together */
 export const KlipMark = (p) => <svg viewBox="-16 -16 288 288" fill="currentColor" aria-hidden="true" {...p}><path fillRule="evenodd" d="M61 160L61 73A39 39 0 0 1 100 34A39 39 0 0 1 139 73L139 186A17 17 0 0 0 173 186L173 73A73 73 0 0 0 100 0A73 73 0 0 0 27 73L27 160A17 17 0 0 0 61 160ZM195 96L195 183A39 39 0 0 1 156 222A39 39 0 0 1 117 183L117 70A17 17 0 0 0 83 70L83 183A73 73 0 0 0 156 256A73 73 0 0 0 229 183L229 96A17 17 0 0 0 195 96Z" /></svg>
 
-/* everything we make and sell, in the order it is shown. The ids of the last seven are the ones in pages.json.
-   `site` is the app's own address: once it is filled in, the product's button on /products opens it */
+const link = (p) => ({ ...p, href: '/products#' + p.id })
+/* our own products: SaaS, made and run by us. `site` is the app's own address: once it is filled in, the product's button on /products opens it */
 export const products = [
   { id: 'orkha', name: 'Orkha', kind: 'Business OS', text: 'Nine apps on one login, set up for your kind of business.', color: '#171717', pic: 'logo', icon: OrkhaMark },
   { id: 'insola', name: 'Insola', kind: 'Solar companies', text: 'Surveys, roof design, projects and service for a solar company.', logo: true, site: '' },
   { id: 'skanor', name: 'Skanor', kind: 'QR codes', text: 'Reviews, leads and repeat visits from one QR code.', logo: true, site: '' },
   { id: 'klip', name: 'Klip', kind: 'File tools', text: '63 free tools for PDFs, pictures and documents.', logo: true, site: '' },
+].map(link)
+/* made for clients, one business at a time. The ids are the ones in pages.json */
+export const builds = [
   { id: 'rm-real-estate-suite', name: 'Real Estate Suite', kind: 'Developers', text: 'Plot maps, bookings, payments and customer follow-up.', color: '#0B7A85', icon: Building2 },
   { id: 'rm-online-store', name: 'Online Store', kind: 'Shops', text: 'Payments, orders and stock in one dashboard.', color: '#B35300', icon: ShoppingCart },
   { id: 'rm-online-booking', name: 'Online Booking', kind: 'Appointments', text: 'Customers book and pay at any hour.', color: '#4B48C8', icon: CalendarCheck },
@@ -20,8 +23,8 @@ export const products = [
   { id: 'rm-voice-ai', name: 'Voice AI', kind: 'Calls', text: 'Answers calls and books the visit.', color: '#C2185B', icon: Phone },
   { id: 'rm-lead-follow-up', name: 'Lead Follow-up', kind: 'Sales', text: 'Every lead gets a reply and a reminder.', color: '#8E3BBD', icon: BellRing },
   { id: 'rm-website', name: 'Website', kind: 'Online presence', text: 'Fast, with enquiry and booking built in.', color: '#0066CC', icon: Globe },
-].map((p) => ({ ...p, href: '/products#' + p.id }))
-export const product = (id) => products.find((p) => p.id === id)
+].map(link)
+export const product = (id) => [...products, ...builds].find((p) => p.id === id)
 export function ProductIcon({ id, size = 16 }) {
   const { color, pic, icon: Icon, logo } = product(id)
   if (logo) return <span className="app-icon" style={{ '--s': size + 'px', background: `url(/img/products/${id}.webp) center / cover` }} />

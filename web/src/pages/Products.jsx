@@ -1,4 +1,4 @@
-import { ArrowRight, House, Search, BellRing, UserCog, FileSpreadsheet, SunMoon, Workflow, Handshake, Wallet, FolderKanban, RefreshCw, GraduationCap, Wrench, Ship, Stethoscope, Truck, Store, Scale, Boxes, BellRing as Remind, ListTodo, PackageSearch, Sunrise, Smartphone, PencilRuler, HardHat, SunMedium, Star, Users, Ticket, QrCode, Files, FileType2, PenLine, Images, Code2 } from 'lucide-react'
+import { ArrowRight, House, Search, BellRing, UserCog, FileSpreadsheet, SunMoon, Workflow, Handshake, Wallet, FolderKanban, RefreshCw, GraduationCap, Wrench, Ship, Stethoscope, Truck, Store, Scale, Boxes, BellRing as Remind, ListTodo, PackageSearch, Sunrise, Smartphone, PencilRuler, HardHat, SunMedium, Star, Ticket, UtensilsCrossed, Stamp, CalendarDays, Clock, ShieldCheck, ChartColumn, Files, FileType2, PenLine, Images, Code2 } from 'lucide-react'
 import Shell from '../Shell.jsx'
 import { apps, app, AppIcon, Showcase, Pic } from '../lib.jsx'
 import data from '../pages.json'
@@ -13,7 +13,7 @@ import Orkha from '../orkha/App.jsx'
 import Insola from '../demos/Insola.jsx'
 import Skanor from '../demos/Skanor.jsx'
 import Klip from '../demos/Klip.jsx'
-import { products, product, ProductIcon } from '../products.jsx'
+import { products, builds, product, ProductIcon } from '../products.jsx'
 import { Hero, Head, Ticks, Ask, Start } from './shared.jsx'
 
 const { apps: list, facts } = data.products, ready = data.services.ready
@@ -53,11 +53,15 @@ const others = [
     [PencilRuler, 'Roof, panels and 3D', 'Draw the roof once. The panels, the 3D view and the units for a year follow from it.'],
     [HardHat, 'Papers, parts and site work', 'Approvals and subsidy, stock and dispatch, and what each site still needs.'],
     [SunMedium, 'Service after the handover', 'Readings, visits and the warranty of every panel by its serial number.']]],
-  ['skanor', Skanor, 'One printed QR code brings reviews, leads and repeat visits, all in one dashboard.', [
-    [Star, 'Reviews', 'Customers scan, rate the visit and post on Google. You answer from one inbox.'],
-    [Users, 'Leads and offers', 'A scan can open your menu, a form, an offer or a loyalty card.'],
-    [Ticket, 'Bookings and tickets', 'Tables, visitors, complaints and events, each from its own code.'],
-    [QrCode, 'Codes in your own look', 'Pick the style, the colour and the words, with your logo in the middle.']]],
+  ['skanor', Skanor, 'Print a QR code once. It can bring a review, show your menu, take a booking, log a complaint or check in your staff.', [
+    [Star, 'Reviews', 'Guests rate the visit in one tap and post on Google. A complaint goes to the manager.'],
+    [UtensilsCrossed, 'Menus and price lists', 'Change a price or mark a dish sold out. The printed code stays the same.'],
+    [Stamp, 'Loyalty cards and offers', 'Stamps and coupons on the phone, with a staff PIN so nobody adds their own.'],
+    [CalendarDays, 'Bookings and events', 'Tables, appointments, site visits and event entry, each from its own code.'],
+    [Ticket, 'Complaints and repairs', 'A code in every room and on every machine. Each problem gets a ticket and a deadline.'],
+    [Clock, 'Staff and visitors', 'People check in at the door, and the place is checked too. Visitors ask for a pass.'],
+    [ShieldCheck, 'Products and warranty', 'One code for every unit you make. Customers see that it is genuine and register it.'],
+    [ChartColumn, 'What each code brings', 'Scans, visitors and what they did next, for every table, counter and branch.']]],
   ['klip', Klip, '63 free tools for PDFs, pictures and documents. The work is done in your browser, so your files stay with you.', [
     [Files, 'Pages in order', 'Merge, split, turn and take out the pages of a PDF.'],
     [FileType2, 'From one format to another', 'PDF to Word, pictures to PDF, and Word, Excel or PowerPoint to PDF.'],
@@ -67,14 +71,15 @@ const others = [
 
 export default () => (
   <Shell>
-    <Hero note={<a className="announcement" href="#orkha-agents"><span>New in Orkha:</span><span>Agents that ask first</span></a>} title="Products you can start with" text="Orkha runs a whole company, and Insola a solar one. The others each do one job well. Start with one, or add more as you grow.">
+    <Hero note={<a className="announcement" href="#orkha-agents"><span>New in Orkha:</span><span>Agents that ask first</span></a>} title="Four products of our own" text="Orkha, Insola, Skanor and Klip are software we make and run ourselves. For everything else, we build it for you.">
       <div className="actions"><a className="primary" href="/#contact" data-modal="contact">Ask for a demo <ArrowRight size={16} aria-hidden="true" /></a><a href="#orkha">Try Orkha <ArrowRight size={16} aria-hidden="true" /></a></div>
     </Hero>
-    <section className="pg" id="all" aria-labelledby="all-title"><h2 className="vh" id="all-title">All products</h2><div className="pg-frame"><ul className="cards4 prods">{products.map((p) => { const r = ready.find((x) => x.id === p.id); return <li key={p.id} id={r && p.id}><ProductIcon id={p.id} size={40} /><h3>{p.name}</h3><p>{r ? r.text : p.id === 'orkha' ? 'Nine apps on one login for sales, people, daily work and money. It sets itself up for your kind of business.' : p.text}</p>{r ? <Ask name={r.name} form={r.form} pre={r.pre} /> : <a className="ask" href={'#' + p.id} aria-label={'Try ' + p.name}>Try it</a>}</li> })}
-      <li><span className="app-icon" style={{ '--c': '#171717', '--s': '40px' }}><Code2 aria-hidden="true" /></span><h3>Something of your own</h3><p>When no ready product fits, we build the software with you.</p><a className="ask" href="/#contact" data-modal="project" aria-label="Start a project">Start</a></li></ul></div></section>
+    <section className="pg" id="all"><div className="pg-frame"><Head title="Our products" text="Four SaaS products we make and run ourselves. You use them online, and every update reaches you by itself." /><ul className="cards4 prods">{products.map((p) => <li key={p.id}><ProductIcon id={p.id} size={40} /><h3>{p.name}</h3><p>{p.text}</p><a className="ask" href={'#' + p.id} aria-label={'Try ' + p.name}>Try it</a></li>)}</ul></div></section>
+    <section className="pg" id="clients"><div className="pg-frame"><Head title="Made for clients" text="These are not sign-up products. We make each one for a single business, with your name, your prices and your way of working." /><ul className="cards4 prods">{builds.map((p) => { const r = ready.find((x) => x.id === p.id); return <li key={p.id} id={p.id}><ProductIcon id={p.id} size={40} /><h3>{p.name}</h3><p>{r.text}</p><Ask name={r.name} form={r.form} pre={r.pre} /></li> })}
+      <li id="own"><span className="app-icon" style={{ '--c': '#171717', '--s': '40px' }}><Code2 aria-hidden="true" /></span><h3>Something of your own</h3><p>When none of these fit, we design and build the software with you.</p><a className="ask" href="/#contact" data-modal="project" aria-label="Start a project">Start</a></li></ul></div></section>
     <section className="pg" id="orkha"><div className="pg-frame"><Head title={<span className="ok-title"><ProductIcon id="orkha" size={48} />Orkha</span>} text={<>A business system that sets itself up: nine apps, one set of records.<span className="wide-only"> This small copy works. Ask it a question, or win a deal and follow the money into Books.</span></>} /><div className="ok-frame" id="business-os"><Orkha /></div></div></section>
     {others.map(([id, Demo, text, points]) => { const p = product(id); return <section className="pg" id={id} key={id}><div className="pg-frame"><Head title={<span className="ok-title"><ProductIcon id={id} size={48} />{p.name}</span>} text={text} /><div className="ok-frame"><Demo /></div>
-      <ul className="cards4 orkha-cards">{points.map(([I, h, t]) => <li key={h}><I size={22} strokeWidth={1.6} aria-hidden="true" /><h3>{h}</h3><p>{t}</p></li>)}</ul>
+      <ul className="cards4 orkha-cards pts">{points.map(([I, h, t]) => <li key={h}><I size={22} strokeWidth={1.6} aria-hidden="true" /><h3>{h}</h3><p>{t}</p></li>)}</ul>
       <p className="pg-go">{p.site ? <a className="cta" href={p.site}>Open {p.name}</a> : <a className="cta" href="/#contact" data-modal="contact" data-prefill={'Demo request: ' + p.name}>Ask about {p.name}</a>}</p></div></section> })}
     <section className="pg" id="inside"><div className="pg-frame"><Head title="Inside Orkha" text="Nine apps that share one set of records. Pick one to see it." /></div></section>
     <div className="customer-logos-root" id="apps"><nav className="customer-section" aria-label="Go to an app"><div className="section-frame"><div className="logo-grid">{apps.map((a) => <div className="logo-tile" key={a.id}><a className="logo-link active" href={'#' + a.id}><span className="logo-motion"><AppIcon id={a.id} size={24} />{a.name}</span><span className="case-study">{a.kind}</span></a></div>)}</div></div></nav></div>

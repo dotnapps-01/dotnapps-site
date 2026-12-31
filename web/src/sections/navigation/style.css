@@ -35,3 +35,5 @@ body{background:none}
 @media(prefers-reduced-motion:reduce){.brand .word,.mobile-nav,.mobile-nav *{transition:none!important}}
 /* phones: the way to the top of the whole page, above its list */
 .step-sub .step-all{grid-column:1/-1;justify-content:space-between;min-height:46px;margin-bottom:8px;padding:0 14px;border-radius:12px;background:#f5f5f5}
+/* our four products, then what we make for clients */
+.product-cards{grid-template-columns:repeat(4,1fr);gap:12px}.product-card{height:296px}.card-copy{padding:18px 18px 0}.illustration{margin-top:28px}.column-title.made{margin:20px 8px 0}.all-apps{margin-top:6px}
