@@ -6,7 +6,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.hero-
 .hero-copy{max-width:760px}h1{text-wrap:balance}.hero-copy>p{max-width:520px;font-size:17px;line-height:26px;text-wrap:balance}.hero{height:auto}
 .tabs button:hover .app-icon{transform:scale(1.1)}.app-icon{transition:transform .15s}
 .announcement span+span{display:flex;align-items:center;gap:4px}
-@media(max-width:767px){.hero-inner{padding:48px 20px 56px}.announcement{white-space:nowrap}.announcement{min-height:42px;align-items:center}.actions a{height:44px}.tabs button{min-height:44px;font-size:14px;padding:8px 10px}.tabs{gap:6px;flex-wrap:nowrap}.tabs .app-icon{display:none}.screen img{width:760px;max-width:none}.product{height:520px}.product-inner{height:519px}}
+@media(max-width:767px){.hero-inner{padding:48px 20px 56px}.announcement{white-space:nowrap}.announcement{min-height:42px;align-items:center}.actions a{height:44px}.tabs button{min-height:44px;font-size:14px;padding:8px 10px}.tabs{gap:6px;flex-wrap:nowrap}.tabs .app-icon{display:none}.product{height:520px}.product-inner{height:519px}}
 @media(max-width:360px){.announcement span+span{display:none}.announcement span:first-child{padding-inline:16px}}
 
 /* example product screens, drawn in the look of the app */
