@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { useSeen, useStill } from '../../lib.jsx'
 import { products, ProductIcon } from '../../products.jsx'
 
-/* eight tiles take turns: first our products, then some of the industries we serve */
+/* eight tiles take turns: our products, then some of the industries we serve */
 const industries = [['Clinics & Dental', 'clinics-and-dental', 'Fewer missed appointments, better patient follow-up.'], ['Schools', 'schools', 'Simpler fees, admissions and parent communication.'], ['Retail & E-commerce', 'retail-and-e-commerce', 'Sell, ship and update customers without the chaos.'], ['Manufacturers', 'manufacturers-and-exporters', 'From enquiry to order to dispatch, all tracked.'], ['Real Estate', 'proptech-and-real-estate', 'Turn enquiries into site visits and site visits into sales.'], ['Salons & Gyms', 'salons-spas-and-gyms', 'Keep your members coming and your slots full.'], ['Logistics', 'logistics-and-supply-chain', 'Track every dispatch, delivery and proof of delivery.'], ['NGOs & Trusts', 'ngos-and-trusts', 'Keep donors, volunteers and events organised.']]
-const tiles = [
-  products.map((p) => ({ key: p.id, href: p.href, name: p.name, tag: p.kind, text: p.text, icon: p.id })),
-  industries.map(([name, id, text]) => ({ key: id, href: '/work#ind-' + id, name, tag: 'Industry', text })),
-]
+const all = [
+  ...products.map((p) => ({ key: p.id, href: p.href, name: p.name, tag: p.kind, text: p.text, icon: p.id })),
+  ...industries.map(([name, id, text]) => ({ key: id, href: '/work#ind-' + id, name, tag: 'Industry', text })),
+], tiles = [all.slice(0, 8), all.slice(8, 16)]
 function Card({ tile, rect }) {
   const ref = useRef(null), [pos, setPos] = useState(null)
   useEffect(() => { const { offsetHeight: h, offsetWidth: w } = ref.current, up = rect.top - h - 8 >= 16; setPos({ left: Math.round(Math.max(16, Math.min(innerWidth - w - 16, rect.left + rect.width / 2 - w / 2))), top: Math.round(up ? rect.top - h - 8 : rect.bottom + 8), transformOrigin: up ? '50% 100%' : '50% 0' }) }, [tile, rect])

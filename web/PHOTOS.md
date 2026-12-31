@@ -46,3 +46,4 @@ Each photo is used in one place only. More, all marked CC0 on Wikimedia Commons:
 - `bee-into`: Bee on lavender (Unsplash), https://commons.wikimedia.org/wiki/File:Bee_on_lavender_(Unsplash).jpg
 - `img/footer.webp`: Autumn forest floor (Unsplash), https://commons.wikimedia.org/wiki/File:Autumn_forest_floor_(Unsplash).jpg
 - `img/orkha/`: the app icons and the logo's picture, copied from the Orkha app; nature photos from the brand folder (CC0 or NASA public domain)
+- `img/products/`: the logos and pictures of Insola, Skanor and Klip, copied from those apps. `skanor-top`: Ice Stars, NASA (public domain, GSFC_20171208_Archive_e001932). `klip-top`: from the same photo as `jelly`. The QR codes open example.com
