@@ -1,10 +1,10 @@
 import { ArrowRight, ArrowUpRight, Mail, Phone, MapPin, Hourglass, Table2, Users } from 'lucide-react'
 import Shell from '../Shell.jsx'
-import { PHONE, CALL, WHATSAPP, SocialIcon } from '../lib.jsx'
+import { CALL, WHATSAPP, SocialIcon } from '../lib.jsx'
 import { Hero, Head, Stage, Asks } from './shared.jsx'
 
 const Whats = () => <SocialIcon id="whatsapp" size={20} />
-const ways = [[Mail, 'Email', 'hello@dotnapps.com', 'mailto:hello@dotnapps.com'], ...(CALL ? [[Phone, 'Phone', PHONE, CALL]] : []), [Whats, 'WhatsApp', 'Send a message', WHATSAPP], [MapPin, 'Where we are', 'Bengaluru, India']]
+const ways = [[Mail, 'Email', 'hello@dotnapps.com', 'mailto:hello@dotnapps.com'], ...(CALL ? [[Phone, 'Phone', 'Call us', CALL]] : []), [Whats, 'WhatsApp', 'Send a message', WHATSAPP], [MapPin, 'Where we are', 'Bengaluru, India']]
 const more = [['Start a project', 'project', 'Software or a service you need built or set up'], ['Request Orkha access', 'businessos', 'For running your company on it'], ['Work at Dotnapps', null, 'The roles we look for, and how to apply']]
 const tips = [[Hourglass, 'What takes too long', 'The job your team repeats every day, or the one that keeps getting missed.'], [Table2, 'What you use today', 'Spreadsheets, paper, WhatsApp groups or another app. We can bring the data over.'], [Users, 'Who would use it', 'How many people, and what each of them needs to see.']]
 const asks = [
