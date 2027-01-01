@@ -12,7 +12,7 @@ export const products = [
   { id: 'orkha', name: 'Orkha', kind: 'Business OS', text: 'Nine apps on one login, set up for your kind of business.', color: '#171717', pic: 'logo', icon: OrkhaMark },
   { id: 'insola', name: 'Insola', kind: 'Solar companies', text: 'Surveys, roof design, projects and service for a solar company.', logo: true, site: '' },
   { id: 'skanor', name: 'Skanor', kind: 'QR codes', text: 'Reviews, leads and repeat visits from one QR code.', logo: true, site: '' },
-  { id: 'klip', name: 'Klip', kind: 'File tools', text: '63 free tools for PDFs, pictures and documents.', logo: true, site: '' },
+  { id: 'klip', name: 'Klip', kind: 'File tools', text: '63 free tools for PDFs, pictures and documents.', logo: true, site: 'https://klip.dotnapps.com/' },
 ].map(link)
 /* made for clients, one business at a time. The ids are the ones in pages.json */
 export const builds = [
